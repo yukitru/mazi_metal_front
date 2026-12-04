@@ -1,7 +1,7 @@
 {
  "history": [
   {
-   "at": "2026-12-04T15:58:52.197Z",
+   "at": "2026-12-04T16:17:26.307Z",
    "mode": "hook",
    "host": "claude",
    "decision": "block",
@@ -9,7 +9,7 @@
    "stopHookActive": false
   },
   {
-   "at": "2026-12-04T15:58:54.212Z",
+   "at": "2026-12-04T16:17:27.605Z",
    "mode": "hook",
    "host": "claude",
    "decision": "allow",

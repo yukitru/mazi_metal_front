@@ -28,6 +28,8 @@ const EN = {
   "Poprawa efektywności energetycznej przedsiębiorstwa Mazurek Metal": "Improving the energy efficiency of Mazurek Metal",
   "Działanie 5.1": "Measure 5.1",
   "Wdrożenie do produkcji nowych i udoskonalonych produktów z obszaru inżynierii mechanicznej": "Bringing new and improved mechanical engineering products into production",
+  "Przekładnia łańcuchowa przenośnika ze stalowymi osłonami": "A conveyor chain drive with steel guards",
+  "Spawana rama stalowa z frezowanymi tulejami, zbliżenie na spoiny": "A welded steel frame with machined sleeves, close-up of the welds",
   "Widok": "View", "Siatka": "Grid", "Lista": "List",
   "Zdjęcie 1": "Photo 1", "Zdjęcie 2": "Photo 2", "Zdjęcie 3": "Photo 3", "Zdjęcia": "Photos",
   "Spawana rama stalowa z frezowaną płytą montażową": "A welded steel frame with a machined mounting plate",
