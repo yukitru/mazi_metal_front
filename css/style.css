@@ -21,7 +21,7 @@ body {
   line-height: 1.65;
   font-size: 16px;
 }
-h1, h2, h3, .brand, .stat-num {
+h1, h2, h3, .stat-num {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
   letter-spacing: 0.01em;
   line-height: 1.1;
@@ -40,14 +40,17 @@ header {
 .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .brand {
   color: var(--white); text-decoration: none;
-  font-size: 1.6rem; font-weight: 700; text-transform: uppercase;
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: center; gap: 12px;
 }
-.brand-mark {
-  width: 30px; height: 30px; background: var(--accent);
-  clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+/* znak firmowy: "n" w kolorze tekstu (biały na ciemnym tle), drugi element w kolorze firmowym */
+.brand-mark { height: 34px; width: auto; flex: none; display: block; }
+.brand-mark .bm-n { fill: currentColor; }
+.brand-mark .bm-m { fill: #1eb8cb; }
+.brand-text {
+  font-family: "Roboto", "Inter", sans-serif; font-weight: 300;
+  font-size: 1.3rem; letter-spacing: .01em; white-space: nowrap;
 }
-.brand span { color: var(--accent); }
+.brand-text b { font-weight: 700; }
 .menu { display: flex; align-items: center; gap: 28px; list-style: none; }
 .menu a {
   color: #c9ced6; text-decoration: none; font-size: 0.95rem; font-weight: 500;
@@ -369,7 +372,8 @@ section { padding: 96px 0; }
 footer { background: var(--graphite); color: #8b93a0; padding: 48px 0 28px; font-size: .92rem; }
 .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
 .foot h4 { color: var(--white); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 12px; }
-.foot-brand { font-size: 1.4rem; margin-bottom: 12px; color: var(--white) !important; }
+.foot-brand { margin-bottom: 14px; color: var(--white) !important; }
+.foot-brand .brand-mark { height: 38px; }
 .foot a { text-decoration: none; color: #8b93a0; }
 .foot a:hover { color: var(--white); }
 .foot ul { list-style: none; display: grid; gap: 6px; }
