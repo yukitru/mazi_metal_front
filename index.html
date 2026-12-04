@@ -7,7 +7,7 @@
 <meta name="description" content="Zakład z Krasnegostawu: cięcie laserowe, gięcie, spawanie zrobotyzowane i obróbka CNC. Przenośniki, podesty i konstrukcje stalowe według dokumentacji klienta.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mazurek - Metal: konstrukcje stalowe i obróbka metali w Krasnymstawie">
-<meta property="og:description" content="Cięcie laserowe, gięcie, spawanie i obróbka CNC na 15 własnych maszynach w Krasnymstawie.">
+<meta property="og:description" content="Cięcie laserowe, gięcie, spawanie i obróbka CNC na własnych maszynach w Krasnymstawie.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -51,11 +51,18 @@
   <section class="hero hero--film" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__media hero__fill">
-        <img src="img/hero-rama.png" width="1100" height="731" alt="Spawana rama stalowa z frezowaną płytą montażową" style="--ly-pos: 50% 45%; --ly-pos-phone: 50% 45%" fetchpriority="high" decoding="async">
+        <img class="hero-slide is-active" src="img/hero-rama.png" width="1100" height="731" alt="Spawana rama stalowa z frezowaną płytą montażową" style="--ly-pos: 50% 45%; --ly-pos-phone: 50% 45%" fetchpriority="high" decoding="async">
+        <img class="hero-slide" src="img/hero-przenosnik.jpg" width="1119" height="1051" alt="Przenośnik łańcuchowy ze stali nierdzewnej" style="--ly-pos: 50% 50%" decoding="async">
+        <img class="hero-slide" src="img/hero-pneumatyka.jpg" width="1920" height="1280" alt="Stanowisko montażowe z płytą stalową i instalacją pneumatyczną" style="--ly-pos: 50% 40%" decoding="async">
+        <div class="hero-dots" role="group" aria-label="Zdjęcia">
+          <button type="button" class="hero-dot" aria-label="Zdjęcie 1" aria-pressed="true"></button>
+          <button type="button" class="hero-dot" aria-label="Zdjęcie 2" aria-pressed="false"></button>
+          <button type="button" class="hero-dot" aria-label="Zdjęcie 3" aria-pressed="false"></button>
+        </div>
         <div class="hero__over">
           <div>
             <h1 id="hero-h">Konstrukcje stalowe w Krasnymstawie</h1>
-            <p class="hero__lead">Tniemy, gniemy, spawamy i frezujemy na 15 własnych maszynach. Przenośniki, podesty i konstrukcje stalowe robimy według Twojej dokumentacji od 1992 roku.</p>
+            <p class="hero__lead">Tniemy, gniemy, spawamy i frezujemy na własnych maszynach. Przenośniki, podesty i konstrukcje stalowe robimy według Twojej dokumentacji od 1992 roku.</p>
             <div class="btn-row"><a class="btn btn--primary" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe">Zapytaj o wycenę</a></div>
           </div>
         </div>
@@ -87,7 +94,7 @@
   <section class="section ground-inverse" id="maszyny" style="--hm: 2" aria-labelledby="maszyny-h">
     <div class="wrap">
       <div class="section-head section-head--row">
-        <h2 id="maszyny-h">15 maszyn w jednym zakładzie</h2>
+        <h2 id="maszyny-h">Maszyny w jednym zakładzie</h2>
         <a class="link" href="park-maszynowy/">Zobacz wszystkie maszyny</a>
       </div>
       <div class="grid machines-grid">
@@ -135,6 +142,7 @@
 </nav>
 
 <script src="js/i18n.js"></script>
+<script src="js/script.js"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>

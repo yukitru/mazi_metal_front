@@ -51,20 +51,26 @@
     <h1 id="page-h">Nowoczesne technologie w jednym zakładzie</h1>
     <p class="t-lead page-lead">Cały proces - od cięcia blach i profili, przez gięcie i spawanie, po obróbkę wykończeniową - realizujemy na własnych maszynach.</p>
 
+      <div class="mtools">
       <div class="filters" role="group" aria-label="Filtruj maszyny według kategorii">
           <button type="button" class="filter" data-filter="all" aria-pressed="true">Wszystkie</button>
-          <button type="button" class="filter" data-filter="ciecie" aria-pressed="false"><span class="filter-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M12 3v8"/><path d="M12 11l-4 7M12 11l4 7M12 11v7"/><path d="M3 21h18"/></svg></span>Cięcie laserowe</button>
-          <button type="button" class="filter" data-filter="giecie" aria-pressed="false"><span class="filter-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h8l8-10"/><path d="M3 21h18"/></svg></span>Gięcie</button>
-          <button type="button" class="filter" data-filter="spawanie" aria-pressed="false"><span class="filter-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .2 1.8 1 3 2.2 3.3C11 8.5 11 6 12 3z"/></svg></span>Spawanie</button>
-          <button type="button" class="filter" data-filter="cnc" aria-pressed="false"><span class="filter-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span>Obróbka CNC</button>
-          <button type="button" class="filter" data-filter="wykonczenie" aria-pressed="false"><span class="filter-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 4.2L17 9l-4.2 1.8L11 15l-1.8-4.2L5 9l4.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg></span>Wykończenie</button>
+          <button type="button" class="filter" data-filter="ciecie" aria-pressed="false">Cięcie laserowe</button>
+          <button type="button" class="filter" data-filter="giecie" aria-pressed="false">Gięcie</button>
+          <button type="button" class="filter" data-filter="spawanie" aria-pressed="false">Spawanie</button>
+          <button type="button" class="filter" data-filter="cnc" aria-pressed="false">Obróbka CNC</button>
+          <button type="button" class="filter" data-filter="wykonczenie" aria-pressed="false">Wykończenie</button>
+      </div>
+        <div class="view-switch" role="group" aria-label="Widok">
+          <button type="button" class="view-btn" data-view="grid" aria-pressed="true" aria-label="Siatka" title="Siatka"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg></button>
+          <button type="button" class="view-btn" data-view="list" aria-pressed="false" aria-label="Lista" title="Lista"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="5" rx="1"/><rect x="1.5" y="9" width="13" height="5" rx="1"/></svg></button>
+        </div>
       </div>
       <div class="mgrid">
           <article class="mcard" data-cat="ciecie">
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-blm-lt8-10">
                 <span class="mcard-photo"><img src="../img/maszyny/blm-lt8-10.png" alt="Laser 3D BLM LT8.10" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M12 3v8"/><path d="M12 11l-4 7M12 11l4 7M12 11v7"/><path d="M3 21h18"/></svg></span><span class="mcard-cat">Cięcie laserowe</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Cięcie laserowe</span></span>
                 <span class="mcard-name">Laser 3D</span>
                 <span class="mcard-model">BLM LT8.10</span>
                 <span class="mcard-vals"><span>6 m</span></span>
@@ -88,7 +94,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-bystronic-fiber">
                 <span class="mcard-photo"><img src="../img/maszyny/bystronic-fiber.png" alt="Wycinarka laserowa Bystronic Fiber 4 kW" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M12 3v8"/><path d="M12 11l-4 7M12 11l4 7M12 11v7"/><path d="M3 21h18"/></svg></span><span class="mcard-cat">Cięcie laserowe</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Cięcie laserowe</span></span>
                 <span class="mcard-name">Wycinarka laserowa</span>
                 <span class="mcard-model">Bystronic Fiber 4 kW</span>
                 <span class="mcard-hint">Szczegóły</span>
@@ -110,7 +116,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-l3-30">
                 <span class="mcard-photo"><img src="../img/maszyny/l3-30.png" alt="Wycinarka laserowa L3-30" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M12 3v8"/><path d="M12 11l-4 7M12 11l4 7M12 11v7"/><path d="M3 21h18"/></svg></span><span class="mcard-cat">Cięcie laserowe</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Cięcie laserowe</span></span>
                 <span class="mcard-name">Wycinarka laserowa</span>
                 <span class="mcard-model">L3-30</span>
                 <span class="mcard-vals"><span>3 kW</span><span>stół 1500 × 3000 mm</span></span>
@@ -134,7 +140,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-amada-hfe">
                 <span class="mcard-photo"><img src="../img/maszyny/amada-hfe.png" alt="Prasa krawędziowa AMADA HFE-MA0170-3" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h8l8-10"/><path d="M3 21h18"/></svg></span><span class="mcard-cat">Gięcie</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Gięcie</span></span>
                 <span class="mcard-name">Prasa krawędziowa</span>
                 <span class="mcard-model">AMADA HFE-MA0170-3</span>
                 <span class="mcard-vals"><span>1700 kN / 3170 mm</span></span>
@@ -158,7 +164,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-safan-e-brake">
                 <span class="mcard-photo"><img src="../img/maszyny/safan-e-brake.png" alt="Prasa krawędziowa SAFAN E-Brake B 100-3100" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h8l8-10"/><path d="M3 21h18"/></svg></span><span class="mcard-cat">Gięcie</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Gięcie</span></span>
                 <span class="mcard-name">Prasa krawędziowa</span>
                 <span class="mcard-model">SAFAN E-Brake B 100-3100</span>
                 <span class="mcard-vals"><span>1000 kN / 3100 mm</span></span>
@@ -182,7 +188,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-e-brake-35-130r">
                 <span class="mcard-photo"><img src="../img/maszyny/e-brake-35-130r.png" alt="Prasa krawędziowa E-Brake 35-130R Premium" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h8l8-10"/><path d="M3 21h18"/></svg></span><span class="mcard-cat">Gięcie</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Gięcie</span></span>
                 <span class="mcard-name">Prasa krawędziowa</span>
                 <span class="mcard-model">E-Brake 35-130R Premium</span>
                 <span class="mcard-vals"><span>60 T / 1,5 m</span></span>
@@ -206,7 +212,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-panasonic-tm-1800">
                 <span class="mcard-photo"><img src="../img/maszyny/panasonic-tm-1800.png" alt="Robot spawalniczy Panasonic TM-1800WGIII" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .2 1.8 1 3 2.2 3.3C11 8.5 11 6 12 3z"/></svg></span><span class="mcard-cat">Spawanie</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Spawanie</span></span>
                 <span class="mcard-name">Robot spawalniczy</span>
                 <span class="mcard-model">Panasonic TM-1800WGIII</span>
                 <span class="mcard-hint">Szczegóły</span>
@@ -228,7 +234,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-fronius">
                 <span class="mcard-photo"><img src="../img/maszyny/fronius.png" alt="Sprzęt spawalniczy Fronius" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .2 1.8 1 3 2.2 3.3C11 8.5 11 6 12 3z"/></svg></span><span class="mcard-cat">Spawanie</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Spawanie</span></span>
                 <span class="mcard-name">Sprzęt spawalniczy</span>
                 <span class="mcard-model">Fronius</span>
                 <span class="mcard-hint">Szczegóły</span>
@@ -250,7 +256,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-siegmund">
                 <span class="mcard-photo"><img src="../img/maszyny/siegmund.png" alt="Wyposażenie SIEGMUND" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .2 1.8 1 3 2.2 3.3C11 8.5 11 6 12 3z"/></svg></span><span class="mcard-cat">Spawanie</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Spawanie</span></span>
                 <span class="mcard-name">Wyposażenie</span>
                 <span class="mcard-model">SIEGMUND</span>
                 <span class="mcard-vals"><span>Stoły spawalnicze i montażowe</span></span>
@@ -274,7 +280,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-haas-tl-2">
                 <span class="mcard-photo"><img src="../img/maszyny/haas-tl-2.png" alt="Tokarka numeryczna HAAS TL-2" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><span class="mcard-cat">Obróbka CNC</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Obróbka CNC</span></span>
                 <span class="mcard-name">Tokarka numeryczna</span>
                 <span class="mcard-model">HAAS TL-2</span>
                 <span class="mcard-hint">Szczegóły</span>
@@ -296,7 +302,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-vf-2">
                 <span class="mcard-photo"><img src="../img/maszyny/vf-2.png" alt="Frezarka pionowa numeryczna VF-2" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><span class="mcard-cat">Obróbka CNC</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Obróbka CNC</span></span>
                 <span class="mcard-name">Frezarka pionowa numeryczna</span>
                 <span class="mcard-model">VF-2</span>
                 <span class="mcard-hint">Szczegóły</span>
@@ -318,7 +324,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-cma-trd">
                 <span class="mcard-photo"><img src="../img/maszyny/cma-trd.png" alt="Frezarka CMA TRD" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><span class="mcard-cat">Obróbka CNC</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Obróbka CNC</span></span>
                 <span class="mcard-name">Frezarka</span>
                 <span class="mcard-model">CMA TRD</span>
                 <span class="mcard-vals"><span>6 × 1 m</span></span>
@@ -342,7 +348,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-scitex-cabilux">
                 <span class="mcard-photo"><img src="../img/maszyny/scitex-cabilux.png" alt="Komora śrutownicza SCITEX Cabilux PC-CL433" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 4.2L17 9l-4.2 1.8L11 15l-1.8-4.2L5 9l4.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg></span><span class="mcard-cat">Wykończenie powierzchni</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Wykończenie powierzchni</span></span>
                 <span class="mcard-name">Komora śrutownicza</span>
                 <span class="mcard-model">SCITEX Cabilux PC-CL433</span>
                 <span class="mcard-vals"><span>4 × 3 × 3 m</span></span>
@@ -366,7 +372,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-qfin-f200-xl">
                 <span class="mcard-photo"><img src="../img/maszyny/qfin-f200-xl.png" alt="Gratownica Qfin F200-XL" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 4.2L17 9l-4.2 1.8L11 15l-1.8-4.2L5 9l4.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg></span><span class="mcard-cat">Wykończenie powierzchni</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Wykończenie powierzchni</span></span>
                 <span class="mcard-name">Gratownica</span>
                 <span class="mcard-model">Qfin F200-XL</span>
                 <span class="mcard-vals"><span>20 cm</span></span>
@@ -390,7 +396,7 @@
             <h3 class="mcard-head">
               <button type="button" class="mcard-toggle" aria-expanded="false" aria-controls="m-rwt-teelline">
                 <span class="mcard-photo"><img src="../img/maszyny/rwt-teelline.png" alt="Maszyna do obróbki wykończeniowej RWT Teelline" loading="lazy" width="319" height="233"></span>
-                <span class="mcard-top"><span class="mcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 4.2L17 9l-4.2 1.8L11 15l-1.8-4.2L5 9l4.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg></span><span class="mcard-cat">Wykończenie powierzchni</span></span>
+                <span class="mcard-top"><span class="mcard-cat">Wykończenie powierzchni</span></span>
                 <span class="mcard-name">Maszyna do obróbki wykończeniowej</span>
                 <span class="mcard-model">RWT Teelline</span>
                 <span class="mcard-vals"><span>130 cm</span></span>

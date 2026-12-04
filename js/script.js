@@ -58,6 +58,26 @@ function applyFilter(cat) {
   });
 }
 
+// przełącznik widoku: siatka albo lista (wybór zapamiętany w przeglądarce)
+const viewBtns = document.querySelectorAll('.view-btn[data-view]');
+const setView = (view, animate) => {
+  const apply = () => {
+    mgrid.classList.toggle('is-list', view === 'list');
+    viewBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
+  };
+  if (!animate || reduceMotion.matches || !mgrid.animate) { apply(); return; }
+  mgrid.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'ease-in' }).finished.then(() => {
+    apply();
+    mgrid.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  });
+};
+try { if (localStorage.getItem('mm-view') === 'list') setView('list', false); } catch (e) {}
+viewBtns.forEach(b => b.addEventListener('click', () => {
+  if (b.getAttribute('aria-pressed') === 'true') return;
+  setView(b.dataset.view, true);
+  try { localStorage.setItem('mm-view', b.dataset.view); } catch (e) {}
+}));
+
 filters.forEach(btn =>
   btn.addEventListener('click', () => {
     if (btn.getAttribute('aria-pressed') === 'true') return;
@@ -65,4 +85,29 @@ filters.forEach(btn =>
     applyFilter(btn.dataset.filter);
   })
 );
+}
+
+// Strona główna: zdjęcia w hero - same zmieniają się co kilka sekund, kropki pozwalają przełączyć ręcznie
+const heroSlides = document.querySelectorAll('.hero-slide');
+const heroDots = document.querySelectorAll('.hero-dot');
+if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
+  const DELAY = 6000;
+  const dotsBox = document.querySelector('.hero-dots');
+  dotsBox.style.setProperty('--hero-delay', DELAY + 'ms');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0, timer = null;
+
+  const show = i => {
+    current = (i + heroSlides.length) % heroSlides.length;
+    heroSlides.forEach((img, n) => img.classList.toggle('is-active', n === current));
+    heroDots.forEach(dot => dot.setAttribute('aria-pressed', 'false'));
+    void dotsBox.offsetWidth; // pasek postępu startuje od zera
+    heroDots[current].setAttribute('aria-pressed', 'true');
+  };
+  const start = () => { if (still) return; clearInterval(timer); timer = setInterval(() => show(current + 1), DELAY); dotsBox.classList.remove('is-paused'); };
+  const stop = () => { clearInterval(timer); timer = null; dotsBox.classList.add('is-paused'); };
+
+  heroDots.forEach((dot, n) => dot.addEventListener('click', () => { show(n); start(); }));
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  start();
 }
