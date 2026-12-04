@@ -18,6 +18,7 @@ const EN = {
   "euro-park WISŁOSAN Tarnobrzeska Specjalna Strefa Ekonomiczna": "euro-park WISŁOSAN Tarnobrzeg Special Economic Zone",
   "Zobacz tablicę informacyjną": "View the information board",
   "Tablica informacyjna: Polska Strefa Inwestycji, euro-park WISŁOSAN": "Information board: Polish Investment Zone, euro-park WISŁOSAN",
+  "Strona główna - Mazurek - Metal | Krasnystaw": "Home - Mazurek - Metal | Krasnystaw, Poland",
   "Dotacje - Mazurek - Metal | Krasnystaw": "Grants - Mazurek - Metal | Krasnystaw",
   "Wzrost konkurencyjności MŚP": "SME competitiveness growth",
   "Rozwój firmy przez zastosowanie nowoczesnych technik wytwarzania": "Growing the company through modern manufacturing techniques",
