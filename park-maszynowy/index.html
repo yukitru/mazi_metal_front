@@ -1,47 +1,56 @@
-<!DOCTYPE html>
-<html lang="pl">
+<!doctype html>
+<html lang="pl" class="subpage" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Park maszynowy - Mazurek - Metal | Krasnystaw</title>
-  <meta name="description" content="Park maszynowy Mazurek - Metal: cięcie laserowe 2D i 3D, prasy krawędziowe, robot spawalniczy, obróbka CNC, śrutowanie i gratowanie.">
-  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=Roboto:wght@300;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Park maszynowy - Mazurek - Metal | Krasnystaw</title>
+<meta name="description" content="Park maszynowy Mazurek - Metal: cięcie laserowe 2D i 3D, prasy krawędziowe, robot spawalniczy, obróbka CNC, śrutowanie i gratowanie.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Park maszynowy - Mazurek - Metal | Krasnystaw">
+<meta property="og:description" content="Park maszynowy Mazurek - Metal: cięcie laserowe 2D i 3D, prasy krawędziowe, robot spawalniczy, obróbka CNC, śrutowanie i gratowanie.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3f4f4">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Roboto:wght@300;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head>
 <body>
-
-  <!-- ===== Nagłówek ===== -->
-  <header>
-    <div class="wrap nav">
-      <a href="../" class="brand" aria-label="Mazurek - Metal - strona główna"><svg class="brand-mark" viewBox="300 80 765 395" aria-hidden="true"><path class="bm-n" d="M310 455V100q0-12 12-12h308q67 0 67 72v295q0 10-10 10h-55q-10 0-10-10V185q0-35-32-35H420q-33 0-33 35v270q0 10-10 10h-57q-10 0-10-10z"/><path class="bm-m" d="M680 90h310q65 0 65 65v300q0 10-10 10h-57q-10 0-10-10V185q0-32-32-32H758q-10 0-18-7z"/></svg><span class="brand-text">mazurek <b>- metal</b></span></a>
-      <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
-      <ul class="menu">
-        <li><a href="../oferta/">Oferta</a></li>
-        <li><a href="../o-firmie/">O firmie</a></li>
-        <li><a href="../park-maszynowy/" class="active">Park maszynowy</a></li>
-        <li><a href="../galeria/">Galeria</a></li>
-        <li><a href="../certyfikaty/">Certyfikaty</a></li>
-        <li><a href="../kontakt/" class="btn btn-sm">Zapytaj o wycenę</a></li>
-        <li class="lang"><button type="button" data-lang="pl" aria-pressed="true">PL</button> / <button type="button" data-lang="en" aria-pressed="false">EN</button></li>
-      </ul>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Przejdź do treści</a>
+    <a class="nav__logo brand" href="../" aria-label="Mazurek - Metal, strona główna"><svg class="brand-mark" viewBox="300 80 765 395" aria-hidden="true"><path class="bm-n" d="M310 455V100q0-12 12-12h308q67 0 67 72v295q0 10-10 10h-55q-10 0-10-10V185q0-35-32-35H420q-33 0-33 35v270q0 10-10 10h-57q-10 0-10-10z"/><path class="bm-m" d="M680 90h310q65 0 65 65v300q0 10-10 10h-57q-10 0-10-10V185q0-32-32-32H758q-10 0-18-7z"/></svg><span class="brand-text">mazurek <b>- metal</b></span></a>
+    <nav class="nav__links" aria-label="Główna">
+      <div class="nav__item"><a class="nav__link" href="../oferta/">Oferta</a></div>
+      <div class="nav__item"><a class="nav__link" href="../park-maszynowy/" aria-current="page">Maszyny</a></div>
+      <div class="nav__item"><a class="nav__link" href="../o-firmie/">Firma</a></div>
+      <div class="nav__item"><a class="nav__link" href="../galeria/">Galeria</a></div>
+      <div class="nav__item"><a class="nav__link" href="../certyfikaty/">Certyfikaty</a></div>
+      <div class="nav__item"><a class="nav__link" href="../kontakt/">Kontakt</a></div>
+    </nav>
+    <div class="nav__actions">
+      <span class="lang"><button type="button" data-lang="pl" aria-pressed="true">PL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+      <a class="btn btn--primary" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe">Zapytaj o wycenę</a>
     </div>
-  </header>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
 
-  <!-- ===== Nagłówek podstrony ===== -->
-  <section class="page-hero">
+<main id="top">
+  <section class="section page" aria-labelledby="page-h">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Ścieżka"><a href="../">Strona główna</a> <span>/</span> Park maszynowy</nav>
-      <h1>Nowoczesne technologie w jednym zakładzie</h1>
-      <p>Cały proces - od cięcia blach i profili, przez gięcie i spawanie, po obróbkę wykończeniową - realizujemy na własnych maszynach.</p>
-    </div>
-  </section>
+    <nav class="crumbs" aria-label="Ścieżka"><a class="link" href="../">Strona główna</a> <span aria-hidden="true">/</span> Park maszynowy</nav>
+    <h1 id="page-h">Nowoczesne technologie w jednym zakładzie</h1>
+    <p class="t-lead page-lead">Cały proces - od cięcia blach i profili, przez gięcie i spawanie, po obróbkę wykończeniową - realizujemy na własnych maszynach.</p>
 
-  <!-- ===== Park maszynowy ===== -->
-  <section class="alt">
-    <div class="wrap">
       <div class="filters" role="group" aria-label="Filtruj maszyny według kategorii">
           <button type="button" class="filter" data-filter="all" aria-pressed="true">Wszystkie</button>
           <button type="button" class="filter" data-filter="ciecie" aria-pressed="false"><span class="filter-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M12 3v8"/><path d="M12 11l-4 7M12 11l4 7M12 11v7"/><path d="M3 21h18"/></svg></span>Cięcie laserowe</button>
@@ -71,7 +80,7 @@
                 <div><dt>Kategoria</dt><dd>Cięcie laserowe</dd></div>
                 <div><dt>Parametry</dt><dd>6 m</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20BLM%20LT8.10">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20BLM%20LT8.10">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -93,7 +102,7 @@
                 <div><dt>Model</dt><dd>Bystronic Fiber 4 kW</dd></div>
                 <div><dt>Kategoria</dt><dd>Cięcie laserowe</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20Bystronic%20Fiber%204%20kW">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20Bystronic%20Fiber%204%20kW">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -117,7 +126,7 @@
                 <div><dt>Kategoria</dt><dd>Cięcie laserowe</dd></div>
                 <div><dt>Parametry</dt><dd>3 kW · stół 1500 × 3000 mm</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20L3-30">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20L3-30">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -141,7 +150,7 @@
                 <div><dt>Kategoria</dt><dd>Gięcie</dd></div>
                 <div><dt>Parametry</dt><dd>1700 kN / 3170 mm</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20AMADA%20HFE-MA0170-3">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20AMADA%20HFE-MA0170-3">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -165,7 +174,7 @@
                 <div><dt>Kategoria</dt><dd>Gięcie</dd></div>
                 <div><dt>Parametry</dt><dd>1000 kN / 3100 mm</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20SAFAN%20E-Brake%20B%20100-3100">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20SAFAN%20E-Brake%20B%20100-3100">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -189,7 +198,7 @@
                 <div><dt>Kategoria</dt><dd>Gięcie</dd></div>
                 <div><dt>Parametry</dt><dd>60 T / 1,5 m</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20E-Brake%2035-130R%20Premium">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20E-Brake%2035-130R%20Premium">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -211,7 +220,7 @@
                 <div><dt>Model</dt><dd>Panasonic TM-1800WGIII</dd></div>
                 <div><dt>Kategoria</dt><dd>Spawanie</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20Panasonic%20TM-1800WGIII">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20Panasonic%20TM-1800WGIII">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -233,7 +242,7 @@
                 <div><dt>Model</dt><dd>Fronius</dd></div>
                 <div><dt>Kategoria</dt><dd>Spawanie</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20Fronius">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20Fronius">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -257,7 +266,7 @@
                 <div><dt>Kategoria</dt><dd>Spawanie</dd></div>
                 <div><dt>Parametry</dt><dd>Stoły spawalnicze i montażowe</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20SIEGMUND">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20SIEGMUND">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -279,7 +288,7 @@
                 <div><dt>Model</dt><dd>HAAS TL-2</dd></div>
                 <div><dt>Kategoria</dt><dd>Obróbka CNC</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20HAAS%20TL-2">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20HAAS%20TL-2">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -301,7 +310,7 @@
                 <div><dt>Model</dt><dd>VF-2</dd></div>
                 <div><dt>Kategoria</dt><dd>Obróbka CNC</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20VF-2">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20VF-2">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -325,7 +334,7 @@
                 <div><dt>Kategoria</dt><dd>Obróbka CNC</dd></div>
                 <div><dt>Parametry</dt><dd>6 × 1 m</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20CMA%20TRD">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20CMA%20TRD">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -349,7 +358,7 @@
                 <div><dt>Kategoria</dt><dd>Wykończenie powierzchni</dd></div>
                 <div><dt>Parametry</dt><dd>4 × 3 × 3 m</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20SCITEX%20Cabilux%20PC-CL433">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20SCITEX%20Cabilux%20PC-CL433">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -373,7 +382,7 @@
                 <div><dt>Kategoria</dt><dd>Wykończenie powierzchni</dd></div>
                 <div><dt>Parametry</dt><dd>20 cm</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20Qfin%20F200-XL">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20Qfin%20F200-XL">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
@@ -397,61 +406,42 @@
                 <div><dt>Kategoria</dt><dd>Wykończenie powierzchni</dd></div>
                 <div><dt>Parametry</dt><dd>130 cm</dd></div>
                 </dl>
-                <a class="btn btn-sm" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20RWT%20Teelline">Zapytaj o tę maszynę</a>
+                <a class="link" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe%20-%20RWT%20Teelline">Zapytaj o tę maszynę</a>
               </div>
             </div>
           </article>
       </div>
     </div>
   </section>
+</main>
 
-  <!-- ===== CTA ===== -->
-  <div class="cta">
-    <div class="wrap">
-      <div>
-        <h2>Masz projekt lub dokumentację?</h2>
-        <p>Prześlij rysunki - przygotujemy wycenę.</p>
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-label="Stopka">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo brand" href="../" aria-label="Mazurek - Metal, strona główna"><svg class="brand-mark" viewBox="300 80 765 395" aria-hidden="true"><path class="bm-n" d="M310 455V100q0-12 12-12h308q67 0 67 72v295q0 10-10 10h-55q-10 0-10-10V185q0-35-32-35H420q-33 0-33 35v270q0 10-10 10h-57q-10 0-10-10z"/><path class="bm-m" d="M680 90h310q65 0 65 65v300q0 10-10 10h-57q-10 0-10-10V185q0-32-32-32H758q-10 0-18-7z"/></svg><span class="brand-text">mazurek <b>- metal</b></span></a>
+          <p class="footer__lede">Zakład obróbki metali i konstrukcji stalowych w Krasnymstawie.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Produkcja</h3><ul><li><a href="../oferta/">Oferta</a></li><li><a href="../park-maszynowy/">Park maszynowy</a></li><li><a href="../galeria/">Galeria</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Firma</h3><ul><li><a href="../o-firmie/">O firmie</a></li><li><a href="../certyfikaty/">Certyfikaty</a></li><li><a href="../kontakt/">Kontakt</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Kontakt</h3><ul><li>ul. Piłsudskiego 95a<br>22-300 Krasnystaw</li><li><a href="tel:+48825763038">+48 82 576 30 38</a></li><li><a href="mailto:info@mazurek-metal.pl">info@mazurek-metal.pl</a></li></ul></div>
       </div>
-      <a class="btn" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe">info@mazurek-metal.pl</a>
+      <div class="footer__legal">
+        <span>&copy; 2026 Mazurek - Metal</span>
+      </div>
     </div>
   </div>
+</footer>
 
-  <!-- ===== Stopka ===== -->
-  <footer>
-    <div class="wrap">
-      <div class="foot">
-        <div>
-          <a href="../" class="brand foot-brand" aria-label="Mazurek - Metal - strona główna"><svg class="brand-mark" viewBox="300 80 765 395" aria-hidden="true"><path class="bm-n" d="M310 455V100q0-12 12-12h308q67 0 67 72v295q0 10-10 10h-55q-10 0-10-10V185q0-35-32-35H420q-33 0-33 35v270q0 10-10 10h-57q-10 0-10-10z"/><path class="bm-m" d="M680 90h310q65 0 65 65v300q0 10-10 10h-57q-10 0-10-10V185q0-32-32-32H758q-10 0-18-7z"/></svg><span class="brand-text">mazurek <b>- metal</b></span></a>
-          <p>Produkcja wyrobów metalowych i konstrukcji stalowych od 1992 roku.</p>
-        </div>
-        <div>
-          <h4>Na skróty</h4>
-          <ul>
-            <li><a href="../oferta/">Oferta</a></li>
-            <li><a href="../o-firmie/">O firmie</a></li>
-            <li><a href="../park-maszynowy/">Park maszynowy</a></li>
-            <li><a href="../galeria/">Galeria</a></li>
-            <li><a href="../certyfikaty/">Certyfikaty</a></li>
-            <li><a href="../kontakt/">Kontakt</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Kontakt</h4>
-          <ul>
-            <li>ul. Piłsudskiego 95a, 22-300 Krasnystaw</li>
-            <li><a href="tel:+48825763038">+48 82 576 30 38</a></li>
-            <li><a href="mailto:info@mazurek-metal.pl">info@mazurek-metal.pl</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="foot-bottom">
-        <span>&copy; 2026 Mazurek - Metal. Wszelkie prawa zastrzeżone.</span>
-        <span>ISO 9001:2015</span>
-      </div>
-    </div>
-  </footer>
+<nav class="actionbar" aria-label="Szybkie akcje">
+  <a class="btn btn--primary" href="mailto:info@mazurek-metal.pl?subject=Zapytanie%20ofertowe">Zapytaj o wycenę</a>
+</nav>
 
-  <script src="../js/i18n.js"></script>
-  <script src="../js/script.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/script.js"></script>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+<script type="module" src="../assets/layout/layout.js"></script>
 </body>
 </html>

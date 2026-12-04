@@ -1,19 +1,4 @@
-const menu = document.querySelector('.menu');
-const burger = document.querySelector('.burger');
-
-// otwieranie/zamykanie menu mobilnego
-burger.addEventListener('click', () => {
-  const open = menu.classList.toggle('open');
-  burger.setAttribute('aria-expanded', open);
-});
-
-// zamykanie menu mobilnego po kliknięciu w link
-document.querySelectorAll('.menu a').forEach(a =>
-  a.addEventListener('click', () => {
-    menu.classList.remove('open');
-    burger.setAttribute('aria-expanded', false);
-  })
-);
+// Strona Park maszynowy: rozwijanie kart i filtrowanie (menu i reszta interakcji: assets/system.js)
 
 // karty maszyn: kliknięcie rozwija szczegóły i duże zdjęcie (otwarta jest tylko jedna karta)
 const machineCards = document.querySelectorAll('.mcard[data-cat]');
@@ -35,6 +20,7 @@ machineCards.forEach(card =>
 // 1) widoczne karty znikają, 2) siatka płynnie zmienia wysokość, 3) nowe karty pojawiają się po kolei
 const filters = document.querySelectorAll('.filter[data-filter]');
 const mgrid = document.querySelector('.mgrid');
+if (mgrid) {
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let filterRun = 0;
 
@@ -79,3 +65,4 @@ filters.forEach(btn =>
     applyFilter(btn.dataset.filter);
   })
 );
+}

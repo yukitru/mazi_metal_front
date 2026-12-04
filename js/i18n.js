@@ -2,6 +2,54 @@
 // Słownik: tekst polski (dokładnie jak w HTML, bez nadmiarowych spacji) -> tekst angielski.
 // Teksty, których nie ma w słowniku (np. nazwy modeli maszyn), zostają bez zmian.
 const EN = {
+  // --- nowa strona główna i elementy wspólne (przebudowa) ---
+  "Mazurek - Metal: konstrukcje stalowe i obróbka metali w Krasnymstawie": "Mazurek - Metal: steel structures and metalworking in Krasnystaw, Poland",
+  "Zakład z Krasnegostawu: cięcie laserowe, gięcie, spawanie zrobotyzowane i obróbka CNC. Przenośniki, podesty i konstrukcje stalowe według dokumentacji klienta.": "A plant in Krasnystaw, Poland: laser cutting, bending, robotic welding and CNC machining. Conveyors, platforms and steel structures built to the customer's documentation.",
+  "Cięcie laserowe, gięcie, spawanie i obróbka CNC na 15 własnych maszynach w Krasnymstawie.": "Laser cutting, bending, welding and CNC machining on 15 of our own machines in Krasnystaw, Poland.",
+  "Przejdź do treści": "Skip to content",
+  "Mazurek - Metal, strona główna": "Mazurek - Metal, home page",
+  "Główna": "Main",
+  "Szybkie akcje": "Quick actions",
+  "Konstrukcje stalowe w Krasnymstawie": "Steel structures from Krasnystaw, Poland",
+  "Spawana rama stalowa z frezowaną płytą montażową": "A welded steel frame with a machined mounting plate",
+  "Tniemy, gniemy, spawamy i frezujemy na 15 własnych maszynach. Przenośniki, podesty i konstrukcje stalowe robimy według Twojej dokumentacji od 1992 roku.": "We cut, bend, weld and mill on 15 of our own machines. We have been building conveyors, platforms and steel structures to your documentation since 1992.",
+  "Maszyny": "Machinery",
+  "Firma": "Company",
+  "Wyroby ze stali na zamówienie": "Steel products made to order",
+  "Od cięcia i gięcia po spawanie i wykończenie.": "From cutting and bending to welding and finishing.",
+  "Pod konkretne zastosowanie i warunki pracy.": "Built for a specific application and operating conditions.",
+  "Podesty robocze, pomosty i platformy obsługowe.": "Work platforms, walkways and maintenance platforms.",
+  "Wyposażenie do transportu wewnętrznego w zakładach i magazynach.": "Equipment for internal transport in factories and warehouses.",
+  "Produkcja według dokumentacji": "Build-to-print production",
+  "Elementy i konstrukcje z rysunków klienta.": "Parts and structures made from the customer's drawings.",
+  "Zobacz całą ofertę": "See all services",
+  "Stalowy podest roboczy z kratą pomostową, barierkami i schodami": "A steel work platform with grating, railings and stairs",
+  "Stalowa konstrukcja przenośników rolkowych i taśmowych w hali": "A steel structure of roller and belt conveyors in a factory hall",
+  "15 maszyn w jednym zakładzie": "15 machines in one plant",
+  "Zobacz wszystkie maszyny": "See all machines",
+  "BLM LT8.10, 6 m": "BLM LT8.10, 6 m",
+  "AMADA HFE-MA0170-3, 1700 kN / 3170 mm": "AMADA HFE-MA0170-3, 1700 kN / 3170 mm",
+  "Cięcie, gięcie i spawanie pod jednym dachem": "Cutting, bending and welding under one roof",
+  "Cały proces, od cięcia blach i profili po obróbkę wykończeniową, robimy na własnych maszynach.": "We do the whole process, from cutting sheet metal and profiles to finishing, on our own machines.",
+  "Cięcie laserowe, stół": "Laser cutting, table",
+  "Gięcie na 3 prasach": "Bending on 3 press brakes",
+  "Spawanie: robot Panasonic": "Welding: Panasonic robot",
+  "Spawacz w masce łączy stalowe elementy, wokół lecą iskry": "A welder in a mask joining steel parts, sparks flying",
+  "O firmie": "About us",
+  "Zaczynaliśmy w 1992 roku jako mały zakład metalowy w Krasnymstawie. Dziś robimy konstrukcje stalowe dla klientów z całej Unii Europejskiej, w systemie jakości": "We started in 1992 as a small metalworking shop in Krasnystaw. Today we build steel structures for customers across the European Union, under the quality system",
+  "Prześlij rysunki do wyceny": "Send your drawings for a quote",
+  "Wyślij dokumentację lub opisz projekt, a przygotujemy wycenę.": "Send your documentation or describe the project and we will prepare a quote.",
+  "Stalowa platforma obsługowa z żółtymi barierkami w hali produkcyjnej": "A steel maintenance platform with yellow railings in a production hall",
+  "Produkcja": "Production",
+  "Zakład obróbki metali i konstrukcji stalowych w Krasnymstawie.": "A metalworking and steel structures plant in Krasnystaw, Poland.",
+  "© 2026 Mazurek - Metal": "© 2026 Mazurek - Metal",
+  "Zdjęcia zrealizowanych konstrukcji przygotowujemy do publikacji. Do tego czasu zobacz maszyny, na których je wykonujemy.": "We are preparing photographs of our finished structures. Until then, see the machines we build them on.",
+  "Zobacz park maszynowy": "See our machinery",
+  "Na czym opieramy naszą pracę": "What our work is built on",
+  "System zarządzania jakością ISO 9001:2015": "ISO 9001:2015 quality management system",
+  "Własny park maszynowy": "Our own machinery",
+  "Od 1992 roku w Krasnymstawie": "In Krasnystaw since 1992",
+
   // --- nawigacja i elementy wspólne ---
   "Menu": "Menu",
   "Oferta": "Services",
@@ -167,7 +215,12 @@ const EN = {
 };
 
 // teksty zaczynające się od prefiksu (np. ["Zdjęcie: ", "Photo: "])
-const EN_PREFIX = [];
+const EN_PREFIX = [
+  ["Prasa krawędziowa ", "Press brake "], ["Wycinarka laserowa ", "Laser cutting machine "], ["Robot spawalniczy ", "Welding robot "],
+  ["Sprzęt spawalniczy ", "Welding equipment "], ["Wyposażenie ", "Equipment "], ["Tokarka numeryczna ", "CNC lathe "],
+  ["Frezarka pionowa numeryczna ", "CNC vertical milling machine "], ["Frezarka ", "Milling machine "], ["Komora śrutownicza ", "Shot blasting booth "],
+  ["Gratownica ", "Deburring machine "], ["Maszyna do obróbki wykończeniowej ", "Finishing machine "],
+];
 
 const MAIL_SUBJECT = { pl: "Zapytanie%20ofertowe", en: "Quote%20request" };
 const LANG_KEY = "mm-lang";
@@ -222,8 +275,16 @@ function setLang(lang) {
   try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
 }
 
+// Strona z momentem (np. word-highlight) dzieli tekst na pojedyncze słowa, więc tam język zmieniamy
+// przez zapis wyboru i przeładowanie strony; na pozostałych stronach tekst podmienia się od razu.
+const hasMoments = !!document.querySelector("[data-moment]");
 document.querySelectorAll(".lang [data-lang]").forEach(b =>
-  b.addEventListener("click", () => setLang(b.dataset.lang))
+  b.addEventListener("click", () => {
+    if (hasMoments) {
+      try { localStorage.setItem(LANG_KEY, b.dataset.lang); } catch (e) {}
+      location.reload();
+    } else setLang(b.dataset.lang);
+  })
 );
 
 let saved = null;

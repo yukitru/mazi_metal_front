@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "obróbka metali i konstrukcje stalowe na zamówienie",
+ "primary": "Zapytaj o wycenę",
+ "rounds": 3,
+ "start": "2026-12-04T14:15:49.050Z",
+ "by": "gate.mjs --start"
+}

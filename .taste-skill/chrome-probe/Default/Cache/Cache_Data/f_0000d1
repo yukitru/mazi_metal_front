@@ -1,0 +1,293 @@
+// Tłumaczenie strony PL -> EN bez przechodzenia na inną stronę.
+// Słownik: tekst polski (dokładnie jak w HTML, bez nadmiarowych spacji) -> tekst angielski.
+// Teksty, których nie ma w słowniku (np. nazwy modeli maszyn), zostają bez zmian.
+const EN = {
+  // --- nowa strona główna i elementy wspólne (przebudowa) ---
+  "Mazurek - Metal: konstrukcje stalowe i obróbka metali w Krasnymstawie": "Mazurek - Metal: steel structures and metalworking in Krasnystaw, Poland",
+  "Zakład z Krasnegostawu: cięcie laserowe, gięcie, spawanie zrobotyzowane i obróbka CNC. Przenośniki, podesty i konstrukcje stalowe według dokumentacji klienta.": "A plant in Krasnystaw, Poland: laser cutting, bending, robotic welding and CNC machining. Conveyors, platforms and steel structures built to the customer's documentation.",
+  "Cięcie laserowe, gięcie, spawanie i obróbka CNC na 15 własnych maszynach w Krasnymstawie.": "Laser cutting, bending, welding and CNC machining on 15 of our own machines in Krasnystaw, Poland.",
+  "Przejdź do treści": "Skip to content",
+  "Mazurek - Metal, strona główna": "Mazurek - Metal, home page",
+  "Główna": "Main",
+  "Szybkie akcje": "Quick actions",
+  "Konstrukcje stalowe w Krasnymstawie": "Steel structures from Krasnystaw, Poland",
+  "Spawana rama stalowa z frezowaną płytą montażową": "A welded steel frame with a machined mounting plate",
+  "Tniemy, gniemy, spawamy i frezujemy na 15 własnych maszynach. Przenośniki, podesty i konstrukcje stalowe robimy według Twojej dokumentacji od 1992 roku.": "We cut, bend, weld and mill on 15 of our own machines. We have been building conveyors, platforms and steel structures to your documentation since 1992.",
+  "Maszyny": "Machinery",
+  "Firma": "Company",
+  "Wyroby ze stali na zamówienie": "Steel products made to order",
+  "Od cięcia i gięcia po spawanie i wykończenie.": "From cutting and bending to welding and finishing.",
+  "Pod konkretne zastosowanie i warunki pracy.": "Built for a specific application and operating conditions.",
+  "Podesty robocze, pomosty i platformy obsługowe.": "Work platforms, walkways and maintenance platforms.",
+  "Wyposażenie do transportu wewnętrznego w zakładach i magazynach.": "Equipment for internal transport in factories and warehouses.",
+  "Produkcja według dokumentacji": "Build-to-print production",
+  "Elementy i konstrukcje z rysunków klienta.": "Parts and structures made from the customer's drawings.",
+  "Zobacz całą ofertę": "See all services",
+  "Stalowy podest roboczy z kratą pomostową, barierkami i schodami": "A steel work platform with grating, railings and stairs",
+  "Stalowa konstrukcja przenośników rolkowych i taśmowych w hali": "A steel structure of roller and belt conveyors in a factory hall",
+  "15 maszyn w jednym zakładzie": "15 machines in one plant",
+  "Zobacz wszystkie maszyny": "See all machines",
+  "BLM LT8.10, 6 m": "BLM LT8.10, 6 m",
+  "AMADA HFE-MA0170-3, 1700 kN / 3170 mm": "AMADA HFE-MA0170-3, 1700 kN / 3170 mm",
+  "Cięcie, gięcie i spawanie pod jednym dachem": "Cutting, bending and welding under one roof",
+  "Cały proces, od cięcia blach i profili po obróbkę wykończeniową, robimy na własnych maszynach.": "We do the whole process, from cutting sheet metal and profiles to finishing, on our own machines.",
+  "Cięcie laserowe, stół": "Laser cutting, table",
+  "Gięcie na 3 prasach": "Bending on 3 press brakes",
+  "Spawanie: robot Panasonic": "Welding: Panasonic robot",
+  "Spawacz w masce łączy stalowe elementy, wokół lecą iskry": "A welder in a mask joining steel parts, sparks flying",
+  "O firmie": "About us",
+  "Zaczynaliśmy w 1992 roku jako mały zakład metalowy w Krasnymstawie. Dziś robimy konstrukcje stalowe dla klientów z całej Unii Europejskiej, w systemie jakości": "We started in 1992 as a small metalworking shop in Krasnystaw. Today we build steel structures for customers across the European Union, under the quality system",
+  "Prześlij rysunki do wyceny": "Send your drawings for a quote",
+  "Wyślij dokumentację lub opisz projekt, a przygotujemy wycenę.": "Send your documentation or describe the project and we will prepare a quote.",
+  "Stalowa platforma obsługowa z żółtymi barierkami w hali produkcyjnej": "A steel maintenance platform with yellow railings in a production hall",
+  "Produkcja": "Production",
+  "Zakład obróbki metali i konstrukcji stalowych w Krasnymstawie.": "A metalworking and steel structures plant in Krasnystaw, Poland.",
+  "© 2026 Mazurek - Metal": "© 2026 Mazurek - Metal",
+  "Zdjęcia z Wikimedia Commons": "Photographs via Wikimedia Commons",
+  "Zdjęcia zrealizowanych konstrukcji przygotowujemy do publikacji. Do tego czasu zobacz maszyny, na których je wykonujemy.": "We are preparing photographs of our finished structures. Until then, see the machines we build them on.",
+  "Zobacz park maszynowy": "See our machinery",
+  "Na czym opieramy naszą pracę": "What our work is built on",
+  "System zarządzania jakością ISO 9001:2015": "ISO 9001:2015 quality management system",
+  "Własny park maszynowy": "Our own machinery",
+  "Od 1992 roku w Krasnymstawie": "In Krasnystaw since 1992",
+
+  // --- nawigacja i elementy wspólne ---
+  "Menu": "Menu",
+  "Oferta": "Services",
+  "O firmie": "About us",
+  "Park maszynowy": "Machinery",
+  "Galeria": "Gallery",
+  "Certyfikaty": "Certificates",
+  "Kontakt": "Contact",
+  "Zapytaj o wycenę": "Request a quote",
+  "Ścieżka": "Breadcrumb",
+  "Strona główna": "Home",
+  "Masz projekt lub dokumentację?": "Have a project or technical drawings?",
+  "Prześlij rysunki - przygotujemy wycenę.": "Send us your drawings - we will prepare a quote.",
+  "Produkcja wyrobów metalowych i konstrukcji stalowych od 1992 roku.": "Manufacturing metal products and steel structures since 1992.",
+  "Na skróty": "Quick links",
+  "ul. Piłsudskiego 95a, 22-300 Krasnystaw": "ul. Piłsudskiego 95a, 22-300 Krasnystaw, Poland",
+  "© 2026 Mazurek - Metal. Wszelkie prawa zastrzeżone.": "© 2026 Mazurek - Metal. All rights reserved.",
+
+  // --- strona główna ---
+  "Mazurek - Metal - konstrukcje stalowe i obróbka metali | Krasnystaw": "Mazurek - Metal - steel structures and metalworking | Krasnystaw, Poland",
+  "Mazurek - Metal z Krasnegostawu - od 1992 roku produkujemy wyroby metalowe: konstrukcje stalowe, przenośniki, platformy i podesty. Cięcie laserowe, gięcie, spawanie zrobotyzowane, obróbka CNC. ISO 9001:2015.":
+    "Mazurek - Metal from Krasnystaw, Poland - manufacturing metal products since 1992: steel structures, conveyors, platforms and walkways. Laser cutting, bending, robotic welding, CNC machining. ISO 9001:2015.",
+  "Krasnystaw · od 1992 roku": "Krasnystaw, Poland · since 1992",
+  "Konstrukcje stalowe i obróbka metali na zamówienie": "Custom steel structures and metalworking",
+  "Produkujemy wyroby metalowe dla przemysłu - od przenośników i platform po kompletne konstrukcje stalowe. Realizujemy zlecenia według Twojej dokumentacji lub projektujemy rozwiązanie od podstaw.":
+    "We manufacture metal products for industry - from conveyors and platforms to complete steel structures. We work to your documentation or design a solution from scratch.",
+  "Wyślij zapytanie": "Send an inquiry",
+  "Zobacz park maszynowy": "See our machinery",
+  "rok założenia firmy": "year the company was founded",
+  "certyfikowany system jakości": "certified quality management system",
+  "maszyn": "machines",
+  "laser, CNC, gięcie, roboty spawalnicze": "laser, CNC, bending, welding robots",
+  "UE": "EU",
+  "klienci w całej Unii Europejskiej": "customers across the European Union",
+  "Poznaj nas": "Get to know us",
+  "Wszystko, czego potrzebujesz": "Everything you need",
+  "Wybierz zakładkę, aby dowiedzieć się więcej o naszej ofercie, zakładzie i realizacjach.": "Choose a section to learn more about our services, our plant and our projects.",
+  "Konstrukcje stalowe, przenośniki, platformy, produkcja wg dokumentacji i zlecenia niestandardowe.": "Steel structures, conveyors, platforms, build-to-print production and custom orders.",
+  "Zobacz więcej": "Learn more",
+  "Ponad 30 lat doświadczenia w obróbce metali i klienci z całej Unii Europejskiej.": "Over 30 years of metalworking experience and customers across the European Union.",
+  "Cięcie laserowe, gięcie, spawanie zrobotyzowane, obróbka CNC i wykończenie powierzchni.": "Laser cutting, bending, robotic welding, CNC machining and surface finishing.",
+  "Wybrane konstrukcje i elementy wykonane w naszym zakładzie.": "Selected structures and components made in our plant.",
+  "System zarządzania jakością ISO 9001:2015 oraz projekty współfinansowane ze środków publicznych.": "ISO 9001:2015 quality management system and publicly co-funded projects.",
+  "Adres, telefony do działów i mapa dojazdu do zakładu w Krasnymstawie.": "Address, department phone numbers and directions to our plant in Krasnystaw.",
+
+  // --- certyfikaty ---
+  "Certyfikaty i dotacje - Mazurek - Metal | Krasnystaw": "Certificates and grants - Mazurek - Metal | Krasnystaw, Poland",
+  "Mazurek - Metal posiada system zarządzania jakością zgodny z normą ISO 9001:2015. Informacje o projektach współfinansowanych ze środków publicznych.":
+    "Mazurek - Metal operates a quality management system compliant with ISO 9001:2015. Information on publicly co-funded projects.",
+  "Certyfikowana jakość": "Certified quality",
+  "Jakość kontrolujemy na każdym etapie produkcji - potwierdza to wdrożony system zarządzania jakością.": "We control quality at every stage of production - as confirmed by our quality management system.",
+  "Posiadamy wdrożony system zarządzania jakością zgodny z normą ISO 9001:2015, który obejmuje cały proces produkcji.": "We have implemented a quality management system compliant with ISO 9001:2015 that covers the entire production process.",
+  "Pobierz certyfikat (PDF)": "Download the certificate (PDF)",
+  "Dotacje": "Grants",
+  "Firma realizuje projekty współfinansowane ze środków publicznych. Szczegółowe informacje o projektach znajdują się w zakładce „Dotacje”.":
+    "The company carries out projects co-funded from public funds. Details of the projects can be found in the “Grants” section.",
+  "Informacje o dotacjach": "Information about grants",
+
+  // --- galeria ---
+  "Galeria realizacji - Mazurek - Metal | Krasnystaw": "Project gallery - Mazurek - Metal | Krasnystaw, Poland",
+  "Galeria realizacji Mazurek - Metal - konstrukcje stalowe i elementy metalowe wykonane w naszym zakładzie w Krasnymstawie.": "Mazurek - Metal project gallery - steel structures and metal components made in our plant in Krasnystaw, Poland.",
+  "Nasze realizacje": "Our projects",
+  "zdjęcie realizacji": "project photo",
+  "zdjęcie": "photo",
+
+  // --- kontakt ---
+  "Kontakt - Mazurek - Metal | Krasnystaw": "Contact - Mazurek - Metal | Krasnystaw, Poland",
+  "Kontakt z Mazurek - Metal: ul. Piłsudskiego 95a, 22-300 Krasnystaw. Tel. +48 82 576 30 38, e-mail info@mazurek-metal.pl.": "Contact Mazurek - Metal: ul. Piłsudskiego 95a, 22-300 Krasnystaw, Poland. Phone +48 82 576 30 38, e-mail info@mazurek-metal.pl.",
+  "Skontaktuj się z nami": "Get in touch",
+  "Prześlij rysunki lub opisz swój projekt - przygotujemy wycenę.": "Send us your drawings or describe your project - we will prepare a quote.",
+  "Adres": "Address",
+  "22-300 Krasnystaw": "22-300 Krasnystaw, Poland",
+  "NIP: 564 178 95 21": "VAT ID: PL 564 178 95 21",
+  "E-mail": "E-mail",
+  "Telefon": "Phone",
+  "Biuro": "Office",
+  "Produkcja": "Production",
+  "+48 82 576 30 38 wew. 231": "+48 82 576 30 38 ext. 231",
+  "Księgowość": "Accounting",
+  "+48 82 576 30 38 wew. 234": "+48 82 576 30 38 ext. 234",
+  "Kadry": "HR",
+  "Mapa - Mazurek - Metal, Krasnystaw": "Map - Mazurek - Metal, Krasnystaw",
+
+  // --- o firmie ---
+  "O firmie - Mazurek - Metal | Krasnystaw": "About us - Mazurek - Metal | Krasnystaw, Poland",
+  "Mazurek - Metal - zakład metalowy z Krasnegostawu działający od 1992 roku. Ponad 30 lat doświadczenia w obróbce metali, klienci z całej Unii Europejskiej.":
+    "Mazurek - Metal - a metalworking plant in Krasnystaw, Poland, operating since 1992. Over 30 years of experience, customers across the European Union.",
+  "Ponad 30 lat doświadczenia w obróbce metali": "Over 30 years of metalworking experience",
+  "Od niewielkiego zakładu w Krasnymstawie do przedsiębiorstwa, któremu ufają klienci z całej Unii Europejskiej.": "From a small workshop in Krasnystaw to a company trusted by customers across the European Union.",
+  "Historia firmy": "Company history",
+  "Od 1992 roku w Krasnymstawie": "In Krasnystaw since 1992",
+  "Firma Mazurek - Metal powstała w 1992 roku jako niewielki zakład metalowy działający na rynku krajowym. Konsekwencja, wyszkolony zespół i kontrola produkcji na każdym etapie pozwoliły nam rozwinąć się w przedsiębiorstwo, któremu zaufali klienci z całej Unii Europejskiej.":
+    "Mazurek - Metal was founded in 1992 as a small metalworking shop serving the domestic market. Persistence, a well-trained team and control over every stage of production have allowed us to grow into a company trusted by customers across the European Union.",
+  "Stale inwestujemy w nowoczesny park maszynowy i rozwój kompetencji pracowników - dzięki temu możemy konkurować na najwyższym poziomie jakości.":
+    "We continuously invest in modern machinery and in our employees' skills - which lets us compete at the highest level of quality.",
+  "miejsce na zdjęcie zakładu": "placeholder for a photo of the plant",
+  "początek działalności w Krasnymstawie": "the year we started in Krasnystaw",
+  "Jakość i zespół": "Quality and team",
+  "Na czym opieramy naszą pracę": "What our work is built on",
+  "Kontrola jakości na każdym etapie produkcji": "Quality control at every stage of production",
+  "Doświadczony, zgrany zespół fachowców": "An experienced, close-knit team of specialists",
+  "Certyfikowany system zarządzania jakością ISO 9001:2015 -": "Certified ISO 9001:2015 quality management system -",
+  "zobacz certyfikat": "see the certificate",
+  "Własny park maszynowy -": "Our own machinery -",
+  "poznaj nasze maszyny": "see our machines",
+
+  // --- oferta ---
+  "Oferta - Mazurek - Metal | Krasnystaw": "Services - Mazurek - Metal | Krasnystaw, Poland",
+  "Oferta Mazurek - Metal: logistyka przemysłowa, przenośniki transportowe, platformy i podesty, konstrukcje stalowe, produkcja wg dokumentacji i zlecenia niestandardowe.":
+    "Mazurek - Metal services: industrial logistics, conveyors, platforms and walkways, steel structures, build-to-print production and custom orders.",
+  "Co dla Ciebie wykonamy": "What we can make for you",
+  "Obsługujemy zarówno produkcję seryjną według dokumentacji klienta, jak i nietypowe zlecenia wymagające analizy i projektowania.": "We handle both series production to customer documentation and unusual orders that require analysis and design.",
+  "Logistyka przemysłowa": "Industrial logistics",
+  "Elementy i wyposażenie usprawniające transport wewnętrzny w zakładach produkcyjnych i magazynach.": "Components and equipment that streamline internal transport in factories and warehouses.",
+  "Przenośniki transportowe": "Conveyors",
+  "Konstrukcje przenośników wykonywane pod konkretne zastosowanie i warunki pracy.": "Conveyor structures built for a specific application and operating conditions.",
+  "Platformy i podesty": "Platforms and walkways",
+  "Podesty robocze, pomosty i platformy obsługowe dla przemysłu.": "Work platforms, walkways and maintenance platforms for industry.",
+  "Konstrukcje stalowe": "Steel structures",
+  "Kompleksowe wykonawstwo konstrukcji stalowych - od cięcia i gięcia po spawanie i wykończenie.": "Complete fabrication of steel structures - from cutting and bending to welding and finishing.",
+  "Produkcja wg dokumentacji": "Build-to-print production",
+  "Wykonujemy elementy i konstrukcje na podstawie rysunków i dokumentacji dostarczonej przez klienta.": "We manufacture components and structures based on drawings and documentation supplied by the customer.",
+  "Zlecenia niestandardowe": "Custom orders",
+  "Podejmujemy się nietypowych realizacji, które wymagają prac analitycznych i projektowych.": "We take on unusual projects that require analysis and design work.",
+
+  // --- park maszynowy ---
+  "Park maszynowy - Mazurek - Metal | Krasnystaw": "Machinery - Mazurek - Metal | Krasnystaw, Poland",
+  "Park maszynowy Mazurek - Metal: cięcie laserowe 2D i 3D, prasy krawędziowe, robot spawalniczy, obróbka CNC, śrutowanie i gratowanie.":
+    "Mazurek - Metal machinery: 2D and 3D laser cutting, press brakes, welding robot, CNC machining, shot blasting and deburring.",
+  "Nowoczesne technologie w jednym zakładzie": "Modern technology under one roof",
+  "Cały proces - od cięcia blach i profili, przez gięcie i spawanie, po obróbkę wykończeniową - realizujemy na własnych maszynach.":
+    "We carry out the whole process - from cutting sheet metal and profiles, through bending and welding, to finishing - on our own machines.",
+  "Szczegóły": "Details",
+  "Rodzaj maszyny": "Machine type",
+  "Model": "Model",
+  "Kategoria": "Category",
+  "Parametry": "Specifications",
+  "Zapytaj o tę maszynę": "Ask about this machine",
+  "Filtruj maszyny według kategorii": "Filter machines by category",
+  "Wszystkie": "All",
+  "Wykończenie": "Finishing",
+  "Cięcie laserowe": "Laser cutting",
+  "Gięcie": "Bending",
+  "Spawanie": "Welding",
+  "Obróbka CNC": "CNC machining",
+  "Wykończenie powierzchni": "Surface finishing",
+  "Laser 3D": "3D laser",
+  "Wycinarka laserowa": "Laser cutting machine",
+  "stół 1500 × 3000 mm": "table 1500 × 3000 mm",
+  "Prasa krawędziowa": "Press brake",
+  "60 T / 1,5 m": "60 T / 1.5 m",
+  "3 kW · stół 1500 × 3000 mm": "3 kW · table 1500 × 3000 mm",
+  "Robot spawalniczy": "Welding robot",
+  "Sprzęt spawalniczy": "Welding equipment",
+  "Wyposażenie": "Equipment",
+  "Stoły spawalnicze i montażowe": "Welding and assembly tables",
+  "Tokarka numeryczna": "CNC lathe",
+  "Frezarka pionowa numeryczna": "CNC vertical milling machine",
+  "Frezarka": "Milling machine",
+  "Komora śrutownicza": "Shot blasting booth",
+  "Gratownica": "Deburring machine",
+  "Maszyna do obróbki wykończeniowej": "Finishing machine",
+};
+
+// teksty zaczynające się od prefiksu (np. ["Zdjęcie: ", "Photo: "])
+const EN_PREFIX = [
+  ["Prasa krawędziowa ", "Press brake "], ["Wycinarka laserowa ", "Laser cutting machine "], ["Robot spawalniczy ", "Welding robot "],
+  ["Sprzęt spawalniczy ", "Welding equipment "], ["Wyposażenie ", "Equipment "], ["Tokarka numeryczna ", "CNC lathe "],
+  ["Frezarka pionowa numeryczna ", "CNC vertical milling machine "], ["Frezarka ", "Milling machine "], ["Komora śrutownicza ", "Shot blasting booth "],
+  ["Gratownica ", "Deburring machine "], ["Maszyna do obróbki wykończeniowej ", "Finishing machine "],
+];
+
+const MAIL_SUBJECT = { pl: "Zapytanie%20ofertowe", en: "Quote%20request" };
+const LANG_KEY = "mm-lang";
+
+const toEn = text => {
+  if (text in EN) return EN[text];
+  for (const [pl, en] of EN_PREFIX) if (text.startsWith(pl)) return en + text.slice(pl.length);
+  return null;
+};
+
+// zapamiętanie oryginalnych (polskich) tekstów
+const textNodes = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+  acceptNode: n => n.parentElement.closest("script, style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+});
+while (walker.nextNode()) {
+  const node = walker.currentNode;
+  const raw = node.nodeValue;
+  const key = raw.replace(/\s+/g, " ").trim();
+  const en = key && toEn(key);
+  if (en != null) {
+    const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
+    textNodes.push({ node, pl: raw, en: lead + en + trail });
+  }
+}
+
+const attrs = [];
+document.querySelectorAll("[alt], [aria-label], [placeholder], [title], meta[name='description']").forEach(el =>
+  ["alt", "aria-label", "placeholder", "title", "content"].forEach(a => {
+    const v = el.getAttribute(a);
+    if (!v || (a === "content" && el.tagName !== "META")) return;
+    const en = toEn(v.replace(/\s+/g, " ").trim());
+    if (en != null) attrs.push({ el, a, pl: v, en });
+  })
+);
+
+const plTitle = document.title;
+const mailLinks = [...document.querySelectorAll('a[href^="mailto:"]')];
+
+function setLang(lang) {
+  const en = lang === "en";
+  textNodes.forEach(t => { t.node.nodeValue = en ? t.en : t.pl; });
+  attrs.forEach(t => t.el.setAttribute(t.a, en ? t.en : t.pl));
+  document.title = en ? (toEn(plTitle) ?? plTitle) : plTitle;
+  document.documentElement.lang = en ? "en" : "pl";
+  mailLinks.forEach(a => {
+    a.href = a.getAttribute("href").replace(MAIL_SUBJECT[en ? "pl" : "en"], MAIL_SUBJECT[lang]);
+  });
+  document.querySelectorAll(".lang [data-lang]").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.lang === lang)
+  );
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+}
+
+// Strona z momentem (np. word-highlight) dzieli tekst na pojedyncze słowa, więc tam język zmieniamy
+// przez zapis wyboru i przeładowanie strony; na pozostałych stronach tekst podmienia się od razu.
+const hasMoments = !!document.querySelector("[data-moment]");
+document.querySelectorAll(".lang [data-lang]").forEach(b =>
+  b.addEventListener("click", () => {
+    if (hasMoments) {
+      try { localStorage.setItem(LANG_KEY, b.dataset.lang); } catch (e) {}
+      location.reload();
+    } else setLang(b.dataset.lang);
+  })
+);
+
+let saved = null;
+try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
+if (saved === "en") setLang("en");
