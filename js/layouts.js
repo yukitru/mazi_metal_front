@@ -1,8 +1,10 @@
-// Przełącznik układu strony (15 wersji: oryginalna + 14 z css/layouts.css).
-// Strzałki ‹ › zmieniają układ po kolei (też klawisze Alt + ← / →), kliknięcie w nazwę otwiera listę wszystkich.
-// Ładowany w <head>, więc wybrany układ jest ustawiony, zanim strona się narysuje. Wybór zapamiętany w przeglądarce.
+// Dwa przełączniki w lewym dolnym rogu:
+//  - Układ (15 wersji z css/layouts.css): inne kolory, fonty i rozkład; strzałki ‹ › albo Alt + ← / →
+//  - Struktura (6 wersji): oryginalne kolory i font, całkiem inny układ stron; strzałki ‹ › albo Alt + ↑ / ↓
+//  - Maszyny (5 widoków, tylko w parku maszyn): sam sposób wyświetlania kafelków maszyn
+// Wybranie układu wyłącza strukturę i odwrotnie (wraca do oryginału), żeby się nie mieszały.
+// Ładowany w <head>, więc wybór jest ustawiony, zanim strona się narysuje. Zapamiętany w przeglądarce.
 (function () {
-  const KEY = 'mm-layout';
   const LAYOUTS = [
     { id: '',        pl: 'Oryginalny',      en: 'Original',       dpl: 'obecny układ',                        den: 'current layout',                 bg: '#f3f4f4', accent: '#1eb8cb', font: null },
     { id: 'katalog', pl: 'Katalog',         en: 'Catalogue',      dpl: 'wyśrodkowany, logo nad menu',         den: 'centred, logo above the menu',   bg: '#f6f1e7', accent: '#a3472b', font: 'family=Source+Serif+4:opsz,wght@8..60,400..600&family=Libre+Franklin:wght@400..700' },
@@ -20,10 +22,26 @@
     { id: 'lustro',  pl: 'Lustro',          en: 'Mirror',         dpl: 'odbity układ, grafit i limonka',      den: 'mirrored layout, graphite and lime', bg: '#ecece8', accent: '#8fb31d', font: 'family=Bricolage+Grotesque:opsz,wght@12..96,400..800' },
     { id: 'panorama',pl: 'Panorama',        en: 'Panorama',       dpl: 'zdjęcie na całą szerokość, bursztyn', den: 'edge-to-edge photo, amber',      bg: '#f4f2ee', accent: '#f08c00', font: 'family=Outfit:wght@400..700' },
   ];
+  const STRUCTS = [
+    { id: '',        pl: 'Oryginalna',      en: 'Original',       dpl: 'obecny układ stron',                  den: 'current page layout' },
+    { id: 'pelny',   pl: 'Pełny ekran',     en: 'Full screen',    dpl: 'zdjęcie na cały ekran, tekst na dole', den: 'full-screen photo, text at the bottom' },
+    { id: 'centrum', pl: 'Wyśrodkowana',    en: 'Centred',        dpl: 'wszystko w jednej osi, duże okno',    den: 'one axis, one big window' },
+    { id: 'slowo',   pl: 'Wielkie słowo',   en: 'Big word',       dpl: 'ogromny nagłówek na całą szerokość',  den: 'huge full-width headline' },
+    { id: 'kolaz',   pl: 'Kolaż',           en: 'Collage',        dpl: 'trzy zdjęcia ułożone na sobie',       den: 'three stacked photos' },
+    { id: 'kino',    pl: 'Kino',            en: 'Cinema',         dpl: 'ciemna, kadr filmowy',                den: 'dark, film frame' },
+  ];
+  const MVIEWS = [
+    { id: '',        pl: 'Oryginalne',      en: 'Original',       dpl: 'obecne kafelki maszyn',               den: 'current machine tiles' },
+    { id: 'duze',    pl: 'Duże zdjęcia',    en: 'Big photos',     dpl: 'dwie kolumny, duże zdjęcia',          den: 'two columns, big photos' },
+    { id: 'poziome', pl: 'Poziome karty',   en: 'Wide cards',     dpl: 'zdjęcie z lewej, opis z prawej',      den: 'photo left, text right' },
+    { id: 'male',    pl: 'Małe kafle',      en: 'Small tiles',    dpl: 'dużo maszyn naraz, sam obraz i nazwa', den: 'many at once, photo and name' },
+    { id: 'nakladka',pl: 'Nakładka',        en: 'Overlay',        dpl: 'nazwa na ciemnym pasku na zdjęciu',   den: 'name on a dark strip over the photo' },
+  ];
   const root = document.documentElement;
-  const index = id => Math.max(0, LAYOUTS.findIndex(t => t.id === id));
-  const read = () => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } };
+  const get = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   try { localStorage.removeItem('mm-theme'); } catch (e) {}
+  const lang = () => (get('mm-lang') === 'en' ? 'en' : 'pl');
 
   function loadFont(t) {
     if (!t.font || document.querySelector(`link[data-layout-font="${t.id}"]`)) return;
@@ -32,68 +50,93 @@
     l.href = `https://fonts.googleapis.com/css2?${t.font}&display=swap`;
     document.head.appendChild(l);
   }
-  function apply(i) {
-    const t = LAYOUTS[(i + LAYOUTS.length) % LAYOUTS.length];
-    if (t.id) root.setAttribute('data-layout', t.id); else root.removeAttribute('data-layout');
-    loadFont(t);
-    try { localStorage.setItem(KEY, t.id); } catch (e) {}
-    return t;
+
+  const SW = {
+    layout: { list: LAYOUTS, key: 'mm-layout', attr: 'data-layout', cls: '', keys: ['ArrowLeft', 'ArrowRight'],
+      label: { pl: 'Układ: ', en: 'Layout: ' }, all: { pl: 'Wszystkie układy, teraz: ', en: 'All layouts, now: ' },
+      prev: { pl: 'Poprzedni układ', en: 'Previous layout' }, next: { pl: 'Następny układ', en: 'Next layout' } },
+    struct: { list: STRUCTS, key: 'mm-struct', attr: 'data-struct', cls: 'theme-switch--struct', keys: ['ArrowDown', 'ArrowUp'],
+      label: { pl: 'Struktura: ', en: 'Structure: ' }, all: { pl: 'Wszystkie struktury, teraz: ', en: 'All structures, now: ' },
+      prev: { pl: 'Poprzednia struktura', en: 'Previous structure' }, next: { pl: 'Następna struktura', en: 'Next structure' } },
+    mview: { list: MVIEWS, key: 'mm-mview', attr: 'data-mview', cls: 'theme-switch--mview', keys: [],
+      label: { pl: 'Maszyny: ', en: 'Machines: ' }, all: { pl: 'Widoki maszyn, teraz: ', en: 'Machine views, now: ' },
+      prev: { pl: 'Poprzedni widok maszyn', en: 'Previous machine view' }, next: { pl: 'Następny widok maszyn', en: 'Next machine view' } },
+  };
+  const idx = (sw, id) => Math.max(0, sw.list.findIndex(t => t.id === id));
+  const current = sw => idx(sw, root.getAttribute(sw.attr) || '');
+  function set(sw, i) {
+    const t = sw.list[(i + sw.list.length) % sw.list.length];
+    if (t.id) root.setAttribute(sw.attr, t.id); else root.removeAttribute(sw.attr);
+    loadFont(t); put(sw.key, t.id);
   }
-  const saved = LAYOUTS[index(read())];
-  if (saved.id) root.setAttribute('data-layout', saved.id);
-  loadFont(saved);
+  function apply(sw, i) {
+    set(sw, i);
+    if (sw !== SW.mview && root.getAttribute(sw.attr)) set(sw === SW.layout ? SW.struct : SW.layout, 0);   // jeden albo drugi
+  }
+  // start: zapisany wybór (gdyby oba były zapisane, wygrywa struktura)
+  set(SW.layout, idx(SW.layout, get(SW.layout.key)));
+  set(SW.struct, idx(SW.struct, get(SW.struct.key)));
+  if (root.getAttribute('data-struct')) set(SW.layout, 0);
+  set(SW.mview, idx(SW.mview, get(SW.mview.key)));
 
-  const lang = () => { try { return localStorage.getItem('mm-lang') === 'en' ? 'en' : 'pl'; } catch (e) { return 'pl'; } };
-  const current = () => index(root.getAttribute('data-layout') || '');
-  const swatch = t => `background: linear-gradient(135deg, ${t.bg} 50%, ${t.accent} 50%)`;
+  const swatchOf = (sw, t) => sw === SW.layout
+    ? `background: linear-gradient(135deg, ${t.bg} 50%, ${t.accent} 50%)`
+    : sw === SW.mview ? 'background: repeating-linear-gradient(90deg, #2b2b2b 0 4px, #f3f4f4 4px 7px), #f3f4f4; background-size: 100% 50%; background-repeat: no-repeat; background-position: center'
+    : 'background: conic-gradient(#2b2b2b 0 25%, #f3f4f4 0 50%, #1eb8cb 0 75%, #f3f4f4 0)';
+  const renders = [];
+  const renderAll = () => renders.forEach(r => r());
 
-  function build() {
+  function build(sw) {
     const box = document.createElement('div');
-    box.className = 'theme-switch';
+    box.className = ('theme-switch ' + sw.cls).trim();
     box.innerHTML = `<div class="theme-switch__bar">
         <button type="button" class="theme-switch__arrow" data-step="-1">&#8249;</button>
         <button type="button" class="theme-switch__btn" aria-haspopup="true" aria-expanded="false">
           <span class="theme-switch__dot"></span><span class="theme-switch__label"></span><span class="theme-switch__count"></span></button>
         <button type="button" class="theme-switch__arrow" data-step="1">&#8250;</button>
       </div>
-      <ul class="theme-switch__menu" role="menu" hidden>${LAYOUTS.map((t, i) =>
+      <ul class="theme-switch__menu" role="menu" hidden>${sw.list.map((t, i) =>
         `<li role="none"><button type="button" role="menuitemradio" class="theme-switch__opt" data-index="${i}">
-          <span class="theme-switch__dot" style="${swatch(t)}"></span><span><span class="theme-switch__name"></span><small></small></span></button></li>`).join('')}</ul>`;
+          <span class="theme-switch__dot" style="${swatchOf(sw, t)}"></span><span><span class="theme-switch__name"></span><small></small></span></button></li>`).join('')}</ul>`;
     document.body.appendChild(box);
     const btn = box.querySelector('.theme-switch__btn'), menu = box.querySelector('.theme-switch__menu');
     const [prev, next] = box.querySelectorAll('.theme-switch__arrow');
 
     function render() {
-      const i = current(), t = LAYOUTS[i], l = lang(), en = l === 'en';
-      btn.querySelector('.theme-switch__dot').setAttribute('style', swatch(t));
-      btn.querySelector('.theme-switch__label').textContent = (en ? 'Layout: ' : 'Układ: ') + t[l];
-      btn.querySelector('.theme-switch__count').textContent = `${i + 1}/${LAYOUTS.length}`;
-      btn.setAttribute('aria-label', (en ? 'All layouts, now: ' : 'Wszystkie układy, teraz: ') + t[l]);
-      prev.setAttribute('aria-label', en ? 'Previous layout' : 'Poprzedni układ');
-      next.setAttribute('aria-label', en ? 'Next layout' : 'Następny układ');
-      prev.title = prev.getAttribute('aria-label'); next.title = next.getAttribute('aria-label');
+      const i = current(sw), t = sw.list[i], l = lang();
+      btn.querySelector('.theme-switch__dot').setAttribute('style', swatchOf(sw, t));
+      btn.querySelector('.theme-switch__label').textContent = sw.label[l] + t[l];
+      btn.querySelector('.theme-switch__count').textContent = `${i + 1}/${sw.list.length}`;
+      btn.setAttribute('aria-label', sw.all[l] + t[l]);
+      prev.setAttribute('aria-label', sw.prev[l]); next.setAttribute('aria-label', sw.next[l]);
+      prev.title = sw.prev[l]; next.title = sw.next[l];
       box.querySelectorAll('.theme-switch__opt').forEach(o => {
-        const ot = LAYOUTS[+o.dataset.index];
+        const ot = sw.list[+o.dataset.index];
         o.querySelector('.theme-switch__name').textContent = ot[l];
-        o.querySelector('small').textContent = en ? ot.den : ot.dpl;
+        o.querySelector('small').textContent = l === 'en' ? ot.den : ot.dpl;
         o.setAttribute('aria-checked', +o.dataset.index === i);
       });
     }
+    renders.push(render);
     const open = v => { menu.hidden = !v; btn.setAttribute('aria-expanded', v); };
-    const step = d => { apply(current() + d); render(); };
+    const step = d => { apply(sw, current(sw) + d); renderAll(); };
     prev.addEventListener('click', () => step(-1));
     next.addEventListener('click', () => step(1));
     btn.addEventListener('click', () => open(menu.hidden));
     box.querySelectorAll('.theme-switch__opt').forEach(o => o.addEventListener('click', () => {
-      apply(+o.dataset.index); render(); open(false); btn.focus();
+      apply(sw, +o.dataset.index); renderAll(); open(false); btn.focus();
     }));
     document.addEventListener('click', e => { if (!box.contains(e.target)) open(false); });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); }
-      if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); }
+      if (e.altKey && sw.keys.includes(e.key)) { e.preventDefault(); step(e.key === sw.keys[0] ? -1 : 1); }
     });
-    document.addEventListener('click', e => { if (e.target.closest('[data-lang]')) setTimeout(render, 0); });   // PL / EN
-    render();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  function init() {
+    build(SW.layout); build(SW.struct);
+    if (document.querySelector('.mgrid')) build(SW.mview);   // tylko w parku maszyn
+    renderAll();
+    document.addEventListener('click', e => { if (e.target.closest('[data-lang]')) setTimeout(renderAll, 0); });   // PL / EN
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

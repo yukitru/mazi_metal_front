@@ -35,8 +35,8 @@ html[data-layout="katalog"] .filters { justify-content: center; }
   html[data-layout="katalog"] .nav__link { text-transform: uppercase; letter-spacing: .1em; font-size: 12.5px; }
 
   /* hero: zdjęcie u góry, tekst wyśrodkowany pod nim */
-  html[data-layout="katalog"] main > section.hero { height: auto; min-height: 0; padding-bottom: var(--s-9); }
-  html[data-layout="katalog"] .hero__media { width: 100%; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 60vh auto; background: none; overflow: visible; border-radius: 0; color: var(--ink); }
+  html[data-layout="katalog"] main > section.hero { height: 100vh; min-height: 0; padding-bottom: var(--s-7); }
+  html[data-layout="katalog"] .hero__media { width: 100%; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; background: none; overflow: visible; border-radius: 0; color: var(--ink); }
   html[data-layout="katalog"] .hero__media > img.hero-slide { position: relative; inset: auto; grid-area: 1 / 1; border-radius: var(--r-lg); }
   html[data-layout="katalog"] .hero-dots { grid-area: 1 / 1; position: relative; right: auto; bottom: auto; justify-self: center; align-self: end; margin-bottom: var(--s-5); }
   html[data-layout="katalog"] .hero__over { grid-area: 2 / 1; display: block; padding: var(--s-8) 0 0; }
@@ -228,8 +228,8 @@ html[data-layout="ochra"] .footer .brand-text { font-size: clamp(40px, 7vw, 96px
 html[data-layout="ochra"] .footer .brand-mark { height: clamp(40px, 6vw, 80px); }
 @media (min-width: 1024px) {
   /* hero: ogromny nagłówek na górze, zdjęcie pod nim */
-  html[data-layout="ochra"] main > section.hero { height: auto; min-height: 0; padding-top: calc(var(--nav) + var(--s-7)); padding-bottom: var(--s-8); }
-  html[data-layout="ochra"] .hero__media { width: 100%; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 56vh; background: none; overflow: visible; color: var(--ink); }
+  html[data-layout="ochra"] main > section.hero { height: 100vh; min-height: 0; padding-top: calc(var(--nav) + var(--s-7)); padding-bottom: var(--s-8); }
+  html[data-layout="ochra"] .hero__media { width: 100%; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); background: none; overflow: visible; color: var(--ink); }
   html[data-layout="ochra"] .hero__media > img.hero-slide { position: relative; inset: auto; grid-area: 2 / 1; }
   html[data-layout="ochra"] .hero-dots { grid-area: 2 / 1; position: relative; right: auto; bottom: auto; align-self: end; justify-self: start; margin: var(--s-5); border-radius: 0; }
   html[data-layout="ochra"] .hero-dot { border-radius: 0; }
@@ -352,14 +352,14 @@ html[data-layout="biel"] .page h1 { font-size: clamp(44px, 6vw, 96px); max-width
 html[data-layout="biel"] .rows__name { font-weight: 400; font-size: 20px; }
 html[data-layout="biel"] .footer { border-top: 1px solid var(--line); }
 @media (min-width: 1024px) {
-  html[data-layout="biel"] main > section.hero { height: auto; min-height: 0; padding-top: calc(var(--nav) + var(--s-9)); padding-bottom: var(--s-9); }
-  html[data-layout="biel"] .hero__media { width: 100%; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 40vh; background: none; overflow: visible; color: var(--ink); }
+  html[data-layout="biel"] main > section.hero { height: 100vh; min-height: 0; padding-top: calc(var(--nav) + var(--s-7)); padding-bottom: var(--s-7); }
+  html[data-layout="biel"] .hero__media { width: 100%; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); background: none; overflow: visible; color: var(--ink); }
   html[data-layout="biel"] .hero__media > img.hero-slide { position: relative; inset: auto; grid-area: 2 / 1; }
   html[data-layout="biel"] .hero-dots { grid-area: 2 / 1; position: relative; right: auto; bottom: auto; align-self: end; justify-self: end; margin: var(--s-5); background: rgba(255,255,255,.7); }
   html[data-layout="biel"] .hero-dot { background: rgba(0,0,0,.25); }
-  html[data-layout="biel"] .hero__over { grid-area: 1 / 1; display: block; padding: 0 0 var(--s-9); }
+  html[data-layout="biel"] .hero__over { grid-area: 1 / 1; display: block; padding: 0 0 var(--s-7); }
   html[data-layout="biel"] .hero__over > :first-child { max-width: none; padding: 0; background: none; color: var(--p-ink); --ink: var(--p-ink); --muted: var(--p-muted); --action: var(--p-action); --action-ink: var(--p-action-ink); }
-  html[data-layout="biel"] .hero__over h1 { max-width: 13ch; font-size: clamp(64px, 8vw, 132px); line-height: .98; }
+  html[data-layout="biel"] .hero__over h1 { max-width: 20ch; font-size: clamp(56px, 5.8vw, 100px); line-height: .98; }
   html[data-layout="biel"] .hero__over .hero__lead { color: var(--p-muted); margin-top: var(--s-6); }
   html[data-layout="biel"] #oferta > .wrap > .span-5, html[data-layout="biel"] .page-split > :first-child { grid-column: 1 / span 4; }
   html[data-layout="biel"] #oferta > .wrap > .frame, html[data-layout="biel"] .page-split > :last-child { grid-column: 6 / span 7; }
@@ -529,8 +529,8 @@ html[data-layout="tryptyk"] .page h1 { font-size: clamp(44px, 5.6vw, 92px); max-
 html[data-layout="tryptyk"] .page h1::first-letter { color: var(--p-accent); }
 html[data-layout="tryptyk"] :is(.mcard, .grant) { border-color: transparent; box-shadow: 0 1px 2px rgba(27,26,23,.06), 0 8px 24px rgba(27,26,23,.06); }
 @media (min-width: 1024px) {
-  html[data-layout="tryptyk"] main > section.hero { height: auto; min-height: 0; padding-bottom: var(--s-8); }
-  html[data-layout="tryptyk"] .hero__media { width: 100%; align-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 46vh; column-gap: var(--s-4); row-gap: var(--s-8); background: none; overflow: visible; border-radius: 0; color: var(--ink); }
+  html[data-layout="tryptyk"] main > section.hero { height: 100vh; min-height: 0; padding-bottom: var(--s-8); }
+  html[data-layout="tryptyk"] .hero__media { width: 100%; align-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-8); background: none; overflow: visible; border-radius: 0; color: var(--ink); }
   html[data-layout="tryptyk"] .hero__media > img.hero-slide { position: relative; inset: auto; grid-row: 2; opacity: 1; transform: none; border-radius: var(--r-lg); transition: transform .5s ease, box-shadow .5s ease; }
   html[data-layout="tryptyk"] .hero__media > img.hero-slide:nth-of-type(1) { grid-column: 1; }
   html[data-layout="tryptyk"] .hero__media > img.hero-slide:nth-of-type(2) { grid-column: 2; transform: translateY(-28px); }
@@ -597,8 +597,8 @@ html[data-layout="panorama"] {
 html[data-layout="panorama"] .page h1 { font-size: clamp(44px, 5.4vw, 88px); padding-left: var(--s-5); border-left: 8px solid var(--p-accent); }
 html[data-layout="panorama"] .mcard-cat::before { background: var(--p-accent); }
 @media (min-width: 1024px) {
-  html[data-layout="panorama"] main > section.hero { height: auto; min-height: 0; padding-bottom: var(--s-9); overflow-x: clip; }
-  html[data-layout="panorama"] .hero__media { width: 100vw; margin-inline: calc(50% - 50vw); align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 50vh auto; row-gap: var(--s-7); background: none; overflow: visible; border-radius: 0; color: var(--ink); }
+  html[data-layout="panorama"] main > section.hero { height: 100vh; min-height: 0; padding-bottom: var(--s-8); overflow-x: clip; }
+  html[data-layout="panorama"] .hero__media { width: 100vw; margin-inline: calc(50% - 50vw); align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--s-7); background: none; overflow: visible; border-radius: 0; color: var(--ink); }
   html[data-layout="panorama"] .hero__media > img.hero-slide { position: relative; inset: auto; grid-area: 1 / 1; border-radius: 0; }
   html[data-layout="panorama"] .hero-dots { grid-area: 1 / 1; position: relative; right: auto; bottom: auto; align-self: end; justify-self: center; margin-bottom: var(--s-6); }
   html[data-layout="panorama"] .hero__over { grid-area: 2 / 1; display: block; width: min(100% - 2 * var(--gutter, 80px), var(--wrap, 1280px)); margin-inline: auto; padding: 0; }
@@ -610,6 +610,205 @@ html[data-layout="panorama"] .mcard-cat::before { background: var(--p-accent); }
   html[data-layout="panorama"] .hero__over .hero__lead { grid-column: 2; color: var(--p-muted); margin: 0; }
   html[data-layout="panorama"] .hero__over .btn-row { grid-column: 2; margin-top: var(--s-5); }
 }
+
+/* #####################################################################################################
+   STRUKTURY (drugi przycisk, html[data-struct]) - oryginalne kolory i font, ale całkiem inny układ stron.
+   Wzorowane na typach hero ze skilla: photo, centred, word, collage, film.
+   ##################################################################################################### */
+:root { --bleed: max(var(--gut), (100vw - var(--container)) / 2); }
+
+/* ---------- S1. PEŁNY EKRAN - zdjęcie na cały ekran pod półprzezroczystym menu, tekst na dole po lewej;
+              na podstronach zdjęcia wychodzą do prawej krawędzi ekranu ---------- */
+html[data-struct="pelny"] .nav { background: color-mix(in oklab, var(--p-bg) 80%, transparent); backdrop-filter: blur(12px); }
+html[data-struct="pelny"] .page h1 { font-size: clamp(44px, 5.6vw, 92px); max-width: 14ch; }
+@media (min-width: 1024px) {
+  html[data-struct="pelny"] main > section.hero { height: 100vh; min-height: 640px; padding: 0; }
+  html[data-struct="pelny"] main > section.hero > .wrap { width: 100%; max-width: none; height: 100%; }
+  html[data-struct="pelny"] .hero__media { border-radius: 0; min-height: 0; height: 100%; }
+  html[data-struct="pelny"] .hero__media::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(90deg, rgba(20,20,20,.78) 0%, rgba(20,20,20,.35) 45%, transparent 70%), linear-gradient(0deg, rgba(20,20,20,.5), transparent 40%); }
+  html[data-struct="pelny"] .hero-dots { right: var(--bleed); bottom: var(--s-8); }
+  html[data-struct="pelny"] .hero__over { z-index: 3; padding: 0 var(--bleed) var(--s-9); }
+  html[data-struct="pelny"] .hero__over > :first-child { background: none; padding: 0; max-width: 720px; }
+  html[data-struct="pelny"] .hero__over h1 { max-width: 12ch; font-size: clamp(64px, 6.6vw, 112px); line-height: .95; }
+  html[data-struct="pelny"] .page-split > .frame--photo, html[data-struct="pelny"] #oferta > .wrap > .frame {
+    grid-column: 7 / -1; margin-right: calc(-1 * var(--bleed)); border-radius: var(--r-lg) 0 0 var(--r-lg); min-height: 620px; }
+}
+
+/* ---------- S2. WYŚRODKOWANY - nagłówek na środku, pod nim jedno duże "okno" ze zdjęciem;
+              na podstronach wszystko w jednej osi: zdjęcie panoramiczne nad tekstem ---------- */
+html[data-struct="centrum"] .page :is(.crumbs, h1, .page-lead) { text-align: center; margin-inline: auto; }
+html[data-struct="centrum"] .page h1 { font-size: clamp(42px, 5vw, 84px); max-width: 16ch; }
+html[data-struct="centrum"] .filters, html[data-struct="centrum"] .mtools { justify-content: center; }
+@media (min-width: 1024px) {
+  html[data-struct="centrum"] main > section.hero { height: 100vh; min-height: 0; padding-top: calc(var(--nav) + var(--s-7)); padding-bottom: var(--s-7); }
+  html[data-struct="centrum"] .hero__media { width: 100%; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); row-gap: var(--s-7); background: none; overflow: visible; border-radius: 0; color: var(--ink); }
+  html[data-struct="centrum"] .hero__media > img.hero-slide { position: relative; inset: auto; grid-area: 2 / 1; justify-self: center; width: min(100%, 1080px); border-radius: 20px; box-shadow: 0 30px 70px rgba(0,0,0,.16), 0 0 0 1px rgba(0,0,0,.06); }
+  html[data-struct="centrum"] .hero-dots { grid-area: 2 / 1; position: relative; right: auto; bottom: auto; align-self: end; justify-self: center; margin-bottom: var(--s-5); }
+  html[data-struct="centrum"] .hero__over { grid-area: 1 / 1; display: block; padding: 0; }
+  html[data-struct="centrum"] .hero__over > :first-child { width: 100%; max-width: none; padding: 0; background: none; text-align: center; color: var(--p-ink); --ink: var(--p-ink); --muted: var(--p-muted); --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  html[data-struct="centrum"] .hero__over h1 { margin-inline: auto; max-width: 18ch; font-size: clamp(56px, 5.6vw, 96px); line-height: 1; }
+  html[data-struct="centrum"] .hero__over .hero__lead { margin-inline: auto; max-width: 52ch; color: var(--p-muted); }
+  html[data-struct="centrum"] .hero__over .btn-row { justify-content: center; }
+  html[data-struct="centrum"] :is(.page-split, #oferta > .wrap) { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-8); }
+  html[data-struct="centrum"] :is(.page-split, #oferta > .wrap) > * { grid-column: 1 / -1; width: 100%; max-width: 820px; margin-inline: auto; }
+  html[data-struct="centrum"] :is(.page-split > .frame--photo, #oferta > .wrap > .frame) { order: -1; max-width: none; aspect-ratio: 21 / 9; min-height: 0; border-radius: 20px; }
+  html[data-struct="centrum"] .page-split .rows { columns: 2; column-gap: var(--s-8); }
+  html[data-struct="centrum"] .page-split .rows > li { break-inside: avoid; }
+}
+
+/* ---------- S3. SŁOWO - ogromny nagłówek na całą szerokość, pod nim opis i szerokie zdjęcie;
+              na podstronach wielki tytuł, opis w prawej połowie, zdjęcie po lewej ---------- */
+html[data-struct="slowo"] .crumbs { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
+@media (min-width: 1024px) {
+  html[data-struct="slowo"] main > section.hero { height: 100vh; min-height: 0; padding-top: calc(var(--nav) + var(--s-7)); padding-bottom: var(--s-7); }
+  html[data-struct="slowo"] .hero__media { width: 100%; align-self: stretch; display: grid; grid-template-columns: 4fr 8fr; grid-template-rows: calc(1.76 * clamp(72px, 8.2vw, 140px) + 8px) minmax(0, 1fr); column-gap: var(--s-7); row-gap: var(--s-7); background: none; overflow: visible; border-radius: 0; color: var(--ink); }
+  html[data-struct="slowo"] .hero__media > img.hero-slide { position: relative; inset: auto; grid-area: 2 / 2; border-radius: var(--r-lg); }
+  html[data-struct="slowo"] .hero-dots { grid-area: 2 / 2; position: relative; right: auto; bottom: auto; align-self: end; justify-self: end; margin: var(--s-5); }
+  html[data-struct="slowo"] .hero__over { grid-area: 1 / 1 / 3 / 3; display: block; padding: 0; pointer-events: none; }
+  html[data-struct="slowo"] .hero__over > :first-child { pointer-events: auto; max-width: none; padding: 0; background: none; height: 100%; display: grid; grid-template-columns: 4fr 8fr; grid-template-rows: auto 1fr; column-gap: var(--s-7); row-gap: var(--s-7); color: var(--p-ink); --ink: var(--p-ink); --muted: var(--p-muted); --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  html[data-struct="slowo"] .hero__over h1 { grid-column: 1 / -1; max-width: none; font-size: clamp(72px, 8.2vw, 140px); line-height: .88; letter-spacing: -0.055em; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  html[data-struct="slowo"] .hero__over h1 + * { grid-column: 1; align-self: end; }
+  html[data-struct="slowo"] .hero__over .hero__lead { grid-column: 1; grid-row: 2; align-self: end; margin: 0 0 calc(44px + var(--s-6)); color: var(--p-muted); }
+  html[data-struct="slowo"] .hero__over .btn-row { grid-column: 1; grid-row: 2; align-self: end; margin: 0; }
+  html[data-struct="slowo"] .page h1 { max-width: none; font-size: clamp(64px, 8vw, 136px); line-height: .9; letter-spacing: -0.055em; }
+  html[data-struct="slowo"] .page-lead { margin-left: 50%; max-width: 46ch; margin-top: var(--s-6); }
+  html[data-struct="slowo"] .page-split > :first-child, html[data-struct="slowo"] #oferta > .wrap > .span-5 { grid-column: 8 / span 5; grid-row: 1; }
+  html[data-struct="slowo"] .page-split > :last-child, html[data-struct="slowo"] #oferta > .wrap > .frame { grid-column: 1 / span 6; grid-row: 1; }
+}
+
+/* ---------- S4. KOLAŻ - w hero trzy zdjęcia ułożone na sobie jak kolaż obok tekstu;
+              na podstronach zdjęcia z przesuniętym blokiem w kolorze logo ---------- */
+html[data-struct="kolaz"] :is(.page-split > .frame--photo, #oferta > .wrap > .frame) { overflow: visible; box-shadow: 22px 22px 0 var(--p-accent); }
+html[data-struct="kolaz"] .page h1::after { content: "."; color: var(--p-accent); }
+@media (min-width: 1024px) {
+  html[data-struct="kolaz"] .hero__media { width: 100%; align-self: stretch; display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: repeat(12, minmax(0, 1fr)); background: none; overflow: visible; border-radius: 0; color: var(--ink); }
+  html[data-struct="kolaz"] .hero__media > img.hero-slide { position: relative; inset: auto; opacity: 1; transform: none; border-radius: var(--r-lg); box-shadow: 0 18px 50px rgba(0,0,0,.18); transition: transform .5s ease; }
+  html[data-struct="kolaz"] .hero__media > img.hero-slide:nth-of-type(1) { grid-column: 2; grid-row: 1 / 9; width: 78%; justify-self: start; z-index: 1; }
+  html[data-struct="kolaz"] .hero__media > img.hero-slide:nth-of-type(2) { grid-column: 2; grid-row: 6 / 13; width: 54%; justify-self: end; z-index: 2; border: 6px solid var(--p-bg); }
+  html[data-struct="kolaz"] .hero__media > img.hero-slide:nth-of-type(3) { grid-column: 2; grid-row: 9 / 13; width: 38%; justify-self: start; margin-left: 8%; z-index: 3; border: 6px solid var(--p-bg); }
+  html[data-struct="kolaz"] .hero__media > img.hero-slide:hover { transform: translateY(-4px); }
+  html[data-struct="kolaz"] .hero-dots { display: none; }
+  html[data-struct="kolaz"] .hero__over { grid-column: 1; grid-row: 1 / -1; display: flex; align-items: center; padding: 0 var(--s-7) 0 0; }
+  html[data-struct="kolaz"] .hero__over > :first-child { max-width: none; padding: 0; background: none; color: var(--p-ink); --ink: var(--p-ink); --muted: var(--p-muted); --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  html[data-struct="kolaz"] .hero__over h1 { font-size: clamp(52px, 4.8vw, 84px); line-height: 1; }
+  html[data-struct="kolaz"] .hero__over h1::after { content: "."; color: var(--p-accent); }
+  html[data-struct="kolaz"] .hero__over .hero__lead { color: var(--p-muted); }
+  html[data-struct="kolaz"] .page-split > :last-child { margin-top: var(--s-8); }
+}
+
+/* ---------- S5. KINO - ciemne strony (ciemny odcień z oryginalnej palety), zdjęcie w hero jak kadr filmu
+              z czarnymi pasami, tytuł pod nim; na podstronach zdjęcie przyklejone z lewej przy przewijaniu ---------- */
+html[data-struct="kino"] {
+  --p-bg: #1f1f1f; --p-surface: #2b2b2b; --p-ink: #f3f4f4; --p-muted: #a1a1a1;
+  --p-accent: #1eb8cb; --p-accent-ink: #111111; --p-action: #1eb8cb; --p-action-ink: #111111;
+  --card-bg: #2b2b2b; color-scheme: dark;
+}
+html[data-struct="kino"] .nav { background: #141414; border-bottom-color: #2b2b2b; }
+html[data-struct="kino"] .mcard-photo, html[data-struct="kino"] .mcard-big { background: #e8e9e9; }
+html[data-struct="kino"] :is(.mcard, .grant, .filter, .view-switch) { border-color: #3a3a3a; }
+@media (min-width: 1024px) {
+  html[data-struct="kino"] main > section.hero { height: 100vh; min-height: 0; padding-top: var(--nav); padding-bottom: var(--s-7); background: #141414; }
+  html[data-struct="kino"] main > section.hero > .wrap { width: 100%; max-width: none; }
+  html[data-struct="kino"] .hero__media { width: 100%; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--s-6); background: none; overflow: visible; border-radius: 0; color: var(--p-ink); }
+  html[data-struct="kino"] .hero__media > img.hero-slide { position: relative; inset: auto; grid-area: 1 / 1; border-radius: 0; }
+  html[data-struct="kino"] .hero-dots { grid-area: 1 / 1; position: relative; right: auto; bottom: auto; align-self: end; justify-self: center; margin-bottom: var(--s-5); }
+  html[data-struct="kino"] .hero__over { grid-area: 2 / 1; display: block; padding: 0; text-align: center; }
+  html[data-struct="kino"] .hero__over > :first-child { width: 100%; max-width: none; padding: 0; background: none; }
+  html[data-struct="kino"] .hero__over h1 { max-width: 22ch; margin-inline: auto; font-size: clamp(48px, 4.6vw, 80px); line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; }
+  html[data-struct="kino"] .hero__over .hero__lead { max-width: 56ch; margin-inline: auto; color: var(--p-muted); }
+  html[data-struct="kino"] .hero__over .btn-row { justify-content: center; }
+  html[data-struct="kino"] .page h1 { text-transform: uppercase; letter-spacing: -0.02em; }
+  html[data-struct="kino"] .page-split > :first-child, html[data-struct="kino"] #oferta > .wrap > .span-5 { grid-column: 7 / span 6; grid-row: 1; }
+  html[data-struct="kino"] .page-split > :last-child, html[data-struct="kino"] #oferta > .wrap > .frame { grid-column: 1 / span 5; grid-row: 1; }
+  html[data-struct="kino"] :is(.page-split > .frame--photo, #oferta > .wrap > .frame) { position: sticky; top: calc(var(--nav) + var(--s-6)); align-self: start; height: calc(100vh - var(--nav) - 2 * var(--s-6)); min-height: 0; }
+}
+
+/* drugi przycisk (struktura) stoi nad pierwszym */
+.theme-switch.theme-switch--struct { bottom: 68px; }
+@media (max-width: 639px) { .theme-switch.theme-switch--struct { bottom: calc(var(--bar, 64px) + 68px); } }
+
+/* #####################################################################################################
+   WIDOKI MASZYN (trzeci przycisk, tylko w parku maszyn, html[data-mview]) - zmienia tylko kafelki maszyn
+   w widoku siatki; widok listy i rozwinięta karta zostają jak były
+   ##################################################################################################### */
+html[data-mview] .mgrid:not(.is-list) .mcard:not(.open) .mcard-photo img { transition: transform .4s ease; }
+html[data-mview] .mgrid:not(.is-list) .mcard:not(.open):hover .mcard-photo img { transform: scale(1.03); }
+
+/* M1. duże zdjęcia: dwie kolumny, zdjęcie panoramiczne, większa nazwa */
+html[data-mview="duze"] .mgrid:not(.is-list) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 28px; }
+html[data-mview="duze"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-toggle { padding: 0 0 24px; }
+html[data-mview="duze"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-photo { aspect-ratio: 16 / 9; margin: 0 0 22px; border-radius: 0; padding: 24px; }
+html[data-mview="duze"] .mgrid:not(.is-list) .mcard:not(.open) :is(.mcard-top, .mcard-name, .mcard-model, .mcard-hint) { padding-inline: 28px; }
+html[data-mview="duze"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-name { font-size: 1.9rem; letter-spacing: var(--display-tracking); }
+
+/* M2. poziome karty: dwie kolumny, zdjęcie po lewej, opis po prawej */
+html[data-mview="poziome"] .mgrid:not(.is-list) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 18px; }
+html[data-mview="poziome"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-toggle {
+  display: grid; grid-template-columns: 44% minmax(0, 1fr); column-gap: 22px; padding: 12px 22px 12px 12px; align-items: center;
+  grid-template-areas: "photo top" "photo name" "photo model" "photo hint"; grid-template-rows: 1fr auto auto 1fr; }
+html[data-mview="poziome"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-photo { grid-area: photo; margin: 0; aspect-ratio: 1 / 1; }
+html[data-mview="poziome"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-top { grid-area: top; align-self: end; margin-bottom: 8px; }
+html[data-mview="poziome"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-name { grid-area: name; }
+html[data-mview="poziome"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-model { grid-area: model; }
+html[data-mview="poziome"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-hint { grid-area: hint; align-self: start; padding-top: 12px; }
+
+/* M3. małe kafle: dużo maszyn naraz, samo zdjęcie i nazwa */
+html[data-mview="male"] .mgrid:not(.is-list) { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+html[data-mview="male"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-toggle { padding: 10px 12px 14px; }
+html[data-mview="male"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-photo { aspect-ratio: 1 / 1; margin: 0 0 10px; padding: 6px; }
+html[data-mview="male"] .mgrid:not(.is-list) .mcard:not(.open) :is(.mcard-top, .mcard-hint) { display: none; }
+html[data-mview="male"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-name { font-size: 1rem; }
+html[data-mview="male"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-model { font-size: .8rem; font-weight: 500; }
+
+/* M4. nakładka: zdjęcie wypełnia kafel, nazwa na ciemnym pasku na dole zdjęcia */
+html[data-mview="nakladka"] .mgrid:not(.is-list) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+html[data-mview="nakladka"] .mgrid:not(.is-list) .mcard:not(.open) { position: relative; border: 0; }
+html[data-mview="nakladka"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-toggle { position: relative; padding: 0; min-height: 340px; justify-content: flex-end; }
+html[data-mview="nakladka"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-photo { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; border-radius: 0; padding: 20px 20px 120px; background: #fff; }
+html[data-mview="nakladka"] .mgrid:not(.is-list) .mcard:not(.open) :is(.mcard-top, .mcard-name, .mcard-model, .mcard-hint) { position: relative; z-index: 1; padding-inline: 20px; background: var(--p-inv-bg); color: var(--p-inv-ink); margin: 0; }
+html[data-mview="nakladka"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-top { padding-top: 16px; padding-bottom: 8px; }
+html[data-mview="nakladka"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-cat { color: var(--p-inv-muted); }
+html[data-mview="nakladka"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-model { color: var(--p-inv-muted); padding-top: 4px; }
+html[data-mview="nakladka"] .mgrid:not(.is-list) .mcard:not(.open) .mcard-hint { padding-top: 12px; padding-bottom: 16px; color: var(--p-inv-accent); }
+html[data-mview="nakladka"] .mgrid:not(.is-list) .mcard:not(.open):hover { box-shadow: 0 0 0 2px var(--p-accent), 0 14px 30px rgba(0,0,0,.15); }
+
+.theme-switch.theme-switch--mview { bottom: 120px; }
+@media (max-width: 639px) { .theme-switch.theme-switch--mview { bottom: calc(var(--bar, 64px) + 120px); } }
+
+/* telefon i tablet: warianty zachowują swój pomysł także na wąskim ekranie
+   - tekst nad zdjęciem: Biel, Magazyn, Tryptyk, Wyśrodkowana, Wielkie słowo, Kolaż
+   - zdjęcie nad tekstem: Katalog, Panorama, Kino
+   - Pełny ekran: tekst wprost na zdjęciu, bez karty */
+@media (max-width: 1023px) {
+  html:is([data-layout="biel"], [data-layout="ochra"], [data-layout="tryptyk"], [data-struct="centrum"], [data-struct="slowo"], [data-struct="kolaz"], [data-layout="katalog"], [data-layout="panorama"], [data-struct="kino"]) .hero__media { display: grid; grid-template-columns: minmax(0, 1fr); background: none; overflow: visible; border-radius: 0; color: var(--ink); }
+  html:is([data-layout="biel"], [data-layout="ochra"], [data-layout="tryptyk"], [data-struct="centrum"], [data-struct="slowo"], [data-struct="kolaz"]) .hero__media { grid-template-rows: auto minmax(0, 1fr); }
+  html:is([data-layout="katalog"], [data-layout="panorama"], [data-struct="kino"]) .hero__media { grid-template-rows: minmax(0, 1fr) auto; }
+  html:is([data-layout="biel"], [data-layout="ochra"], [data-layout="tryptyk"], [data-struct="centrum"], [data-struct="slowo"], [data-struct="kolaz"], [data-layout="katalog"], [data-layout="panorama"], [data-struct="kino"]) .hero__media > img.hero-slide { position: relative; inset: auto; min-height: 0; border-radius: var(--r-lg); }
+  html:is([data-layout="biel"], [data-layout="ochra"], [data-layout="tryptyk"], [data-struct="centrum"], [data-struct="slowo"], [data-struct="kolaz"]) .hero__media > img.hero-slide, html:is([data-layout="biel"], [data-layout="ochra"], [data-layout="tryptyk"], [data-struct="centrum"], [data-struct="slowo"], [data-struct="kolaz"]) .hero-dots { grid-area: 2 / 1; }
+  html:is([data-layout="katalog"], [data-layout="panorama"], [data-struct="kino"]) .hero__media > img.hero-slide, html:is([data-layout="katalog"], [data-layout="panorama"], [data-struct="kino"]) .hero-dots { grid-area: 1 / 1; }
+  html:is([data-layout="biel"], [data-layout="ochra"], [data-layout="tryptyk"], [data-struct="centrum"], [data-struct="slowo"], [data-struct="kolaz"], [data-layout="katalog"], [data-layout="panorama"], [data-struct="kino"]) .hero-dots { position: relative; top: auto; right: auto; bottom: auto; align-self: end; justify-self: end; margin: 12px; }
+  html:is([data-layout="biel"], [data-layout="ochra"], [data-layout="tryptyk"], [data-struct="centrum"], [data-struct="slowo"], [data-struct="kolaz"]) .hero__over { grid-area: 1 / 1; padding: 0 0 var(--s-5); }
+  html:is([data-layout="katalog"], [data-layout="panorama"], [data-struct="kino"]) .hero__over { grid-area: 2 / 1; padding: var(--s-5) 0 0; }
+  html:is([data-layout="biel"], [data-layout="ochra"], [data-layout="tryptyk"], [data-struct="centrum"], [data-struct="slowo"], [data-struct="kolaz"], [data-layout="katalog"], [data-layout="panorama"], [data-struct="kino"]) .hero__over > :first-child { background: none; padding: 0; max-width: none; color: var(--p-ink); --ink: var(--p-ink); --muted: var(--p-muted); --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  html:is([data-layout="biel"], [data-layout="ochra"], [data-layout="tryptyk"], [data-struct="centrum"], [data-struct="slowo"], [data-struct="kolaz"], [data-layout="katalog"], [data-layout="panorama"], [data-struct="kino"]) .hero__over h1 { font-size: clamp(36px, 10vw, 56px); line-height: 1; }
+  html:is([data-layout="biel"], [data-layout="ochra"], [data-layout="tryptyk"], [data-struct="centrum"], [data-struct="slowo"], [data-struct="kolaz"], [data-layout="katalog"], [data-layout="panorama"], [data-struct="kino"]) .hero__over .hero__lead { color: var(--p-muted); }
+  html:is([data-struct="centrum"], [data-struct="kino"]) .hero__over > :first-child { text-align: center; }
+  html:is([data-struct="centrum"], [data-struct="kino"]) .hero__over .btn-row { justify-content: center; }
+  html[data-struct="kino"] .hero__media > img.hero-slide { border-radius: 0; }
+  html[data-struct="kino"] main > section.hero { background: #141414; }
+  html[data-struct="kino"] .hero__over h1 { text-transform: uppercase; }
+  html[data-layout="panorama"] .hero__over h1 { padding-left: 14px; border-left: 6px solid var(--p-accent); }
+  html[data-struct="slowo"] .hero__over h1 { font-size: clamp(44px, 13vw, 72px); line-height: .9; letter-spacing: -0.05em; }
+  html[data-struct="kolaz"] .hero__over h1::after { content: "."; color: var(--p-accent); }
+  html[data-struct="pelny"] .hero__media::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(0deg, rgba(20,20,20,.85) 0%, rgba(20,20,20,.4) 55%, transparent 80%); }
+  html[data-struct="pelny"] .hero__over { z-index: 3; }
+  html[data-struct="pelny"] .hero__over > :first-child { background: none; padding: 0; }
+}
+
+/* wspólne dla wszystkich wariantów: zdjęcia hero czekające w tle nie wystają poza ekran */
+html:is([data-layout], [data-struct]) main > section.hero { overflow-x: clip; }
+html:is([data-layout], [data-struct]) .hero__media > img.hero-slide:not(.is-active) { transform: none; }
 
 /* ---------- przycisk przełączania układu: ‹ Układ: nazwa (3/11) › ---------- */
 .theme-switch { position: fixed; left: 16px; bottom: 16px; z-index: 60; font: 500 14px/1.2 var(--font-text); }
