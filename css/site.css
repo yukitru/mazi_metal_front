@@ -29,15 +29,46 @@
 .closing .brand-mark { height: 40px; }
 .closing .brand-text { font-size: 24px; }
 
-/* ---------- przełącznik PL / EN ---------- */
-.lang { display: inline-flex; align-items: center; gap: 2px; font-size: var(--t-small); color: var(--muted); }
-.lang button {
-  min-width: 44px; min-height: 44px; padding: 0 var(--s-2);
-  background: none; border: 0; border-radius: var(--r-sm); cursor: pointer;
-  font: 500 var(--t-small)/1 var(--font-text); color: var(--muted);
+/* ---------- rozwijane menu języka: PL / EN / DE / NL ---------- */
+.lang-menu { position: relative; }
+.lang-menu__btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px 0 10px;
+  background: none; border: 0; border-radius: 999px; cursor: pointer; color: var(--ink);
+  font: 600 var(--t-small)/1 var(--font-text); letter-spacing: .04em; transition: background .2s;
 }
-.lang button:hover { color: var(--ink); }
-.lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+.lang-menu__btn:hover, .lang-menu.is-open .lang-menu__btn { background: var(--surface); }
+.lang-menu__btn:focus { outline: none; }
+.lang-menu__btn:focus-visible { background: var(--surface); }
+.lang-menu svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.lang-menu__globe { color: var(--muted); }
+.lang-menu__chev { width: 14px !important; height: 14px !important; color: var(--muted); transition: transform .25s ease; }
+.lang-menu.is-open .lang-menu__chev { transform: rotate(180deg); }
+.lang-menu__list {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 70; min-width: 200px; margin: 0; padding: 6px; list-style: none;
+  background: var(--card-bg, #fff); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06);
+  transform-origin: top right; animation: lang-pop .18s ease-out;
+}
+.lang-menu__list[hidden] { display: none; }
+@keyframes lang-pop { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+.lang-menu__list button {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 9px;
+  background: none; color: inherit; font: 500 15px/1.2 var(--font-text); text-align: left; cursor: pointer;
+}
+.lang-menu__list button:hover, .lang-menu__list button:focus-visible { background: var(--surface); outline: none; }
+.lang-menu__code {
+  display: grid; place-items: center; width: 30px; height: 22px; flex: none; border-radius: 6px;
+  background: var(--surface); color: var(--muted); font: 700 11px/1 var(--font-text); letter-spacing: .06em;
+}
+.lang-menu__list button[aria-checked="true"] .lang-menu__code { background: var(--p-accent); color: var(--p-accent-ink); }
+.lang-menu__list button[aria-checked="true"]::after {
+  content: ""; margin-left: auto; width: 6px; height: 11px; border: solid var(--p-accent); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px);
+}
+@media (prefers-reduced-motion: reduce) { .lang-menu__list { animation: none; } .lang-menu__chev { transition: none; } }
+/* telefon (otwarte menu): lista języków otwiera się w miejscu, pod przyciskiem */
+@media (max-width: 1023px) { .lang-menu__list { left: 0; right: auto; top: auto; bottom: calc(100% + 8px); transform-origin: bottom left; } }
+/* niemieckie i niderlandzkie długie złożenia (Stahlkonstruktionen): dzielenie z łącznikiem zamiast łamania w środku */
+html:is(:lang(de), :lang(nl)) :is(h1, h2, h3) { hyphens: auto; -webkit-hyphens: auto; }
 
 /* ---------- zdjęcia maszyn: wycięte produkty na płaskim tle kafla ---------- */
 .tile__media.cutout { min-width: 0; }
@@ -312,3 +343,34 @@ html:not(.subpage) main > section.section:not(.hero) { height: auto; min-height:
 }
 .grant__doc-tag { font: 700 12px/1 var(--font-text); letter-spacing: .08em; padding: 6px 8px; border-radius: 6px; background: var(--p-ink); color: var(--p-bg); }
 .grant__doc-text { font-size: 13px; line-height: 1.4; color: var(--p-muted); }
+
+/* ---------- tryb nocny (przycisk słońce / księżyc w menu, js/theme.js) ---------- */
+html[data-theme="dark"] {
+  --p-bg: #161718; --p-surface: #222426; --p-ink: #ecedee; --p-muted: #a3a6a8;
+  --p-accent: #1eb8cb; --p-accent-ink: #111111; --p-action: #1eb8cb; --p-action-ink: #111111;
+  --p-inv-bg: #0e0f10; --p-inv-surface: #1b1c1d; --p-inv-ink: #ecedee; --p-inv-muted: #9a9c9e;
+  --p-inv-accent: #1eb8cb; --p-inv-accent-ink: #111111; --p-inv-action: #1eb8cb; --p-inv-action-ink: #111111;
+  --card-bg: #1d1f21;
+  color-scheme: dark;
+}
+html[data-theme="dark"] :is(.mcard-photo, .mcard-big) { background: #e8e9e9; }   /* zdjęcia maszyn mają jasne tło */
+html[data-theme="dark"] .mcard-info .btn { color: var(--p-action-ink); }
+html[data-theme="dark"] .view-btn[aria-pressed="true"] { box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+
+.mode-toggle {
+  position: relative; display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; box-shadow: none;
+  transition: color .2s;
+}
+.mode-toggle:hover { color: var(--accent); }
+.mode-toggle:focus, .mode-toggle:focus-visible { outline: none; box-shadow: none; }
+.mode-toggle:focus-visible { color: var(--accent); }   /* z klawiatury: sama ikonka zmienia kolor, bez obwódki */
+.mode-toggle svg { position: absolute; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: opacity .3s, transform .4s ease; }
+.mode-toggle .mode-sun { opacity: 0; transform: rotate(-90deg) scale(.6); }
+html[data-theme="dark"] .mode-toggle .mode-sun { opacity: 1; transform: none; }
+html[data-theme="dark"] .mode-toggle .mode-moon { opacity: 0; transform: rotate(90deg) scale(.6); }
+.mode-toggle--m { display: none; }
+@media (max-width: 1023px) { .mode-toggle--d { display: none !important; } }
+@media (max-width: 1023px) { .mode-toggle--m { display: grid; margin-left: auto; margin-right: var(--s-2); } }
+@media (prefers-reduced-motion: reduce) { .mode-toggle svg { transition: none; } }

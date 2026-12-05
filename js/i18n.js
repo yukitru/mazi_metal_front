@@ -1,4 +1,4 @@
-// Tłumaczenie strony PL -> EN bez przechodzenia na inną stronę.
+// Tłumaczenie strony PL -> EN / DE / NL bez przechodzenia na inną stronę (DE i NL w js/i18n-de-nl.js).
 // Słownik: tekst polski (dokładnie jak w HTML, bez nadmiarowych spacji) -> tekst angielski.
 // Teksty, których nie ma w słowniku (np. nazwy modeli maszyn), zostają bez zmian.
 const EN = {
@@ -244,63 +244,82 @@ const EN_PREFIX = [
   ["Gratownica ", "Deburring machine "], ["Maszyna do obróbki wykończeniowej ", "Finishing machine "],
 ];
 
-const MAIL_SUBJECT = { pl: "Zapytanie%20ofertowe", en: "Quote%20request" };
+const LANGS = {
+  en: { dict: EN, prefix: EN_PREFIX, subject: "Quote%20request" },
+  de: { dict: typeof DE !== "undefined" ? DE : {}, prefix: typeof DE_PREFIX !== "undefined" ? DE_PREFIX : [], subject: "Angebotsanfrage" },
+  nl: { dict: typeof NL !== "undefined" ? NL : {}, prefix: typeof NL_PREFIX !== "undefined" ? NL_PREFIX : [], subject: "Offerteaanvraag" },
+};
+const PL_SUBJECT = "Zapytanie%20ofertowe";
 const LANG_KEY = "mm-lang";
 
-const toEn = text => {
-  if (text in EN) return EN[text];
-  for (const [pl, en] of EN_PREFIX) if (text.startsWith(pl)) return en + text.slice(pl.length);
+const translate = (text, lang) => {
+  const L = LANGS[lang]; if (!L) return null;
+  if (text in L.dict) return L.dict[text];
+  for (const [pl, t] of L.prefix) if (text.startsWith(pl)) return t + text.slice(pl.length);
   return null;
 };
 
 // zapamiętanie oryginalnych (polskich) tekstów
 const textNodes = [];
 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-  acceptNode: n => n.parentElement.closest("script, style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+  acceptNode: n => n.parentElement.closest("script, style, .lang-menu") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
 });
 while (walker.nextNode()) {
-  const node = walker.currentNode;
-  const raw = node.nodeValue;
+  const node = walker.currentNode, raw = node.nodeValue;
   const key = raw.replace(/\s+/g, " ").trim();
-  const en = key && toEn(key);
-  if (en != null) {
-    const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
-    textNodes.push({ node, pl: raw, en: lead + en + trail });
+  if (key && Object.keys(LANGS).some(l => translate(key, l) != null)) {
+    textNodes.push({ node, pl: raw, key, lead: raw.match(/^\s*/)[0], trail: raw.match(/\s*$/)[0] });
   }
 }
-
 const attrs = [];
 document.querySelectorAll("[alt], [aria-label], [placeholder], [title], meta[name='description']").forEach(el =>
   ["alt", "aria-label", "placeholder", "title", "content"].forEach(a => {
     const v = el.getAttribute(a);
-    if (!v || (a === "content" && el.tagName !== "META")) return;
-    const en = toEn(v.replace(/\s+/g, " ").trim());
-    if (en != null) attrs.push({ el, a, pl: v, en });
+    if (!v || (a === "content" && el.tagName !== "META") || el.closest(".lang-menu, .mode-toggle")) return;
+    const key = v.replace(/\s+/g, " ").trim();
+    if (Object.keys(LANGS).some(l => translate(key, l) != null)) attrs.push({ el, a, pl: v, key });
   })
 );
-
 const plTitle = document.title;
 const mailLinks = [...document.querySelectorAll('a[href^="mailto:"]')];
+const SUBJECTS = [PL_SUBJECT, ...Object.values(LANGS).map(l => l.subject)];
 
 function setLang(lang) {
-  const en = lang === "en";
-  textNodes.forEach(t => { t.node.nodeValue = en ? t.en : t.pl; });
-  attrs.forEach(t => t.el.setAttribute(t.a, en ? t.en : t.pl));
-  document.title = en ? (toEn(plTitle) ?? plTitle) : plTitle;
-  document.documentElement.lang = en ? "en" : "pl";
+  if (lang !== "pl" && !LANGS[lang]) lang = "pl";
+  const tr = (key, fallback) => (lang === "pl" ? fallback : translate(key, lang) ?? fallback);
+  textNodes.forEach(t => { t.node.nodeValue = lang === "pl" ? t.pl : (translate(t.key, lang) != null ? t.lead + translate(t.key, lang) + t.trail : t.pl); });
+  attrs.forEach(t => t.el.setAttribute(t.a, tr(t.key, t.pl)));
+  document.title = tr(plTitle, plTitle);
+  document.documentElement.lang = lang;
+  const subj = lang === "pl" ? PL_SUBJECT : LANGS[lang].subject;
   mailLinks.forEach(a => {
-    a.href = a.getAttribute("href").replace(MAIL_SUBJECT[en ? "pl" : "en"], MAIL_SUBJECT[lang]);
+    let h = a.getAttribute("href");
+    SUBJECTS.forEach(s => { h = h.replace("subject=" + s, "subject=" + subj); });
+    a.href = h;
   });
-  document.querySelectorAll(".lang [data-lang]").forEach(b =>
-    b.setAttribute("aria-pressed", b.dataset.lang === lang)
-  );
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-checked", b.dataset.lang === lang));
+  document.querySelectorAll(".lang-menu__cur").forEach(c => { c.textContent = lang.toUpperCase(); });
   try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
 }
+
+// rozwijane menu języka
+document.querySelectorAll(".lang-menu").forEach(menu => {
+  const btn = menu.querySelector(".lang-menu__btn"), list = menu.querySelector(".lang-menu__list");
+  const open = v => { list.hidden = !v; btn.setAttribute("aria-expanded", v); menu.classList.toggle("is-open", v); };
+  btn.addEventListener("click", e => { e.stopPropagation(); open(list.hidden); if (!list.hidden) (list.querySelector('[aria-checked="true"]') || list.querySelector("button")).focus(); });
+  document.addEventListener("click", e => { if (!menu.contains(e.target)) open(false); });
+  menu.addEventListener("keydown", e => {
+    const items = [...list.querySelectorAll("button")], i = items.indexOf(document.activeElement);
+    if (e.key === "Escape") { open(false); btn.focus(); }
+    if (!list.hidden && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus(); }
+  });
+  list.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { open(false); btn.focus(); }));
+});
 
 // Strona z momentem (np. word-highlight) dzieli tekst na pojedyncze słowa, więc tam język zmieniamy
 // przez zapis wyboru i przeładowanie strony; na pozostałych stronach tekst podmienia się od razu.
 const hasMoments = !!document.querySelector("[data-moment]");
-document.querySelectorAll(".lang [data-lang]").forEach(b =>
+document.querySelectorAll("[data-lang]").forEach(b =>
   b.addEventListener("click", () => {
     if (hasMoments) {
       try { localStorage.setItem(LANG_KEY, b.dataset.lang); } catch (e) {}
@@ -311,4 +330,4 @@ document.querySelectorAll(".lang [data-lang]").forEach(b =>
 
 let saved = null;
 try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
-if (saved === "en") setLang("en");
+setLang(saved && (saved === "pl" || LANGS[saved]) ? saved : "pl");
