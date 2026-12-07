@@ -249,11 +249,20 @@ html:not(.subpage) main > section.section:not(.hero) { height: auto; min-height:
 .about-text p { font-size: clamp(19px, 1vw + 12px, 23px); line-height: 1.5; }
 
 /* strona główna: zdjęcia w hero zmieniają się same (płynne przejście), kropki-pigułki do przełączania */
-.hero__media > img.hero-slide {
-  opacity: 0; transform: scale(1.04);
-  transition: opacity 1s ease, transform 7s ease-out;
+/* zmiana zdjęcia (js/script.js): każda zmiana to nowa warstwa .hero-layer nakładana na to, co widać,
+   odsłaniana z lekkiego rozmycia i powiększenia; starsze warstwy usuwa skrypt, gdy nowa jest już w pełni
+   widoczna. Selektor z "html.m-enter ... .hero[data-enter]" jest mocniejszy od reguły wejścia hero
+   z assets/motion/motion.css, która inaczej nadpisuje "transition" i zdjęcia przeskakują. */
+.hero__media > img.hero-slide { opacity: 0; }
+.hero__media > img.hero-slide.is-active { opacity: 1; z-index: 1; }
+.hero__media.is-layered > img.hero-slide { opacity: 0 !important; }
+.hero__media > img.hero-layer,
+html.m-enter:not(.mm-x) .hero[data-enter]:not(.mm-x) .hero__media > img.hero-layer:not(.mm-x) {
+  z-index: 1; opacity: 0; transform: scale(1.06); filter: blur(6px); clip-path: none; scale: none;
+  transition: opacity 1.6s cubic-bezier(.4, 0, .2, 1), filter 1.2s ease-out, transform 8s cubic-bezier(.2, .6, .3, 1);
 }
-.hero__media > img.hero-slide.is-active { opacity: 1; transform: scale(1); z-index: 1; }
+.hero__media > img.hero-layer.is-in,
+html.m-enter:not(.mm-x) .hero[data-enter]:not(.mm-x) .hero__media > img.hero-layer.is-in:not(.mm-x) { opacity: 1; transform: scale(1); filter: blur(0); }
 .hero-dots {
   position: absolute; z-index: 3; right: var(--s-6); bottom: var(--s-6);
   display: flex; gap: 8px; padding: 8px 10px; border-radius: 999px;
@@ -275,7 +284,9 @@ html:not(.subpage) main > section.section:not(.hero) { height: auto; min-height:
 @keyframes hero-dot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 1023px) { .hero-dots { bottom: auto; top: var(--s-5); right: var(--s-5); } }
 @media (prefers-reduced-motion: reduce) {
-  .hero__media > img.hero-slide { transition: none; transform: none; }
+  .hero__media > img.hero-layer,
+  html.m-enter:not(.mm-x) .hero[data-enter]:not(.mm-x) .hero__media > img.hero-layer:not(.mm-x),
+  html.m-enter:not(.mm-x) .hero[data-enter]:not(.mm-x) .hero__media > img.hero-layer.is-in:not(.mm-x) { transform: none; filter: none; transition: opacity .6s ease; }
   .hero-dot[aria-pressed="true"]::after { animation: none; transform: none; }
 }
 
@@ -374,3 +385,50 @@ html[data-theme="dark"] .mode-toggle .mode-moon { opacity: 0; transform: rotate(
 @media (max-width: 1023px) { .mode-toggle--d { display: none !important; } }
 @media (max-width: 1023px) { .mode-toggle--m { display: grid; margin-left: auto; margin-right: var(--s-2); } }
 @media (prefers-reduced-motion: reduce) { .mode-toggle svg { transition: none; } }
+
+/* ---------- mapa (mapa/index.html): połączenia z Krasnegostawu, powiększenie Europy na Atlantyku ---------- */
+.xmap-wrap { margin: var(--s-8) 0 0; }
+.xmap {
+  --map-land: color-mix(in oklab, var(--p-ink) 18%, var(--p-bg));
+  --map-dest: color-mix(in oklab, var(--p-accent) 70%, var(--p-ink));
+  --map-line: var(--p-accent);
+  display: block; width: 100%; height: auto; overflow: hidden;
+}
+html[data-theme="dark"] .xmap { --map-land: #2e3134; --map-dest: color-mix(in oklab, var(--p-accent) 55%, #2e3134); }
+.xmap__grat { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 6; }
+.xmap__land { fill: var(--map-land); stroke: var(--p-bg); stroke-width: .6; stroke-linejoin: round; }
+.xmap__dest { fill: var(--map-dest); stroke: var(--p-bg); stroke-width: .6; stroke-linejoin: round; }
+.xmap__home { fill: var(--p-accent); stroke: var(--p-bg); stroke-width: .6; }
+.xmap__zoom { fill: none; stroke: var(--p-ink); stroke-opacity: .55; stroke-width: 1.2; stroke-dasharray: 4 4; }
+.xmap__link { fill: none; stroke: var(--p-ink); stroke-opacity: .35; stroke-width: 1; stroke-dasharray: 4 4; }
+.xmap__inset-bg { fill: var(--p-bg); }
+.xmap__inset-frame { fill: none; stroke: var(--line-strong); stroke-width: 1.2; }
+.xmap__inset-tag { fill: var(--p-bg); stroke: var(--line-strong); }
+.xmap__inset-title { font: 600 11px/1 var(--font-text); letter-spacing: .12em; text-transform: uppercase; fill: var(--p-ink); }
+.xmap__arc { fill: none; stroke: var(--map-line); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.xmap__inset .xmap__arc { stroke-width: 1.4; }
+.xmap__dot { fill: var(--p-accent); stroke: var(--p-bg); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.xmap__hq { fill: var(--p-ink); stroke: var(--p-accent); stroke-width: 3; }
+.xmap__pulse { fill: none; stroke: var(--p-accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: xmap-pulse 2.4s ease-out infinite; }
+.xmap__spark { fill: #fff; stroke: var(--p-accent); stroke-width: 1.5; opacity: 0; }
+.xmap__label { font: 500 13px/1 var(--font-text); fill: var(--p-ink); paint-order: stroke; stroke: var(--p-bg); stroke-width: 4px; stroke-linejoin: round; }
+.xmap__label--big { font-size: 17px; font-weight: 600; }
+.xmap__label--hq { font-weight: 700; }
+/* animacja startuje, gdy mapa pojawi się na ekranie (js/map.js dodaje .is-on) */
+.xmap.is-on .xmap__arc { animation: xmap-draw 1.3s cubic-bezier(.4, 0, .2, 1) forwards; animation-delay: calc(var(--i) * .18s); }
+.xmap.is-on .xmap__dot { animation: xmap-pop .5s cubic-bezier(.3, 1.6, .5, 1) forwards; animation-delay: calc(var(--i) * .18s + 1s); }
+.xmap.is-on .xmap__spark { opacity: 1; transition: opacity .4s 2s; }
+@keyframes xmap-draw { to { stroke-dashoffset: 0; } }
+@keyframes xmap-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+@keyframes xmap-pulse { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+@media (prefers-reduced-motion: reduce) {
+  .xmap__arc { stroke-dashoffset: 0; } .xmap__dot { opacity: 1; }
+  .xmap.is-on .xmap__arc, .xmap.is-on .xmap__dot, .xmap__pulse { animation: none; }
+  .xmap__spark, .xmap.is-on .xmap__spark { display: none; }
+}
+.xmap-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-8); margin-top: var(--s-8); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+.xmap-list__h { font: 600 var(--t-small)/1.2 var(--font-text); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--s-4); }
+.xmap-list ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.xmap-list li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--card-bg, #fff); border: 1px solid var(--line); font-weight: 500; }
+.xmap-list li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--p-accent); }
+@media (max-width: 639px) { .xmap-list { grid-template-columns: 1fr; } .xmap-wrap { margin-inline: calc(-1 * var(--gut) / 2); } }

@@ -97,8 +97,32 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0, timer = null;
 
+  // Każda zmiana to nowa warstwa (kopia zdjęcia) nakładana NA to, co akurat widać, i płynnie odsłaniana.
+  // Starsze warstwy znikają dopiero, gdy nowa jest w pełni widoczna, więc nawet przy szybkim klikaniu
+  // obraz zawsze przechodzi płynnie z bieżącego stanu, bez przeskoków i prześwitów tła.
+  const media = heroSlides[0].parentElement;
+  const fadeTo = n => {
+    const layer = heroSlides[n].cloneNode(false);
+    layer.className = 'hero-layer';
+    layer.alt = ''; layer.setAttribute('aria-hidden', 'true'); layer.removeAttribute('fetchpriority');
+    media.insertBefore(layer, dotsBox);
+    const reveal = () => requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add('is-in')));
+    layer.complete ? reveal() : layer.addEventListener('load', reveal, { once: true });
+    let done = false;
+    const settle = () => {
+      if (done || !layer.isConnected) return; done = true;
+      media.classList.add('is-layered');   // oryginalne zdjęcia chowa CSS; widać już tylko warstwy
+      let prev = layer.previousElementSibling;
+      while (prev && prev.classList.contains('hero-layer')) { const p = prev.previousElementSibling; prev.remove(); prev = p; }
+    };
+    layer.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') settle(); });
+    setTimeout(settle, 2200);   // na wypadek, gdyby transitionend nie przyszedł
+  };
+
   const show = i => {
-    current = (i + heroSlides.length) % heroSlides.length;
+    const next = (i + heroSlides.length) % heroSlides.length;
+    if (next !== current) fadeTo(next);
+    current = next;
     heroSlides.forEach((img, n) => img.classList.toggle('is-active', n === current));
     heroDots.forEach(dot => dot.setAttribute('aria-pressed', 'false'));
     void dotsBox.offsetWidth; // pasek postępu startuje od zera

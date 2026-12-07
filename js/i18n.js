@@ -234,6 +234,23 @@ const EN = {
   "Komora śrutownicza": "Shot blasting booth",
   "Gratownica": "Deburring machine",
   "Maszyna do obróbki wykończeniowej": "Finishing machine",
+  // --- mapa ---
+  "Mapa": "Map",
+  "Mapa - Mazurek - Metal | Krasnystaw": "Map - Mazurek - Metal | Krasnystaw, Poland",
+  "Z Krasnegostawu wysyłamy konstrukcje stalowe do klientów w USA, Kanadzie, Niemczech, Holandii, Belgii, Danii, Norwegii i na Słowacji.": "From Krasnystaw we ship steel structures to customers in the USA, Canada, Germany, the Netherlands, Belgium, Denmark, Norway and Slovakia.",
+  "Dokąd trafiają nasze konstrukcje": "Where our structures go",
+  "Z zakładu w Krasnymstawie wysyłamy wyroby do klientów w Europie i Ameryce Północnej.": "From our plant in Krasnystaw we ship products to customers in Europe and North America.",
+  "Mapa połączeń z Krasnegostawu do USA, Kanady, Niemiec, Holandii, Belgii, Danii, Norwegii i Słowacji": "Map of connections from Krasnystaw to the USA, Canada, Germany, the Netherlands, Belgium, Denmark, Norway and Slovakia",
+  "Ameryka Północna": "North America",
+  "Europa": "Europe",
+  "USA": "USA",
+  "Kanada": "Canada",
+  "Niemcy": "Germany",
+  "Holandia": "Netherlands",
+  "Belgia": "Belgium",
+  "Dania": "Denmark",
+  "Norwegia": "Norway",
+  "Słowacja": "Slovakia",
 };
 
 // teksty zaczynające się od prefiksu (np. ["Zdjęcie: ", "Photo: "])
