@@ -102,6 +102,15 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
   // obraz zawsze przechodzi płynnie z bieżącego stanu, bez przeskoków i prześwitów tła.
   const media = heroSlides[0].parentElement;
   const fadeTo = n => {
+    if (!media.classList.contains('is-layered')) {
+      // pierwsza zmiana po wczytaniu: zamroź widoczne zdjęcie jako stałą warstwę, żeby nic nie prześwitywało
+      const base = heroSlides[current].cloneNode(false);
+      base.className = 'hero-layer is-in';
+      base.style.transition = 'none';
+      base.alt = ''; base.setAttribute('aria-hidden', 'true'); base.removeAttribute('fetchpriority');
+      media.insertBefore(base, dotsBox);
+      media.classList.add('is-layered');
+    }
     const layer = heroSlides[n].cloneNode(false);
     layer.className = 'hero-layer';
     layer.alt = ''; layer.setAttribute('aria-hidden', 'true'); layer.removeAttribute('fetchpriority');
