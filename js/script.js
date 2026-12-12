@@ -229,12 +229,22 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
   const tg = document.querySelector('.route-bar__toggle'), body = document.getElementById('route-body');
   if (!tg || !body) return;
   const set = open => { tg.setAttribute('aria-expanded', open); body.hidden = !open; };
-  tg.addEventListener('click', () => set(body.hidden));
+  const go = smooth => requestAnimationFrame(() => document.getElementById('dojazd').scrollIntoView({ block: 'start', behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }));
+  tg.addEventListener('click', () => { const open = body.hidden; set(open); if (open) go(true); });
   const fromHash = () => {
     if (location.hash !== '#dojazd') return;
     set(true);
-    requestAnimationFrame(() => document.getElementById('dojazd').scrollIntoView({ block: 'start' }));
+    go(false);
   };
   fromHash();
   addEventListener('hashchange', fromHash);
+})();
+
+// Telefon: pływający przycisk dojazdu - po pierwszym przewinięciu zostaje sama ikona
+(() => {
+  const fab = document.querySelector('.truck-fab');
+  if (!fab) return;
+  const upd = () => fab.classList.toggle('is-compact', scrollY > 40);
+  upd();
+  addEventListener('scroll', upd, { passive: true });
 })();
