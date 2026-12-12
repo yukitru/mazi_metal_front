@@ -605,3 +605,7 @@ html.kontakt .phone-ext .rows__value { font-variant-numeric: tabular-nums; font-
   html:has(body > nav.actionbar:is([data-bar="shown"], [data-bar="always"])) .truck-fab { transform: translateY(140%); opacity: 0; pointer-events: none; visibility: hidden; transition: transform .3s var(--ease, ease), opacity .3s, visibility 0s .3s; }
 }
 @media (max-width: 639px) and (prefers-reduced-motion: reduce) { .truck-fab, .truck-fab__t { transition: none; } }
+/* Telefon, strona główna: kafel ze zdjęciem kończy się wyżej, a pod nim siedzi pigułka „Dojazd z S17” */
+@media (max-width: 639px) {
+  html:not(.subpage) body > main > section.hero { padding-bottom: calc(var(--hpadb) + 72px + env(safe-area-inset-bottom)); }
+}
