@@ -618,3 +618,11 @@ html.kontakt .phone-ext .rows__value { font-variant-numeric: tabular-nums; font-
   html:not(.subpage) .hero-card .btn { min-height: 46px; height: 46px; }
   html:not(.subpage) .hero-dot { transition: none; }
 }
+/* Kontakt: nagłówek nad rozwiniętą trasą */
+.route-body__h { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); letter-spacing: var(--display-tracking); margin: 0 0 var(--s-5, 24px); }
+html.kontakt main > section.route { min-height: 0; height: auto; }
+@media (max-width: 1023px) {
+  html.kontakt main > section#dojazd.route { padding-top: var(--s-4, 16px); }
+  html.kontakt .route-body { padding-top: 0; }
+  html.kontakt #dojazd { scroll-margin-top: 76px; }
+}
