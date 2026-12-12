@@ -91,8 +91,9 @@ filters.forEach(btn =>
 const heroSlides = document.querySelectorAll('.hero-slide');
 const heroDots = document.querySelectorAll('.hero-dot');
 if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
-  const DELAY = 6000;
+  const DELAY = 6000, MAP_DELAY = 9000;   // zdjęcia 6 s, mapy 9 s (żeby dało się im przyjrzeć)
   const dotsBox = document.querySelector('.hero-dots');
+  const delayOf = n => (heroSlides[n].dataset.copy ? MAP_DELAY : DELAY);
   dotsBox.style.setProperty('--hero-delay', DELAY + 'ms');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0, timer = null;
@@ -101,44 +102,95 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
   // Starsze warstwy znikają dopiero, gdy nowa jest w pełni widoczna, więc nawet przy szybkim klikaniu
   // obraz zawsze przechodzi płynnie z bieżącego stanu, bez przeskoków i prześwitów tła.
   const media = heroSlides[0].parentElement;
+  const card = media.querySelector('.hero-card');
+
+  // slajd z mapą: dopasuj widok mapy do wolnego miejsca obok karty z tekstem (desktop: po prawej, telefon: nad nią)
+  const fitMap = kind => {
+    const maps = media.querySelectorAll(`[data-copy="${kind}"] .hero-map`);
+    if (!maps.length) return;
+    const fr = media.getBoundingClientRect(), W = fr.width, H = fr.height;
+    const cr = (card || media).getBoundingClientRect();
+    const pad = W < 640 ? 28 : 48, gap = 24;
+    const [kx, ky, kw, kh] = maps[0].dataset.key.split(' ').map(Number);
+    const fits = [
+      { x: cr.right - fr.left + gap, y: pad, w: fr.right - cr.right - gap - pad, h: H - 2 * pad - 40 },
+      { x: pad, y: pad + (W < 1024 ? 36 : 0), w: W - 2 * pad, h: cr.top - fr.top - gap - pad - (W < 1024 ? 36 : 0) },
+    ].map(f => ({ ...f, s: f.w > 0 && f.h > 0 ? Math.min(f.w / kw, f.h / kh) : 0 }));
+    let f = fits[0].s >= fits[1].s ? fits[0] : fits[1];
+    if (f.s <= 0) f = { x: 0, y: 0, w: W, h: H, s: Math.min(W / kw, H / kh) };
+    const s = f.s, vx = kx + kw / 2 - (f.x + f.w / 2) / s, vy = ky + kh / 2 - (f.y + f.h / 2) / s;
+    maps.forEach(svg => {
+      svg.setAttribute('viewBox', `${vx.toFixed(1)} ${vy.toFixed(1)} ${(W / s).toFixed(1)} ${(H / s).toFixed(1)}`);
+      svg.querySelectorAll('.hm-pin').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${(1 / s).toFixed(4)})`));
+      svg.querySelectorAll('.hm-u').forEach(c => c.setAttribute('r', (c.dataset.r / s).toFixed(2)));
+      svg.querySelectorAll('.hm-w').forEach(p => p.style.strokeWidth = (2 / s).toFixed(2));
+    });
+  };
+  let copyKind = 'main';
+  const setCopy = kind => {
+    if (!card || kind === copyKind) return;
+    copyKind = kind; card.dataset.show = kind;
+    card.querySelectorAll('.hero-copy').forEach(c => {
+      const on = c.dataset.copy === kind;
+      c.hidden = !on; c.classList.remove('is-new');
+      if (on) { void c.offsetWidth; c.classList.add('is-new'); }
+    });
+  };
+
+  // Każda zmiana to nowa warstwa (kopia slajdu) nakładana NA to, co akurat widać, i płynnie odsłaniana.
+  // Starsze warstwy znikają dopiero, gdy nowa jest w pełni widoczna, więc nawet przy szybkim klikaniu
+  // obraz zawsze przechodzi płynnie z bieżącego stanu, bez przeskoków i prześwitów tła.
+  const makeLayer = n => {
+    const src = heroSlides[n], isMap = src.tagName !== 'IMG';
+    const layer = src.cloneNode(isMap);
+    layer.className = isMap ? 'hero-layer hero-layer--map' : 'hero-layer';
+    layer.setAttribute('aria-hidden', 'true'); layer.removeAttribute('role'); layer.removeAttribute('aria-label');
+    if (!isMap) { layer.alt = ''; layer.removeAttribute('fetchpriority'); }
+    media.insertBefore(layer, dotsBox);
+    return layer;
+  };
   const fadeTo = n => {
     if (!media.classList.contains('is-layered')) {
-      // pierwsza zmiana po wczytaniu: zamroź widoczne zdjęcie jako stałą warstwę, żeby nic nie prześwitywało
-      const base = heroSlides[current].cloneNode(false);
-      base.className = 'hero-layer is-in';
-      base.style.transition = 'none';
-      base.alt = ''; base.setAttribute('aria-hidden', 'true'); base.removeAttribute('fetchpriority');
-      media.insertBefore(base, dotsBox);
+      // pierwsza zmiana po wczytaniu: zamroź widoczny slajd jako stałą warstwę, żeby nic nie prześwitywało
+      const base = makeLayer(current);
+      base.classList.add('is-in'); base.style.transition = 'none';
+      base.querySelector('.hero-map')?.classList.add('is-on');
       media.classList.add('is-layered');
     }
-    const layer = heroSlides[n].cloneNode(false);
-    layer.className = 'hero-layer';
-    layer.alt = ''; layer.setAttribute('aria-hidden', 'true'); layer.removeAttribute('fetchpriority');
-    media.insertBefore(layer, dotsBox);
-    const reveal = () => requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add('is-in')));
-    layer.complete ? reveal() : layer.addEventListener('load', reveal, { once: true });
+    const layer = makeLayer(n);
+    const reveal = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      layer.classList.add('is-in');
+      layer.querySelector('.hero-map')?.classList.add('is-on');   // łuki rysują się od nowa przy każdym pokazaniu
+    }));
+    layer.tagName !== 'IMG' || layer.complete ? reveal() : layer.addEventListener('load', reveal, { once: true });
     let done = false;
     const settle = () => {
       if (done || !layer.isConnected) return; done = true;
-      media.classList.add('is-layered');   // oryginalne zdjęcia chowa CSS; widać już tylko warstwy
+      media.classList.add('is-layered');   // oryginalne slajdy chowa CSS; widać już tylko warstwy
       let prev = layer.previousElementSibling;
       while (prev && prev.classList.contains('hero-layer')) { const p = prev.previousElementSibling; prev.remove(); prev = p; }
     };
-    layer.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') settle(); });
+    layer.addEventListener('transitionend', e => { if (e.target === layer && e.propertyName === 'opacity') settle(); });
     setTimeout(settle, 2200);   // na wypadek, gdyby transitionend nie przyszedł
   };
 
   const show = i => {
     const next = (i + heroSlides.length) % heroSlides.length;
+    setCopy(heroSlides[next].dataset.copy || 'main');
+    if (heroSlides[next].dataset.copy) fitMap(heroSlides[next].dataset.copy);
     if (next !== current) fadeTo(next);
     current = next;
     heroSlides.forEach((img, n) => img.classList.toggle('is-active', n === current));
     heroDots.forEach(dot => dot.setAttribute('aria-pressed', 'false'));
+    dotsBox.style.setProperty('--hero-delay', delayOf(current) + 'ms');
     void dotsBox.offsetWidth; // pasek postępu startuje od zera
     heroDots[current].setAttribute('aria-pressed', 'true');
   };
-  const start = () => { if (still) return; clearInterval(timer); timer = setInterval(() => show(current + 1), DELAY); dotsBox.classList.remove('is-paused'); };
-  const stop = () => { clearInterval(timer); timer = null; dotsBox.classList.add('is-paused'); };
+  let rz;
+  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (copyKind !== 'main') fitMap(copyKind); }, 120); });
+  const tick = () => { show(current + 1); timer = setTimeout(tick, delayOf(current)); };
+  const start = () => { if (still) return; clearTimeout(timer); timer = setTimeout(tick, delayOf(current)); dotsBox.classList.remove('is-paused'); };
+  const stop = () => { clearTimeout(timer); timer = null; dotsBox.classList.add('is-paused'); };
 
   heroDots.forEach((dot, n) => dot.addEventListener('click', () => { show(n); start(); }));
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));

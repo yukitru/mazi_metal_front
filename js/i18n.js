@@ -33,6 +33,8 @@ const EN = {
   "Spawana rama stalowa z frezowanymi tulejami, zbliżenie na spoiny": "A welded steel frame with machined sleeves, close-up of the welds",
   "Widok": "View", "Siatka": "Grid", "Lista": "List",
   "Zdjęcie 1": "Photo 1", "Zdjęcie 2": "Photo 2", "Zdjęcie 3": "Photo 3", "Zdjęcia": "Photos",
+  "Zobacz, dokąd wysyłamy": "See where we ship",
+  "Slajdy": "Slides", "Mapa: Europa": "Map: Europe", "Mapa: Ameryka Północna": "Map: North America", "Eksport do Europy": "Exports to Europe", "Eksport za ocean": "Exports overseas", "Konstrukcje z Krasnegostawu trafiają do Niemiec, Holandii, Belgii, Danii, Norwegii i Słowacji.": "Our structures travel from Krasnystaw to Germany, the Netherlands, Belgium, Denmark, Norway and Slovakia.", "Wysyłamy konstrukcje stalowe także do klientów w USA i Kanadzie.": "We also ship steel structures to customers in the USA and Canada.", "Mapa: eksport z Krasnegostawu do Niemiec, Holandii, Belgii, Danii, Norwegii i Słowacji": "Map: exports from Krasnystaw to Germany, the Netherlands, Belgium, Denmark, Norway and Slovakia", "Mapa: eksport z Krasnegostawu do USA i Kanady": "Map: exports from Krasnystaw to the USA and Canada",
   "Spawana rama stalowa z frezowaną płytą montażową": "A welded steel frame with a machined mounting plate",
   "Tniemy, gniemy, spawamy i frezujemy na własnych maszynach. Przenośniki, podesty i konstrukcje stalowe robimy według Twojej dokumentacji od 1992 roku.": "We cut, bend, weld and mill on our own machines. We have been building conveyors, platforms and steel structures to your documentation since 1992.",
   "Maszyny": "Machinery",

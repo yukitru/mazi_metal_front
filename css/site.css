@@ -432,3 +432,50 @@ html[data-theme="dark"] .xmap { --map-land: #2e3134; --map-dest: color-mix(in ok
 .xmap-list li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--card-bg, #fff); border: 1px solid var(--line); font-weight: 500; }
 .xmap-list li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--p-accent); }
 @media (max-width: 639px) { .xmap-list { grid-template-columns: 1fr; } .xmap-wrap { margin-inline: calc(-1 * var(--gut) / 2); } }
+
+/* ---------- hero: slajdy z mapą (Europa, Ameryka Północna) między zdjęciami; index.html ---------- */
+.hero__media > .hero-slide--map, .hero__media > .hero-layer--map { position: absolute; inset: 0; overflow: hidden;
+  background: var(--p-bg); --p-bg: color-mix(in oklab, var(--p-accent) 9%, #f3f4f4); }
+html[data-theme="dark"] .hero__media > :is(.hero-slide--map, .hero-layer--map) { --p-bg: #1d2124; }
+.hero__media > .hero-slide--map { opacity: 0; }
+.hero__media > .hero-slide--map.is-active { opacity: 1; z-index: 1; }
+.hero__media.is-layered > .hero-slide--map { opacity: 0 !important; }
+.hero__media > .hero-layer--map { z-index: 1; opacity: 0; transform: scale(1.03); transition: opacity 1.2s cubic-bezier(.4,0,.2,1), transform 2.4s cubic-bezier(.2,.6,.3,1); }
+.hero__media > .hero-layer--map.is-in { opacity: 1; transform: none; }
+.hero-map { width: 100%; height: 100%; }
+.hero-map .xmap__label { font-size: 14px; }
+.hero-map .xmap__label--hq { font-size: 15px; }
+.hero-copy[hidden] { display: none; }
+.hero-card[data-show="main"] .hero-btn--map, .hero-card:not([data-show="main"]) .hero-btn--main { display: none; }
+.hero-copy.is-new { animation: hero-copy-in .6s cubic-bezier(.2,.6,.3,1); }
+@keyframes hero-copy-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.hero-copy__t { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: var(--t-h1); line-height: 1.04; text-wrap: balance; max-width: 15ch; }
+@media (min-width: 1024px) { .hero-card:not([data-show="main"]) { max-width: 460px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero__media > .hero-layer--map { transform: none; transition: opacity .6s ease; }
+  .hero-copy.is-new { animation: none; }
+}
+
+/* ---------- mały laptop: menu z linkiem „Mapa” nie może wchodzić na wybór języka ---------- */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .nav--centre .nav__bar { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-5); }
+  .nav--centre .nav__links { justify-self: center; }
+  .nav--centre .nav__link { padding: 0 10px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav--centre .nav__link { font-size: 14px; padding: 0 7px; }
+  .nav--centre .nav__actions > .btn { display: none; }   /* „Zapytaj o wycenę” jest w hero i w stopce */
+}
+
+/* ---------- tło: rysunek techniczny (same linie, bez tabelki i opisów), bardzo blady, stoi w miejscu ---------- */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--p-ink); opacity: .065;
+  -webkit-mask: url("../img/rysunek-tlo.svg") center / cover no-repeat; mask: url("../img/rysunek-tlo.svg") center / cover no-repeat;
+}
+html[data-theme="dark"] body::before { opacity: .065; }
+@media (max-width: 639px) { body::before { -webkit-mask-size: auto 100%; mask-size: auto 100%; -webkit-mask-position: 70% 50%; mask-position: 70% 50%; } }
+
+/* ---------- zakładka Mapa: obszar mapy ma własne tło (morze) jak slajdy w hero, rysunek z tła nie prześwituje ---------- */
+.xmap-wrap .xmap { --p-bg: color-mix(in oklab, var(--p-accent) 9%, #f3f4f4); background: var(--p-bg); border-radius: 18px; }
+html[data-theme="dark"] .xmap-wrap .xmap { --p-bg: #1d2124; }
