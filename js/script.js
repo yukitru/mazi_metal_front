@@ -149,6 +149,18 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
     media.insertBefore(layer, dotsBox);
     return layer;
   };
+  // Widoczna mapa to kopia slajdu, a tłumaczenie podmienia napisy tylko w oryginale,
+  // więc po zmianie języka przepisujemy napisy z oryginału do kopii.
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-lang]')) return;
+    setTimeout(() => media.querySelectorAll('.hero-layer--map').forEach(layer => {
+      const src = media.querySelector(`.hero-slide--map[data-copy="${layer.dataset.copy}"]`);
+      if (!src) return;
+      const from = src.querySelectorAll('text'), to = layer.querySelectorAll('text');
+      to.forEach((t, i) => { if (from[i]) t.textContent = from[i].textContent; });
+    }), 0);
+  });
+
   const fadeTo = n => {
     if (!media.classList.contains('is-layered')) {
       // pierwsza zmiana po wczytaniu: zamroź widoczny slajd jako stałą warstwę, żeby nic nie prześwitywało
@@ -196,3 +208,33 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   start();
 }
+
+// Kontakt: powiększenie obrazka trasy (kopia w oknie dialogowym)
+(() => {
+  const btn = document.querySelector('.route-zoom'), dlg = document.querySelector('.route-dialog');
+  if (!btn || !dlg) return;
+  const body = dlg.querySelector('.route-dialog__body');
+  btn.addEventListener('click', () => {
+    const img = btn.querySelector('img').cloneNode();
+    img.removeAttribute('loading');
+    body.replaceChildren(img);
+    dlg.showModal();
+  });
+  dlg.querySelector('.route-dialog__close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+})();
+
+// Kontakt: zwijany dojazd dla ciężarówek (otwiera się sam pod adresem #dojazd)
+(() => {
+  const tg = document.querySelector('.route-bar__toggle'), body = document.getElementById('route-body');
+  if (!tg || !body) return;
+  const set = open => { tg.setAttribute('aria-expanded', open); body.hidden = !open; };
+  tg.addEventListener('click', () => set(body.hidden));
+  const fromHash = () => {
+    if (location.hash !== '#dojazd') return;
+    set(true);
+    requestAnimationFrame(() => document.getElementById('dojazd').scrollIntoView({ block: 'start' }));
+  };
+  fromHash();
+  addEventListener('hashchange', fromHash);
+})();

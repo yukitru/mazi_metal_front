@@ -1,11 +1,11 @@
 // Tryb jasny / nocny: przycisk ze słońcem i księżycem w menu (za "Zapytaj o wycenę").
 // Ładowany w <head>, więc tryb jest ustawiony, zanim strona się narysuje. Wybór zapamiętany w przeglądarce;
-// bez wyboru strona idzie za ustawieniem systemu.
+// bez wyboru strona otwiera się w trybie jasnym.
 (function () {
   const KEY = 'mm-mode', root = document.documentElement;
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const saved = get(KEY);
-  const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const dark = saved === 'dark'; // domyślnie jasny; nocny tylko po kliknięciu przełącznika
   // data-tone czyta system.css (ciemna stopka na ciemnej stronie); system.js ustawia go tylko raz przy
   // wczytaniu strony, więc przy przełączaniu trybu trzeba go zmieniać razem z data-theme
   function setMode(isDark) {

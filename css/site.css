@@ -431,7 +431,7 @@ html[data-theme="dark"] .xmap { --map-land: #2e3134; --map-dest: color-mix(in ok
 .xmap-list ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .xmap-list li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--card-bg, #fff); border: 1px solid var(--line); font-weight: 500; }
 .xmap-list li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--p-accent); }
-@media (max-width: 639px) { .xmap-list { grid-template-columns: 1fr; } .xmap-wrap { margin-inline: calc(-1 * var(--gut) / 2); } }
+@media (max-width: 639px) { .xmap-list { grid-template-columns: 1fr; } }
 
 /* ---------- hero: slajdy z mapą (Europa, Ameryka Północna) między zdjęciami; index.html ---------- */
 .hero__media > .hero-slide--map, .hero__media > .hero-layer--map { position: absolute; inset: 0; overflow: hidden;
@@ -479,3 +479,105 @@ html[data-theme="dark"] body::before { opacity: .065; }
 /* ---------- zakładka Mapa: obszar mapy ma własne tło (morze) jak slajdy w hero, rysunek z tła nie prześwituje ---------- */
 .xmap-wrap .xmap { --p-bg: color-mix(in oklab, var(--p-accent) 9%, #f3f4f4); background: var(--p-bg); border-radius: 18px; }
 html[data-theme="dark"] .xmap-wrap .xmap { --p-bg: #1d2124; }
+
+/* Kontakt: zwijany dojazd dla ciężarówek (płaski, w stylu bloków kontaktu) */
+.route { padding-top: 0; }
+.route-bar { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s-3) var(--s-5); align-items: center; padding: var(--s-5) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.route-bar__icon { display: grid; place-items: center; color: var(--p-accent); }
+.route-bar__icon .truck-ico { width: 44px; height: 44px; stroke-width: 1.4; }
+.route-bar__h { font: var(--display-weight) var(--t-h3, 1.5rem)/1.15 var(--font-display); letter-spacing: var(--display-tracking); margin: 0; }
+.route-bar__line { margin: 6px 0 0; color: color-mix(in oklab, var(--p-ink) 82%, var(--p-bg)); }
+.route-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); justify-content: flex-end; }
+.route-bar__toggle { min-height: 44px; }
+.route-bar__toggle[aria-expanded="true"] { background: var(--p-ink); border-color: var(--p-ink); color: var(--p-bg); }
+.route-bar__toggle:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
+.route-bar__chev { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .25s var(--ease, ease); }
+.route-bar__toggle[aria-expanded="true"] .route-bar__chev { transform: rotate(180deg); }
+.route-bar__toggle[aria-expanded="true"] .when-closed, .route-bar__toggle[aria-expanded="false"] .when-open { display: none; }
+.route-body { padding-top: var(--s-6, 32px); animation: route-in .35s var(--ease, ease) both; }
+.route-body[hidden] { display: none; }
+@keyframes route-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .route-body { animation: none; } }
+.route-info { display: grid; gap: var(--s-3); align-content: start; }
+.route-info .t-card { margin: 0; }
+.route-info__steps { list-style: none; margin: 0; padding: 0; counter-reset: rs; }
+.route-info__steps li { counter-increment: rs; display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.route-info__steps li::before { content: counter(rs); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--p-accent); }
+.route-info__steps .is-dest { font-weight: 700; border-bottom: 0; }
+.map--route { position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 1738 / 1306; }
+.route-zoom { position: relative; display: block; width: 100%; height: 100%; border: 0; background: none; padding: 0; cursor: zoom-in; border-radius: inherit; }
+.route-zoom img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.route-zoom:focus-visible { outline: 3px solid var(--p-accent); outline-offset: -3px; }
+.route-zoom__hint { position: absolute; right: 14px; top: 14px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--p-bg); color: var(--p-ink); transition: transform .2s; }
+.route-zoom:hover .route-zoom__hint { transform: scale(1.08); }
+@media (max-width: 1023px) {
+  .route-bar { grid-template-columns: auto 1fr; align-items: start; }
+  .route-bar__icon { margin-top: 2px; }
+  .route-bar__actions { grid-column: 1 / -1; justify-content: space-between; }
+  .route-bar__icon .truck-ico { width: 36px; height: 36px; }
+  .route-body .grid > * { grid-column: 1 / -1; }
+  .route-body .map--route { order: -1; }
+}
+.route-dialog { width: fit-content; max-width: 94vw; max-height: 92vh; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--p-bg); }
+.route-dialog::backdrop { background: rgb(0 0 0 / .6); }
+.route-dialog__body { max-height: 92vh; overflow: auto; }
+.route-dialog__body img { display: block; width: auto; height: 92vh; max-width: 94vw; object-fit: contain; }
+@media (max-width: 639px) { .route-dialog__body img { height: auto; max-width: none; width: 760px; } }
+.route-dialog__close { position: absolute; right: 12px; top: 12px; z-index: 1; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: var(--p-bg); color: var(--p-ink); }
+
+/* Kontakt: poprawki po teście taste */
+/* podtytuły i opisy: lekko szare, ale ciemniejsze niż dawny szary (kontrast ok. 8:1 zamiast 5,3:1) */
+html.kontakt .page-lead, html.maszyny .page-lead, html.oferta .page-lead, html.oferta .rows p, html.firma .page-lead, html.mapa .page-lead, html.certyfikaty .page-lead { color: color-mix(in oklab, var(--p-ink) 82%, var(--p-bg)); }
+html:is(.kontakt, .maszyny, .oferta, .firma, .galeria, .mapa, .certyfikaty) .lang-menu__btn:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
+html.kontakt .map iframe:focus { outline: 3px solid var(--p-accent); outline-offset: 3px; }
+@media (max-width: 1023px) { html:is(.kontakt, .maszyny, .oferta, .firma, .galeria, .mapa, .certyfikaty) footer.closing { padding-bottom: calc(var(--s-5) + var(--bar)); } }
+/* Maszyny: wyraźna obwódka przy obsłudze klawiaturą (kolor tekstu zamiast jasnego turkusu) */
+html.maszyny :is(.view-btn, .filter):focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
+html.maszyny .mcard-toggle:focus-visible { outline: 2px solid var(--p-ink); outline-offset: -4px; }
+
+/* Strona główna: poprawki po teście taste */
+html:not(.subpage) .lang-menu__btn:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
+@media (max-width: 1023px) {
+  html:not(.subpage) footer.closing { padding-bottom: calc(var(--s-5) + var(--bar)); }
+  /* kropki slajdów: przycisk 44 x 44 px pod kciuk, sama kropka nadal mała (rysowana w ::before) */
+  .hero-dots { gap: 0; padding: 0 6px; }
+  .hero-dot, .hero-dot:hover { width: 44px; height: 44px; background: none; overflow: visible; }
+  .hero-dot[aria-pressed="true"] { width: 68px; }
+  .hero-dot::before { inset: 16px; border-radius: 999px; background: rgba(255, 255, 255, .45); transition: background .2s; }
+  .hero-dot:hover::before { background: rgba(255, 255, 255, .75); }
+  .hero-dot[aria-pressed="true"]::after { inset: 16px; border-radius: 999px; }
+  .hero-dot:focus-visible { outline-offset: -8px; }
+}
+
+
+/* podstrony: na wysokim ekranie stopka stoi na dole okna, a nie w połowie (treść się nie rozciąga) */
+html.subpage body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+html.subpage body > main { flex: 1 0 auto; }
+html.subpage body > :is(header, main, footer) { width: 100%; }
+
+/* "Przejdź do treści" (tylko przy Tabie): ciemny przycisk wysuwany pod paskiem menu, nie zasłania logo */
+.nav .skip-link:focus { top: calc(100% + 8px); transform: none; background: var(--p-ink); color: var(--p-bg);
+  border: 0; border-radius: var(--r-md, 10px); box-shadow: 0 4px 14px rgb(0 0 0 / .18); outline: 2px solid var(--p-accent); outline-offset: 2px; }
+
+/* Dojazd ciężarówek: ikona i linki */
+.truck-ico { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#dojazd { scroll-margin-top: 90px; }
+.hero-truck { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s-3); color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
+.hero-truck .truck-ico { width: 22px; height: 22px; }
+.hero-card:not([data-show="main"]) .hero-truck { display: none; }
+@media (max-width: 639px) {
+  .actionbar:has(.actionbar__truck) { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr) 48px; grid-auto-columns: auto; }
+  .actionbar .actionbar__truck { width: 48px; padding: 0; display: grid; place-items: center; }
+}
+/* Kontakt: numery wewnętrzne - bez szerokiej kropki z cyfr tabelarycznych i bez łamania w wąskim widoku */
+html.kontakt .rows__value { font-variant-numeric: normal; white-space: nowrap; max-width: none; }
+/* Kontakt: centrala + numery wewnętrzne w dwóch kolumnach */
+.phone-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-5); align-items: baseline; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.phone-main__k { color: var(--p-ink); }
+html.kontakt .phone-main a { color: var(--p-ink); text-decoration: none; border: 0; background-image: none !important; box-shadow: none; padding: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.phone-main a:hover { color: var(--p-accent); }
+.phone-ext__k { margin: var(--s-3) 0 0; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in oklab, var(--p-ink) 70%, var(--p-bg)); }
+.phone-ext { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 0 var(--s-5); margin: 0; }
+html.kontakt .phone-ext li { padding: 14px 0; border-top: 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+html.kontakt .phone-ext .rows__value { font-variant-numeric: tabular-nums; font-weight: 600; }
+@media (max-width: 639px) { .phone-ext { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; } }
