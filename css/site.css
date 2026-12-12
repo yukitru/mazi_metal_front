@@ -277,17 +277,17 @@ html.m-enter:not(.mm-x) .hero[data-enter]:not(.mm-x) .hero__media > img.hero-lay
 .hero-dot[aria-pressed="true"] { width: 36px; }
 .hero-dot[aria-pressed="true"]::after {   /* pasek postępu do następnego zdjęcia */
   content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--p-accent);
-  transform-origin: left; animation: hero-dot-fill var(--hero-delay, 6s) linear forwards;
+  clip-path: inset(0 100% 0 0 round 999px); animation: hero-dot-fill var(--hero-delay, 6s) linear forwards;
 }
 .hero-dots.is-paused .hero-dot::after { animation-play-state: paused; }
 .hero-dot:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 3px; }
-@keyframes hero-dot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hero-dot-fill { from { clip-path: inset(0 100% 0 0 round 999px); } to { clip-path: inset(0 0 0 0 round 999px); } }
 @media (max-width: 1023px) { .hero-dots { bottom: auto; top: var(--s-5); right: var(--s-5); } }
 @media (prefers-reduced-motion: reduce) {
   .hero__media > img.hero-layer,
   html.m-enter:not(.mm-x) .hero[data-enter]:not(.mm-x) .hero__media > img.hero-layer:not(.mm-x),
   html.m-enter:not(.mm-x) .hero[data-enter]:not(.mm-x) .hero__media > img.hero-layer.is-in:not(.mm-x) { transform: none; filter: none; transition: opacity .6s ease; }
-  .hero-dot[aria-pressed="true"]::after { animation: none; transform: none; }
+  .hero-dot[aria-pressed="true"]::after { animation: none; transform: none; clip-path: none; }
 }
 
 /* park maszynowy: kategoria w karcie z kreską w kolorze akcentu */
@@ -474,7 +474,7 @@ body::before {
   -webkit-mask: url("../img/rysunek-tlo.svg") center / cover no-repeat; mask: url("../img/rysunek-tlo.svg") center / cover no-repeat;
 }
 html[data-theme="dark"] body::before { opacity: .065; }
-@media (max-width: 639px) { body::before { -webkit-mask-size: auto 100%; mask-size: auto 100%; -webkit-mask-position: 70% 50%; mask-position: 70% 50%; } }
+@media (max-width: 639px) { body::before { bottom: auto; height: 100lvh; -webkit-mask-size: auto 100%; mask-size: auto 100%; -webkit-mask-position: 70% 50%; mask-position: 70% 50%; } }
 
 /* ---------- zakładka Mapa: obszar mapy ma własne tło (morze) jak slajdy w hero, rysunek z tła nie prześwituje ---------- */
 .xmap-wrap .xmap { --p-bg: color-mix(in oklab, var(--p-accent) 9%, #f3f4f4); background: var(--p-bg); border-radius: 18px; }
@@ -608,4 +608,13 @@ html.kontakt .phone-ext .rows__value { font-variant-numeric: tabular-nums; font-
 /* Telefon, strona główna: kafel ze zdjęciem kończy się wyżej, a pod nim siedzi pigułka „Dojazd z S17” */
 @media (max-width: 639px) {
   html:not(.subpage) body > main > section.hero { padding-bottom: calc(var(--hpadb) + 72px + env(safe-area-inset-bottom)); }
+}
+/* Telefon, strona główna: mniejsza karta z tekstem, żeby było widać zdjęcie */
+@media (max-width: 639px) {
+  html:not(.subpage) .hero__over > .hero-card { padding: 20px 20px 18px; }
+  html:not(.subpage) .hero-card :is(h1, .hero-copy__t) { font-size: clamp(1.85rem, 8.4vw, 2.2rem); line-height: 1.05; }
+  html:not(.subpage) .hero-card .hero__lead { font-size: .94rem; line-height: 1.45; margin-top: 10px; }
+  html:not(.subpage) .hero-card .btn-row { margin-top: 16px; }
+  html:not(.subpage) .hero-card .btn { min-height: 46px; height: 46px; }
+  html:not(.subpage) .hero-dot { transition: none; }
 }
