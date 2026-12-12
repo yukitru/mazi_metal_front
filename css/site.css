@@ -474,7 +474,7 @@ body::before {
   -webkit-mask: url("../img/rysunek-tlo.svg") center / cover no-repeat; mask: url("../img/rysunek-tlo.svg") center / cover no-repeat;
 }
 html[data-theme="dark"] body::before { opacity: .065; }
-@media (max-width: 639px) { body::before { bottom: auto; height: 100lvh; -webkit-mask-size: auto 100%; mask-size: auto 100%; -webkit-mask-position: 70% 50%; mask-position: 70% 50%; } }
+@media (max-width: 639px) { body::before { bottom: auto; height: 100lvh; height: var(--bg-h, 100lvh); -webkit-mask-size: auto 100%; mask-size: auto 100%; -webkit-mask-position: 70% 50%; mask-position: 70% 50%; } }
 
 /* ---------- zakładka Mapa: obszar mapy ma własne tło (morze) jak slajdy w hero, rysunek z tła nie prześwituje ---------- */
 .xmap-wrap .xmap { --p-bg: color-mix(in oklab, var(--p-accent) 9%, #f3f4f4); background: var(--p-bg); border-radius: 18px; }
@@ -626,3 +626,5 @@ html.kontakt main > section.route { min-height: 0; height: auto; }
   html.kontakt .route-body { padding-top: 0; }
   html.kontakt #dojazd { scroll-margin-top: 76px; }
 }
+/* po polsku nagłówki nie dzielą słów myślnikiem (np. „samo-chodów”); całe słowo przechodzi do nowej linii */
+html:lang(pl) :is(h1, h2, h3, .t-h1, .t-h2, .hero-copy__t) { hyphens: manual; -webkit-hyphens: manual; }

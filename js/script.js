@@ -248,3 +248,11 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
   upd();
   addEventListener('scroll', upd, { passive: true });
 })();
+
+// Telefon: tło-rysunek ma stałą wysokość w pikselach (pełny ekran), więc nie przeskakuje,
+// gdy przeglądarka chowa lub pokazuje pasek adresu podczas przewijania
+(() => {
+  const set = () => document.documentElement.style.setProperty('--bg-h', Math.max(screen.height, innerHeight) + 'px');
+  set();
+  addEventListener('orientationchange', () => setTimeout(set, 300));
+})();
