@@ -298,6 +298,8 @@ const translate = (text, lang) => {
   return null;
 };
 
+// Start dopiero, gdy content.js wstawi treści z JSON (panel CMS), żeby zapamiętać właściwe polskie teksty.
+function initI18n() {
 // zapamiętanie oryginalnych (polskich) tekstów
 const textNodes = [];
 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -370,3 +372,5 @@ document.querySelectorAll("[data-lang]").forEach(b =>
 let saved = null;
 try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
 setLang(saved && (saved === "pl" || LANGS[saved]) ? saved : "pl");
+}
+(window.contentReady || Promise.resolve()).then(initI18n, initI18n);

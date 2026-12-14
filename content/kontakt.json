@@ -1,0 +1,15 @@
+{
+  "ulica": "ul. Piłsudskiego 95a",
+  "miasto": "22-300 Krasnystaw",
+  "email": "info@mazurek-metal.pl",
+  "telefon_etykieta": "Biuro",
+  "telefon": "+48 82 576 30 38",
+  "wewnetrzne": [
+    { "dzial": "Kierownik", "numer": "510" },
+    { "dzial": "Produkcja", "numer": "231" },
+    { "dzial": "Magazyn", "numer": "201" },
+    { "dzial": "Księgowość", "numer": "234" },
+    { "dzial": "Księgowe - parter", "numer": "401" },
+    { "dzial": "Kadry", "numer": "505" }
+  ]
+}
