@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="css/site.css?v=20261221u">
+<link rel="stylesheet" href="css/site.css?v=20261222b">
 <script src="js/theme.js?v=20261220k"></script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -33,7 +33,20 @@
     <a class="skip-link" href="#top">Przejdź do treści</a>
     <a class="nav__logo brand" href="#top" aria-label="Mazurek - Metal, strona główna"><svg class="brand-mark" viewBox="300 80 765 395" aria-hidden="true"><path class="bm-n" d="M310 455V100q0-12 12-12h308q67 0 67 72v295q0 10-10 10h-55q-10 0-10-10V185q0-35-32-35H420q-33 0-33 35v270q0 10-10 10h-57q-10 0-10-10z"/><path class="bm-m" d="M680 90h310q65 0 65 65v300q0 10-10 10h-57q-10 0-10-10V185q0-32-32-32H758q-10 0-18-7z"/></svg><span class="brand-text">mazurek <b>- metal</b></span></a>
     <nav class="nav__links" aria-label="Główna">
-      <div class="nav__item"><a class="nav__link" href="oferta/">Oferta</a></div>
+      <div class="nav__item nav__item--prod"><a class="nav__link" href="oferta/">Produkcja <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap">
+            <!-- PODMENU PRODUKCJA: kafelki na razie bez przejścia; docelowo podstrony z data-href (np. produkcja/spawanie/) -->
+            <ul class="prod-menu" aria-label="Produkcja">
+              <li><a class="prod-card" data-href="produkcja/obrobka-blach/" aria-disabled="true"><img src="img/produkcja/blachy-m.jpg" width="720" height="405" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Obróbka blach</span></a></li>
+              <li><a class="prod-card" data-href="produkcja/obrobka-metali/" aria-disabled="true"><img src="img/produkcja/obrobka-m.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Obróbka i produkcja metali</span></a></li>
+              <li><a class="prod-card" data-href="produkcja/spawanie/" aria-disabled="true"><img src="img/produkcja/spawanie-m.jpg" width="720" height="582" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Spawanie</span></a></li>
+              <li><a class="prod-card" data-href="produkcja/obrobka-powierzchni/" aria-disabled="true"><img src="img/produkcja/powierzchnia-m.jpg" width="720" height="534" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Obróbka powierzchni metali</span></a></li>
+              <li><a class="prod-card" data-href="produkcja/montaz-projektowanie/" aria-disabled="true"><img src="img/produkcja/montaz-m.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Montaż i prace projektowe</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
       <div class="nav__item"><a class="nav__link" href="park-maszynowy/">Maszyny</a></div>
       <div class="nav__item"><a class="nav__link" href="o-firmie/">Firma</a></div>
       <div class="nav__item"><a class="nav__link" href="galeria/">Galeria</a></div>
@@ -193,8 +206,8 @@
   <a class="btn btn--secondary actionbar__truck" href="kontakt/#dojazd" aria-label="Dojazd dla ciężarówek" title="Dojazd dla ciężarówek"><svg class="truck-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6h10.5v9H2.5z"/><path d="M13 9h4.2l3.3 3.6V15H13z"/><circle cx="7" cy="17.2" r="1.9"/><circle cx="17" cy="17.2" r="1.9"/></svg></a>
 </nav>
 
-<script src="js/i18n-de-nl.js?v=20261221e"></script>
-<script src="js/i18n.js?v=20261221e"></script>
+<script src="js/i18n-de-nl.js?v=20261222c"></script>
+<script src="js/i18n.js?v=20261222c"></script>
 <script src="js/script.js?v=20261221f"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>

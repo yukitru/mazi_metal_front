@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../assets/ui/cards.css">
 <link rel="stylesheet" href="../assets/motion/motion.css">
 <link rel="stylesheet" href="../assets/layout/layout.css">
-<link rel="stylesheet" href="../css/site.css?v=20261221u">
+<link rel="stylesheet" href="../css/site.css?v=20261222b">
 <script src="../js/theme.js?v=20261220k"></script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head>
@@ -30,7 +30,20 @@
     <a class="skip-link" href="#top">Przejdź do treści</a>
     <a class="nav__logo brand" href="../" aria-label="Mazurek - Metal, strona główna"><svg class="brand-mark" viewBox="300 80 765 395" aria-hidden="true"><path class="bm-n" d="M310 455V100q0-12 12-12h308q67 0 67 72v295q0 10-10 10h-55q-10 0-10-10V185q0-35-32-35H420q-33 0-33 35v270q0 10-10 10h-57q-10 0-10-10z"/><path class="bm-m" d="M680 90h310q65 0 65 65v300q0 10-10 10h-57q-10 0-10-10V185q0-32-32-32H758q-10 0-18-7z"/></svg><span class="brand-text">mazurek <b>- metal</b></span></a>
     <nav class="nav__links" aria-label="Główna">
-      <div class="nav__item"><a class="nav__link" href="../oferta/">Oferta</a></div>
+      <div class="nav__item nav__item--prod"><a class="nav__link" href="../oferta/">Produkcja <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap">
+            <!-- PODMENU PRODUKCJA: kafelki na razie bez przejścia; docelowo podstrony z data-href (np. produkcja/spawanie/) -->
+            <ul class="prod-menu" aria-label="Produkcja">
+              <li><a class="prod-card" data-href="produkcja/obrobka-blach/" aria-disabled="true"><img src="../img/produkcja/blachy-m.jpg" width="720" height="405" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Obróbka blach</span></a></li>
+              <li><a class="prod-card" data-href="produkcja/obrobka-metali/" aria-disabled="true"><img src="../img/produkcja/obrobka-m.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Obróbka i produkcja metali</span></a></li>
+              <li><a class="prod-card" data-href="produkcja/spawanie/" aria-disabled="true"><img src="../img/produkcja/spawanie-m.jpg" width="720" height="582" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Spawanie</span></a></li>
+              <li><a class="prod-card" data-href="produkcja/obrobka-powierzchni/" aria-disabled="true"><img src="../img/produkcja/powierzchnia-m.jpg" width="720" height="534" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Obróbka powierzchni metali</span></a></li>
+              <li><a class="prod-card" data-href="produkcja/montaz-projektowanie/" aria-disabled="true"><img src="../img/produkcja/montaz-m.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Montaż i prace projektowe</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
       <div class="nav__item"><a class="nav__link" href="../park-maszynowy/">Maszyny</a></div>
       <div class="nav__item"><a class="nav__link" href="../o-firmie/">Firma</a></div>
       <div class="nav__item"><a class="nav__link" href="../galeria/" aria-current="page">Galeria</a></div>
@@ -71,6 +84,8 @@
         <a class="gal-card" href="#detale" data-album="detale" aria-controls="album"><img src="../img/galeria/realizacja-14-m.jpg" srcset="../img/galeria/realizacja-14-m.jpg 720w, ../img/galeria/realizacja-14.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Detale spawane</span><span class="gal-card__n">4 zdjęcia</span></a>
         <a class="gal-card" href="#przenosniki" data-album="przenosniki" aria-controls="album"><img src="../img/galeria/realizacja-04-m.jpg" srcset="../img/galeria/realizacja-04-m.jpg 720w, ../img/galeria/realizacja-04.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="676" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Linia przenośników</span><span class="gal-card__n">4 zdjęcia</span></a>
         <a class="gal-card" href="#schody" data-album="schody" aria-controls="album"><img src="../img/galeria/realizacja-07-m.jpg" srcset="../img/galeria/realizacja-07-m.jpg 720w, ../img/galeria/realizacja-07.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Schody i barierki</span><span class="gal-card__n">4 zdjęcia</span></a>
+        <a class="gal-card" href="#hala" data-album="hala" aria-controls="album"><img src="../img/galeria/realizacja-21-m.jpg" srcset="../img/galeria/realizacja-21-m.jpg 720w, ../img/galeria/realizacja-21.jpg 1024w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="480" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Hala produkcyjna</span><span class="gal-card__n">4 zdjęcia</span></a>
+        <a class="gal-card" href="#automatyka" data-album="automatyka" aria-controls="album"><img src="../img/galeria/realizacja-25-m.jpg" srcset="../img/galeria/realizacja-25-m.jpg 720w, ../img/galeria/realizacja-25.jpg 826w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="480" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Stanowiska z automatyką</span><span class="gal-card__n">4 zdjęcia</span></a>
       </div>
     </div>
   </section>
@@ -101,6 +116,14 @@
         <button class="gallery-item" type="button" data-album="schody" data-full="../img/galeria/realizacja-08.jpg" hidden><img src="../img/galeria/realizacja-08-m.jpg" srcset="../img/galeria/realizacja-08-m.jpg 720w, ../img/galeria/realizacja-08.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Schody z barierką rurową i siatką ochronną" loading="lazy" decoding="async"></button>
         <button class="gallery-item" type="button" data-album="schody" data-full="../img/galeria/realizacja-18.jpg" hidden><img src="../img/galeria/realizacja-18-m.jpg" srcset="../img/galeria/realizacja-18-m.jpg 720w, ../img/galeria/realizacja-18.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Złącze barierki rurowej z panelem z siatki" loading="lazy" decoding="async"></button>
         <button class="gallery-item" type="button" data-album="schody" data-full="../img/galeria/realizacja-20.jpg" hidden><img src="../img/galeria/realizacja-20-m.jpg" srcset="../img/galeria/realizacja-20-m.jpg 720w, ../img/galeria/realizacja-20.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Narożnik osłony z blachy giętej skręcany śrubami" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="hala" data-full="../img/galeria/realizacja-21.jpg" hidden><img src="../img/galeria/realizacja-21-m.jpg" srcset="../img/galeria/realizacja-21-m.jpg 720w, ../img/galeria/realizacja-21.jpg 1024w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="480" alt="Stół przenośnika w hali produkcyjnej" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="hala" data-full="../img/galeria/realizacja-22.jpg" hidden><img src="../img/galeria/realizacja-22-m.jpg" srcset="../img/galeria/realizacja-22-m.jpg 720w, ../img/galeria/realizacja-22.jpg 1024w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="480" alt="Rama stanowiska z płytami montażowymi" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="hala" data-full="../img/galeria/realizacja-23.jpg" hidden><img src="../img/galeria/realizacja-23-m.jpg" srcset="../img/galeria/realizacja-23-m.jpg 720w, ../img/galeria/realizacja-23.jpg 1024w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="480" alt="Stanowisko z napędem w trakcie montażu" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="hala" data-full="../img/galeria/realizacja-24.jpg" hidden><img src="../img/galeria/realizacja-24-m.jpg" srcset="../img/galeria/realizacja-24-m.jpg 720w, ../img/galeria/realizacja-24.jpg 1024w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="480" alt="Konstrukcja przenośnika w trakcie montażu" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="automatyka" data-full="../img/galeria/realizacja-25.jpg" hidden><img src="../img/galeria/realizacja-25-m.jpg" srcset="../img/galeria/realizacja-25-m.jpg 720w, ../img/galeria/realizacja-25.jpg 826w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="480" alt="Stanowiska z pneumatyką i okablowaniem" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="automatyka" data-full="../img/galeria/realizacja-26.jpg" hidden><img src="../img/galeria/realizacja-26-m.jpg" srcset="../img/galeria/realizacja-26-m.jpg 720w, ../img/galeria/realizacja-26.jpg 826w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="480" alt="Siłowniki pneumatyczne w ramie stanowiska" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="automatyka" data-full="../img/galeria/realizacja-27.jpg" hidden><img src="../img/galeria/realizacja-27-m.jpg" srcset="../img/galeria/realizacja-27-m.jpg 720w, ../img/galeria/realizacja-27.jpg 1800w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="480" alt="Zawór pneumatyczny z przewodami" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="automatyka" data-full="../img/galeria/realizacja-28.jpg" hidden><img src="../img/galeria/realizacja-28-m.jpg" srcset="../img/galeria/realizacja-28-m.jpg 720w, ../img/galeria/realizacja-28.jpg 1024w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="480" alt="Przenośnik z taśmami modułowymi" loading="lazy" decoding="async"></button>
       </div>
       <div class="gal-album__foot">
         <a class="gal-next" href="#"><span class="gal-next__pic"></span><span class="gal-next__txt"><span class="gal-next__k">Następny album</span><b class="gal-next__name"></b></span><span class="gal-next__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -144,8 +167,8 @@
   <a class="btn btn--secondary actionbar__truck" href="../kontakt/#dojazd" aria-label="Dojazd dla ciężarówek" title="Dojazd dla ciężarówek"><svg class="truck-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6h10.5v9H2.5z"/><path d="M13 9h4.2l3.3 3.6V15H13z"/><circle cx="7" cy="17.2" r="1.9"/><circle cx="17" cy="17.2" r="1.9"/></svg></a>
 </nav>
 
-<script src="../js/i18n-de-nl.js?v=20261221e"></script>
-<script src="../js/i18n.js?v=20261221e"></script>
+<script src="../js/i18n-de-nl.js?v=20261222c"></script>
+<script src="../js/i18n.js?v=20261222c"></script>
 <script src="../js/script.js?v=20261221f"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>

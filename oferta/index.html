@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../assets/ui/cards.css">
 <link rel="stylesheet" href="../assets/motion/motion.css">
 <link rel="stylesheet" href="../assets/layout/layout.css">
-<link rel="stylesheet" href="../css/site.css?v=20261221u">
+<link rel="stylesheet" href="../css/site.css?v=20261222b">
 <script src="../js/theme.js?v=20261220k"></script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head>
@@ -30,7 +30,20 @@
     <a class="skip-link" href="#top">Przejdź do treści</a>
     <a class="nav__logo brand" href="../" aria-label="Mazurek - Metal, strona główna"><svg class="brand-mark" viewBox="300 80 765 395" aria-hidden="true"><path class="bm-n" d="M310 455V100q0-12 12-12h308q67 0 67 72v295q0 10-10 10h-55q-10 0-10-10V185q0-35-32-35H420q-33 0-33 35v270q0 10-10 10h-57q-10 0-10-10z"/><path class="bm-m" d="M680 90h310q65 0 65 65v300q0 10-10 10h-57q-10 0-10-10V185q0-32-32-32H758q-10 0-18-7z"/></svg><span class="brand-text">mazurek <b>- metal</b></span></a>
     <nav class="nav__links" aria-label="Główna">
-      <div class="nav__item"><a class="nav__link" href="../oferta/" aria-current="page">Oferta</a></div>
+      <div class="nav__item nav__item--prod"><a class="nav__link" href="../oferta/" aria-current="page">Produkcja <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap">
+            <!-- PODMENU PRODUKCJA: kafelki na razie bez przejścia; docelowo podstrony z data-href (np. produkcja/spawanie/) -->
+            <ul class="prod-menu" aria-label="Produkcja">
+              <li><a class="prod-card" data-href="produkcja/obrobka-blach/" aria-disabled="true"><img src="../img/produkcja/blachy-m.jpg" width="720" height="405" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Obróbka blach</span></a></li>
+              <li><a class="prod-card" data-href="produkcja/obrobka-metali/" aria-disabled="true"><img src="../img/produkcja/obrobka-m.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Obróbka i produkcja metali</span></a></li>
+              <li><a class="prod-card" data-href="produkcja/spawanie/" aria-disabled="true"><img src="../img/produkcja/spawanie-m.jpg" width="720" height="582" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Spawanie</span></a></li>
+              <li><a class="prod-card" data-href="produkcja/obrobka-powierzchni/" aria-disabled="true"><img src="../img/produkcja/powierzchnia-m.jpg" width="720" height="534" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Obróbka powierzchni metali</span></a></li>
+              <li><a class="prod-card" data-href="produkcja/montaz-projektowanie/" aria-disabled="true"><img src="../img/produkcja/montaz-m.jpg" width="720" height="480" alt="" loading="lazy" decoding="async"><span class="prod-card__t">Montaż i prace projektowe</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
       <div class="nav__item"><a class="nav__link" href="../park-maszynowy/">Maszyny</a></div>
       <div class="nav__item"><a class="nav__link" href="../o-firmie/">Firma</a></div>
       <div class="nav__item"><a class="nav__link" href="../galeria/">Galeria</a></div>
@@ -57,25 +70,86 @@
 </header>
 
 <main id="top">
+  <!-- TREŚĆ WSTĘPNA (układ jak wzór, dane przykładowe) - konkrety do uzupełnienia; pozycje oznaczone „do potwierdzenia” sprawdzić z firmą -->
   <section class="section page" aria-labelledby="page-h">
     <div class="wrap">
-    <nav class="crumbs" aria-label="Ścieżka"><a class="link" href="../">Strona główna</a> <span aria-hidden="true">/</span> Oferta</nav>
-    <h1 id="page-h">Co dla Ciebie wykonamy</h1>
+    <nav class="crumbs" aria-label="Ścieżka"><a class="link" href="../">Strona główna</a> <span aria-hidden="true">/</span> Produkcja</nav>
+    <h1 id="page-h">Produkcja części, konstrukcji i maszyn</h1>
     <p class="t-lead page-lead">Obsługujemy zarówno produkcję seryjną według dokumentacji klienta, jak i nietypowe zlecenia wymagające analizy i projektowania.</p>
 
       <div class="grid grid--top page-split">
-        <ul class="rows span-5">
-          <li id="logistyka"><span class="rows__name">Logistyka przemysłowa</span><p>Elementy i wyposażenie usprawniające transport wewnętrzny w zakładach produkcyjnych i magazynach.</p></li>
-          <li id="przenosniki"><span class="rows__name">Przenośniki transportowe</span><p>Konstrukcje przenośników wykonywane pod konkretne zastosowanie i warunki pracy.</p></li>
-          <li id="platformy"><span class="rows__name">Platformy i podesty</span><p>Podesty robocze, pomosty i platformy obsługowe dla przemysłu.</p></li>
-          <li id="konstrukcje"><span class="rows__name">Konstrukcje stalowe</span><p>Kompleksowe wykonawstwo konstrukcji stalowych - od cięcia i gięcia po spawanie i wykończenie.</p></li>
-          <li id="dokumentacja"><span class="rows__name">Produkcja wg dokumentacji</span><p>Wykonujemy elementy i konstrukcje na podstawie rysunków i dokumentacji dostarczonej przez klienta.</p></li>
-          <li id="niestandardowe"><span class="rows__name">Zlecenia niestandardowe</span><p>Podejmujemy się nietypowych realizacji, które wymagają prac analitycznych i projektowych.</p></li>
-        </ul>
+        <div class="span-5 stack-5 about-text">
+          <p>Produkcja mechaniczna stanowi podstawę działalności zakładu. Zakres obejmuje pojedyncze części, konstrukcje stalowe, maszyny oraz linie technologiczne - od cięcia blachy po montaż końcowy.</p>
+          <p>Wyroby trafiają do odbiorców w Polsce i w krajach Unii Europejskiej. Produkcja prowadzona jest zgodnie z systemem zarządzania jakością ISO 9001:2015.</p>
+        </div>
       <div class="frame frame--photo span-6 start-7">
-        <img class="frame__img" src="../img/oferta-rama-detal.jpg" width="2275" height="1510" alt="Spawana rama stalowa z frezowanymi tulejami, zbliżenie na spoiny" loading="lazy" decoding="async">
+        <img class="frame__img" src="../img/produkcja/hala.jpg" srcset="../img/produkcja/hala-m.jpg 720w, ../img/produkcja/hala.jpg 1024w" sizes="(max-width: 1023px) 100vw, 628px" width="1024" height="682" alt="Hala produkcyjna z ramami maszyn w montażu" decoding="async">
       </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section page ground-surface" id="uslugi" aria-labelledby="uslugi-h">
+    <div class="wrap">
+      <h2 id="uslugi-h">Zakres produkcji</h2>
+      <!-- PROCESY: opis przebiegu każdego procesu (do potwierdzenia z firmą); przycisk „Więcej” docelowo prowadzi do podstrony z data-href -->
+      <div class="svc-list">
+        <article class="svc" id="obrobka-blach" aria-labelledby="obrobka-blach-h">
+          <div class="svc__text">
+            <h3 id="obrobka-blach-h">Obróbka blach</h3>
+            <p>Cięcie laserowe blach, gięcie na prasie krawędziowej, prostowanie. Wykonanie według dokumentacji technicznej, w tolerancjach określonych na rysunku. Kontrola wymiarowa po każdej operacji.</p>
+            <a class="btn btn--secondary svc__more" data-href="produkcja/obrobka-blach/" aria-disabled="true">Więcej</a>
+          </div>
+          <div class="frame frame--photo svc__pic"><img class="frame__img" src="../img/produkcja/blachy.jpg" srcset="../img/produkcja/blachy-m.jpg 720w, ../img/produkcja/blachy.jpg 1800w" sizes="(max-width: 1023px) 100vw, 50vw" width="1800" height="1012" alt="Skrzynka z blachy giętej malowana proszkowo" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="svc svc--flip" id="obrobka-metali" aria-labelledby="obrobka-metali-h">
+          <div class="svc__text">
+            <h3 id="obrobka-metali-h">Obróbka i produkcja metali</h3>
+            <p>Frezowanie, toczenie i wiercenie na obrabiarkach CNC. Części proste i złożone, pojedyncze sztuki i serie. Pomiar pierwszej sztuki przed uruchomieniem serii.</p>
+            <a class="btn btn--secondary svc__more" data-href="produkcja/obrobka-metali/" aria-disabled="true">Więcej</a>
+          </div>
+          <div class="frame frame--photo svc__pic"><img class="frame__img" src="../img/produkcja/obrobka.jpg" srcset="../img/produkcja/obrobka-m.jpg 720w, ../img/produkcja/obrobka.jpg 1024w" sizes="(max-width: 1023px) 100vw, 50vw" width="1024" height="682" alt="Rama maszyny z motoreduktorem i prowadnicami" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="svc" id="spawanie" aria-labelledby="spawanie-h">
+          <div class="svc__text">
+            <h3 id="spawanie-h">Spawanie</h3>
+            <p>Spawanie stali czarnej i nierdzewnej metodami MIG/MAG i TIG. Ustawienie w przyrządach, sczepianie, spawanie, czyszczenie spoin. Kontrola wymiarów gotowej konstrukcji.</p>
+            <a class="btn btn--secondary svc__more" data-href="produkcja/spawanie/" aria-disabled="true">Więcej</a>
+          </div>
+          <div class="frame frame--photo svc__pic"><img class="frame__img" src="../img/produkcja/spawanie.jpg" srcset="../img/produkcja/spawanie-m.jpg 720w, ../img/produkcja/spawanie.jpg 1334w" sizes="(max-width: 1023px) 100vw, 50vw" width="1334" height="1079" alt="Spawane wózki z siatki stalowej" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="svc svc--flip" id="obrobka-powierzchni" aria-labelledby="obrobka-powierzchni-h">
+          <div class="svc__text">
+            <h3 id="obrobka-powierzchni-h">Obróbka powierzchni metali</h3>
+            <p>Szlifowanie, czyszczenie i odtłuszczanie powierzchni. Przygotowanie elementów do malowania lub innego zabezpieczenia antykorozyjnego, zgodnie z wymaganiami odbiorcy.</p>
+            <a class="btn btn--secondary svc__more" data-href="produkcja/obrobka-powierzchni/" aria-disabled="true">Więcej</a>
+          </div>
+          <div class="frame frame--photo svc__pic"><img class="frame__img" src="../img/produkcja/powierzchnia.jpg" srcset="../img/produkcja/powierzchnia-m.jpg 720w, ../img/produkcja/powierzchnia.jpg 854w" sizes="(max-width: 1023px) 100vw, 50vw" width="854" height="633" alt="Szlifowane rury i profile ze stali nierdzewnej" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="svc" id="montaz-projektowanie" aria-labelledby="montaz-projektowanie-h">
+          <div class="svc__text">
+            <h3 id="montaz-projektowanie-h">Montaż i prace projektowe</h3>
+            <p>Montaż podzespołów, konstrukcji, maszyn i linii. Próba działania przed wysyłką. Opracowanie dokumentacji produkcyjnej i wykonanie prototypów.</p>
+            <a class="btn btn--secondary svc__more" data-href="produkcja/montaz-projektowanie/" aria-disabled="true">Więcej</a>
+          </div>
+          <div class="frame frame--photo svc__pic"><img class="frame__img" src="../img/produkcja/montaz.jpg" srcset="../img/produkcja/montaz-m.jpg 720w, ../img/produkcja/montaz.jpg 1800w" sizes="(max-width: 1023px) 100vw, 50vw" width="1800" height="1200" alt="Zmontowane stanowisko z pneumatyką i okablowaniem" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section page" id="zalety" aria-labelledby="zalety-h">
+    <div class="wrap">
+      <h2 id="zalety-h">Dlaczego warto z nami współpracować</h2>
+      <!-- „Stal czarna i nierdzewna” oraz branże - do potwierdzenia -->
+      <ul class="adv-grid">
+          <li class="adv"><h3>Indywidualne podejście</h3><p>Każde zlecenie zaczynamy od wymagań klienta i szukamy rozwiązania, które da się wykonać dobrze i w terminie.</p></li>
+          <li class="adv"><h3>Doświadczenie w wielu branżach</h3><p>Wykonujemy elementy i konstrukcje dla przemysłu, logistyki wewnętrznej i budownictwa.</p></li>
+          <li class="adv"><h3>Stal czarna i nierdzewna</h3><p>Prowadzimy produkcję ze stali czarnej i nierdzewnej, z zachowaniem wymagań stawianych przez klienta.</p></li>
+          <li class="adv"><h3>System jakości ISO 9001:2015</h3><p>Pracujemy zgodnie z certyfikowanym systemem zarządzania jakością.</p><p class="adv__more"><a class="link" href="../certyfikaty/">zobacz certyfikat</a></p></li>
+          <li class="adv"><h3>Kontrola jakości</h3><p>Sprawdzamy wymiary i wykonanie na każdym etapie produkcji, zanim element trafi do klienta.</p></li>
+          <li class="adv"><h3>Nowoczesny park maszynowy</h3><p>Stale inwestujemy w maszyny i rozwój kompetencji zespołu.</p><p class="adv__more"><a class="link" href="../park-maszynowy/">poznaj nasze maszyny</a></p></li>
+      </ul>
     </div>
   </section>
 </main>
@@ -104,8 +178,8 @@
   <a class="btn btn--secondary actionbar__truck" href="../kontakt/#dojazd" aria-label="Dojazd dla ciężarówek" title="Dojazd dla ciężarówek"><svg class="truck-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6h10.5v9H2.5z"/><path d="M13 9h4.2l3.3 3.6V15H13z"/><circle cx="7" cy="17.2" r="1.9"/><circle cx="17" cy="17.2" r="1.9"/></svg></a>
 </nav>
 
-<script src="../js/i18n-de-nl.js?v=20261221e"></script>
-<script src="../js/i18n.js?v=20261221e"></script>
+<script src="../js/i18n-de-nl.js?v=20261222c"></script>
+<script src="../js/i18n.js?v=20261222c"></script>
 <script src="../js/script.js?v=20261221f"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>

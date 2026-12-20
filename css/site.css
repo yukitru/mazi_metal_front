@@ -720,6 +720,7 @@ html.galeria.subpage main > section.section.gal-albums, html.galeria.subpage mai
 .gal-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-3); }
 .gal-card { grid-column: span 2; position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; background: var(--p-surface); color: #fff; text-decoration: none; isolation: isolate; }
 .gal-card:nth-child(-n+2) { grid-column: span 3; aspect-ratio: 16 / 9; }
+@media (min-width: 1024px) { .gal-card:nth-child(n+6):nth-last-child(-n+2) { grid-column: span 3; aspect-ratio: 16 / 9; } }
 .gal-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .gal-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.25) 38%, rgba(0,0,0,0) 60%); }
 .gal-card__t { position: absolute; left: var(--s-5); right: var(--s-5); bottom: calc(var(--s-5) + 1.4em); font-size: clamp(1.15rem, 1rem + .6vw, 1.6rem); font-weight: 600; line-height: 1.15; }
@@ -852,3 +853,52 @@ html.is-entering.subpage .xmap-wrap { animation: page-in .8s .2s cubic-bezier(.2
 /* animacja przy przewijaniu (raz) dla [data-reveal]: klasy ustawia js/script.js */
 .reveal-wait .reveal-item { opacity: 0; transform: translateY(14px); }
 .reveal-in .reveal-item { animation: page-up .55s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(min(var(--i, 0), 12) * 60ms); }
+
+/* Podmenu „Produkcja”: pełna szerokość pod paskiem, kafelki ze zdjęciem i paskiem z nazwą u dołu */
+.prod-menu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-3); }
+.prod-card { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-md); background: var(--p-surface); color: #fff; text-decoration: none; isolation: isolate; }
+.prod-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.prod-card__t { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px; background: var(--p-ink); color: var(--p-bg); font-size: .8125rem; font-weight: 700; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; transition: background .2s; }
+.prod-card:hover img { transform: scale(1.04); }
+.prod-card:hover .prod-card__t, .prod-card:focus-visible .prod-card__t { background: var(--p-accent); color: #fff; }
+.prod-card:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 3px; }
+.nav__item--prod .nav__menu { padding: var(--s-5) 0 var(--s-6); }
+@media (max-width: 1279px) and (min-width: 1024px) { .prod-card { aspect-ratio: 1; } }
+/* telefon i tablet (menu jako arkusz): zwykłe wiersze z nazwą, bez zdjęć */
+@media (max-width: 1023px) {
+  .nav.is-open .prod-menu { grid-template-columns: 1fr; gap: 0; }
+  .nav.is-open .prod-card { aspect-ratio: auto; border-radius: 0; background: none; color: var(--p-ink); }
+  .nav.is-open .prod-card img { display: none; }
+  .nav.is-open .prod-card__t { position: static; display: flex; align-items: center; min-height: 44px; padding: 0 0 0 var(--s-3); background: none; color: var(--p-ink); font-size: 1rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .prod-card img { transition: none; } .prod-card:hover img { transform: none; } }
+
+/* Produkcja (oferta): zalety w siatce 3x2, usługi jako bloki tekst + zdjęcie na zmianę */
+html.oferta main h2 { margin: 0 0 var(--s-6); }
+.adv-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-6); }
+.adv { padding-top: var(--s-4); border-top: 1px solid var(--line-strong, var(--line)); }
+.adv h3 { margin: 0 0 var(--s-2); font-size: 1.2rem; line-height: 1.25; }
+.adv p { margin: 0; color: var(--p-muted); }
+.adv .adv__more { margin-top: var(--s-3); }
+.adv__more .link { min-height: 44px; display: inline-flex; align-items: center; }
+.svc-list { display: grid; gap: var(--s-8); }
+.svc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter, var(--s-6)); align-items: center; scroll-margin-top: calc(var(--nav, 72px) + var(--s-5)); }
+.svc__text { grid-column: 1 / 6; }
+.svc__pic { grid-column: 7 / 13; aspect-ratio: 3 / 2; }
+.svc--flip .svc__text { grid-column: 8 / 13; grid-row: 1; }
+.svc--flip .svc__pic { grid-column: 1 / 7; grid-row: 1; }
+.svc__tag { display: inline-block; margin-bottom: var(--s-3); padding: 4px 10px; border-radius: 4px; background: var(--p-ink); color: var(--p-bg); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.svc h3 { margin: 0 0 var(--s-3); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; }
+.svc p { margin: 0; color: color-mix(in oklab, var(--p-ink) 82%, var(--p-bg)); max-width: 48ch; }
+.svc__pic img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) {
+  .adv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc, .svc--flip { grid-template-columns: 1fr; row-gap: var(--s-4); }
+  .svc__text, .svc__pic, .svc--flip .svc__text, .svc--flip .svc__pic { grid-column: 1; grid-row: auto; }
+  .svc__pic { order: -1; }
+}
+@media (max-width: 639px) { .adv-grid { grid-template-columns: 1fr; gap: var(--s-5); } .svc-list { gap: var(--s-7); } }
+
+/* kafelki podmenu i przyciski „Więcej” bez podstron: bez przejścia, ale z reakcją na najechanie */
+.prod-card[aria-disabled="true"], .svc__more[aria-disabled="true"] { cursor: default; }
+.svc__more { margin-top: var(--s-5); gap: 8px; }
