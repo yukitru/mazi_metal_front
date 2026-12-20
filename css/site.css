@@ -507,6 +507,12 @@ html[data-theme="dark"] .route-bar .route-bar__toggle:not([aria-expanded="true"]
 .route-info { display: grid; gap: var(--s-3); align-content: start; }
 .route-info .t-card { margin: 0; }
 .route-info > .link { justify-self: start; margin-top: var(--s-2, 8px); }
+/* przycisk „Otwórz trasę w Google Maps” pod listą kroków: wyraźny, główny przycisk z pinezką */
+.route-info > .route-maps { justify-self: start; margin-top: var(--s-4, 16px); gap: 10px; }
+.route-maps__ico { flex: none; }
+.route-bar__actions > .route-maps { gap: 10px; }
+@media (max-width: 639px) { .route-bar__actions > .route-maps { flex: 1 1 100%; justify-content: center; } }
+@media (max-width: 639px) { .route-info > .route-maps { justify-self: stretch; justify-content: center; } }
 .route-info__steps { list-style: none; margin: 0; padding: 0; counter-reset: rs; }
 .route-info__steps li { counter-increment: rs; display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .route-info__steps li::before { content: counter(rs); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--p-accent); }
@@ -628,3 +634,163 @@ html.kontakt main > section.route { min-height: 0; height: auto; }
 }
 /* po polsku nagłówki nie dzielą słów myślnikiem (np. „samo-chodów”); całe słowo przechodzi do nowej linii */
 html:lang(pl) :is(h1, h2, h3, .t-h1, .t-h2, .hero-copy__t) { hyphens: manual; -webkit-hyphens: manual; }
+
+/* Galeria realizacji: ekran startowy ze spisem, sekcje (trzy układy zdjęć), zachęta do wyceny, podgląd pełnoekranowy */
+html.galeria main > section { scroll-margin-top: 0; }
+
+/* ekran startowy: wypełnia pierwszy ekran; tekst po lewej, spis realizacji po prawej (kolumny od góry) */
+html.galeria.subpage main > section.section.gal-hero { display: grid; align-content: center; min-height: 100vh; min-height: 100svh; padding-bottom: calc(var(--padb) + var(--bar)); }
+.gal-hero__grid { align-items: start; row-gap: var(--s-7); }
+.gal-hero__text h1 { margin: 0; }
+.gal-index { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.gal-index li { border-top: 1px solid var(--line); }
+.gal-index__row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 28px; align-items: center; gap: var(--s-4); padding: 14px 0; color: var(--p-ink); text-decoration: none; }
+.gal-index__pic { display: block; width: 96px; aspect-ratio: 3 / 2; border-radius: var(--r-sm, 8px); overflow: hidden; background: var(--p-surface); }
+.gal-index__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.gal-index__name { font-size: clamp(1.25rem, 1.1rem + .9vw, 2rem); line-height: 1.15; letter-spacing: -.01em; font-weight: 500; }
+.gal-index__arrow { justify-self: end; color: var(--p-muted); transition: transform .25s, color .2s; }
+.gal-index__row:hover .gal-index__arrow { color: var(--p-accent); }
+.gal-index__row:hover .gal-index__pic img { transform: scale(1.06); }
+.gal-index__row:hover .gal-index__arrow { transform: translateY(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .gal-hero__text > *, .gal-index li { animation: gal-up .6s cubic-bezier(.2,.7,.2,1) both; }
+  .gal-hero__text > :nth-child(2) { animation-delay: .06s; } .gal-hero__text > :nth-child(3) { animation-delay: .12s; } .gal-hero__text > :nth-child(4) { animation-delay: .18s; } .gal-hero__text > :nth-child(5) { animation-delay: .24s; }
+  .gal-index li:nth-child(1) { animation-delay: .15s; } .gal-index li:nth-child(2) { animation-delay: .21s; } .gal-index li:nth-child(3) { animation-delay: .27s; } .gal-index li:nth-child(4) { animation-delay: .33s; } .gal-index li:nth-child(5) { animation-delay: .39s; }
+}
+@keyframes gal-up { from { opacity: 0; transform: translateY(14px); } }
+
+/* sekcja realizacji: nagłówek, potem zdjęcia wypełniają resztę ekranu; co druga na tle powierzchni */
+html.galeria.subpage main > section.section.realizacja { padding: var(--padt) 0 calc(var(--padb) + var(--bar)); }
+.realizacja--flip { background: var(--p-surface); }
+.realizacja__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); }
+.realizacja__head h2 { margin: 0; }
+.realizacja__desc { margin: 0; max-width: 60ch; color: var(--p-muted); }
+.realizacja__proc { display: grid; justify-items: start; margin-top: var(--s-2); }
+.realizacja__proc-k { font-size: .875rem; color: var(--p-muted); }
+.realizacja__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: var(--s-5); }
+.realizacja__tags a { min-height: 44px; }
+
+.gal-photos { display: grid; gap: var(--s-3); }
+/* bento: duże zdjęcie (2x2) + szeroki detal + dwa małe */
+.bento { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.bento > .gallery-item--main { grid-column: 1 / 3; grid-row: 1 / 3; }
+.bento > :nth-child(2) { grid-column: 3 / 5; grid-row: 1; }
+.bento--flip > .gallery-item--main { grid-column: 3 / 5; }
+.bento--flip > :nth-child(2) { grid-column: 1 / 3; }
+.bento--flip > :nth-child(3) { grid-column: 1; grid-row: 2; }
+.bento--flip > :nth-child(4) { grid-column: 2; grid-row: 2; }
+/* pas: szerokie zdjęcie główne, pod nim trzy detale w rzędzie */
+.gal-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); }
+.gal-strip > .gallery-item--main { grid-column: 1 / -1; }
+/* kolumna: zdjęcie główne po lewej, trzy detale jeden pod drugim po prawej */
+.gal-stack { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.gal-stack > .gallery-item--main { grid-column: 1 / 9; grid-row: 1 / -1; }
+.gal-stack > :not(.gallery-item--main) { grid-column: 9 / 13; }
+
+.gallery-item { position: relative; display: block; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; background: var(--p-surface); border-radius: var(--r-lg); overflow: hidden; cursor: zoom-in; }
+.realizacja--flip .gallery-item { background: var(--p-bg); }
+.gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.gallery-item:hover img { transform: scale(1.03); }
+
+
+/* komputer: każda sekcja dokładnie jeden ekran, zdjęcia wypełniają miejsce pod nagłówkiem */
+@media (min-width: 1024px) {
+  html.galeria.subpage main > section.section.realizacja { height: 100vh; height: 100svh; min-height: 0; }
+  .realizacja .gal-photos { flex: 1 1 0; min-height: 0; }
+}
+/* tablet: sekcja co najmniej ekran, rośnie razem z treścią */
+@media (max-width: 1023px) {
+  html.galeria.subpage main > section.section.realizacja { height: auto; min-height: 100vh; min-height: 100svh; }
+  .gal-hero__text, .gal-index { grid-column: 1 / -1; }
+  .bento { grid-template-rows: repeat(2, clamp(150px, 24vw, 240px)); }
+  .gal-strip { grid-template-rows: clamp(220px, 42vw, 400px) clamp(120px, 20vw, 200px); }
+  .gal-stack { grid-template-rows: repeat(3, clamp(110px, 17vw, 170px)); }
+}
+/* telefon: dwie kolumny, zdjęcie główne na całą szerokość */
+@media (max-width: 639px) {
+  .gal-index__row { grid-template-columns: minmax(0, 1fr) 20px; gap: var(--s-3); padding: 8px 0; min-height: 44px; }
+  .gal-index__pic { display: none; }
+  .gal-index__name { font-size: 1.15rem; }
+  .gal-hero__grid { row-gap: var(--s-5); }
+  .gal-photos.gal-photos { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 130px; gap: 10px; }
+  .gal-photos > .gallery-item--main.gallery-item--main { grid-column: 1 / 3; grid-row: span 2; }
+  .gal-photos > :nth-child(2):nth-child(2) { grid-column: 1 / 3; grid-row: auto; }
+  .gal-photos > :nth-child(n+3):nth-child(n+3) { grid-column: auto; grid-row: auto; }
+  .gallery-item { border-radius: var(--r-md); }
+}
+@media (prefers-reduced-motion: reduce) { .gallery-item img, .gal-index__pic img { transition: none; } .gallery-item:hover img, .gal-index__row:hover .gal-index__pic img { transform: none; } }
+
+/* podgląd pełnoekranowy */
+.gallery-dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(10 10 10 / .97); color: #fff; overscroll-behavior: contain; }
+.gallery-dialog[open] { display: grid; place-items: center; }
+.gallery-dialog::backdrop { background: rgb(0 0 0 / .85); }
+.gallery-dialog__fig { margin: 0; display: grid; justify-items: center; gap: 14px; padding: 64px 84px 20px; }
+.gallery-dialog__img { max-width: min(100%, 1800px); max-height: calc(100dvh - 160px); width: auto; height: auto; object-fit: contain; border-radius: var(--r-md); user-select: none; -webkit-user-drag: none; }
+.gallery-dialog__cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; max-width: 70ch; text-align: center; font-size: .95rem; line-height: 1.4; }
+.gallery-dialog__title { font-weight: 600; }
+.gallery-dialog__alt { color: rgb(255 255 255 / .72); }
+.gallery-dialog__count { color: rgb(255 255 255 / .5); font-variant-numeric: tabular-nums; }
+.gallery-dialog__btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: rgb(255 255 255 / .14); color: #fff; transition: background .2s, transform .15s; }
+.gallery-dialog__btn:hover { background: rgb(255 255 255 / .26); }
+.gallery-dialog__btn:active { transform: scale(.94); }
+.gallery-dialog__btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.gallery-dialog__close { right: 16px; top: 16px; }
+.gallery-dialog__prev { left: 16px; top: 50%; translate: 0 -50%; }
+.gallery-dialog__next { right: 16px; top: 50%; translate: 0 -50%; }
+.gallery-dialog__img.is-swap { animation: gal-in .25s ease-out; }
+@keyframes gal-in { from { opacity: .3; } }
+@media (max-width: 639px) {
+  .gallery-dialog__fig { padding: 72px 12px 84px; }
+  .gallery-dialog__img { max-height: calc(100dvh - 230px); }
+  .gallery-dialog__prev, .gallery-dialog__next { top: auto; bottom: 16px; translate: none; }
+}
+@media (prefers-reduced-motion: reduce) { .gallery-dialog__img.is-swap { animation: none; } }
+
+/* ---------- animacja wejścia podstron (jak w galerii); klasa is-entering: js/theme.js, zdejmowana w js/script.js ---------- */
+@keyframes page-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes page-in { from { opacity: 0; transform: scale(.985); } }
+html.is-entering.subpage:not(.galeria) main > section:first-child > .wrap > :is(.crumbs, h1, .page-lead) { animation: page-up .6s cubic-bezier(.2,.7,.2,1) both; }
+html.is-entering.subpage:not(.galeria) main > section:first-child > .wrap > h1 { animation-delay: .06s; }
+html.is-entering.subpage:not(.galeria) main > section:first-child > .wrap > .page-lead { animation-delay: .12s; }
+/* O firmie, Certyfikaty, Kontakt, Oferta: tekst, potem zdjęcie lub karta obok */
+html.is-entering.subpage .page-split > :first-child { animation: page-up .6s .2s cubic-bezier(.2,.7,.2,1) both; }
+html.is-entering.subpage .page-split > :nth-child(2) { animation: page-in .7s .3s cubic-bezier(.2,.7,.2,1) both; }
+/* Oferta: pozycje listy po kolei */
+html.is-entering.subpage .page-split > ul.rows { animation: none; }
+html.is-entering.subpage .page-split > ul.rows > li { animation: page-up .5s cubic-bezier(.2,.7,.2,1) both; }
+html.is-entering.subpage .page-split > ul.rows > li:nth-child(1) { animation-delay: .2s; }
+html.is-entering.subpage .page-split > ul.rows > li:nth-child(2) { animation-delay: .26s; }
+html.is-entering.subpage .page-split > ul.rows > li:nth-child(3) { animation-delay: .32s; }
+html.is-entering.subpage .page-split > ul.rows > li:nth-child(4) { animation-delay: .38s; }
+html.is-entering.subpage .page-split > ul.rows > li:nth-child(5) { animation-delay: .44s; }
+html.is-entering.subpage .page-split > ul.rows > li:nth-child(6) { animation-delay: .5s; }
+/* Park maszynowy: filtry, potem pierwsze karty maszyn */
+html.is-entering.subpage .mtools { animation: page-up .5s .18s cubic-bezier(.2,.7,.2,1) both; }
+html.is-entering.subpage .mgrid > .mcard { animation: page-up .45s cubic-bezier(.2,.7,.2,1) both; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(1) { animation-delay: 0.200s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(2) { animation-delay: 0.235s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(3) { animation-delay: 0.270s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(4) { animation-delay: 0.305s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(5) { animation-delay: 0.340s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(6) { animation-delay: 0.375s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(7) { animation-delay: 0.410s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(8) { animation-delay: 0.445s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(9) { animation-delay: 0.480s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(10) { animation-delay: 0.515s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(11) { animation-delay: 0.550s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(12) { animation-delay: 0.585s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(13) { animation-delay: 0.620s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(14) { animation-delay: 0.655s; }
+html.is-entering.subpage .mgrid > .mcard:nth-child(15) { animation-delay: 0.690s; }
+/* Dotacje: karty po kolei */
+html.is-entering.subpage .grant-list > .grant { animation: page-up .55s cubic-bezier(.2,.7,.2,1) both; }
+html.is-entering.subpage .grant-list > .grant:nth-child(1) { animation-delay: .2s; }
+html.is-entering.subpage .grant-list > .grant:nth-child(2) { animation-delay: .28s; }
+html.is-entering.subpage .grant-list > .grant:nth-child(3) { animation-delay: .36s; }
+html.is-entering.subpage .grant-list > .grant:nth-child(4) { animation-delay: .44s; }
+/* Mapa: mapa pojawia się płynnie */
+html.is-entering.subpage .xmap-wrap { animation: page-in .8s .2s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { html.is-entering * { animation: none !important; } }
+/* animacja przy przewijaniu (raz) dla [data-reveal]: klasy ustawia js/script.js */
+.reveal-wait .reveal-item { opacity: 0; transform: translateY(14px); }
+.reveal-in .reveal-item { animation: page-up .55s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(min(var(--i, 0), 12) * 60ms); }

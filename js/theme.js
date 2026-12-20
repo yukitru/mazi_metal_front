@@ -13,6 +13,8 @@
     root.dataset.tone = isDark ? 'dark' : 'light';
   }
   setMode(dark);
+  // animacja wejścia podstron: klasa tylko na pierwsze ~2 s (js/script.js ją zdejmuje), bez niej nic się nie animuje
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('is-entering');
 
   function render(btn) {
     const isDark = root.getAttribute('data-theme') === 'dark';

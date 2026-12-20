@@ -256,3 +256,73 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
   set();
   addEventListener('orientationchange', () => setTimeout(set, 300));
 })();
+
+// Galeria: podgląd pełnoekranowy - strzałki, klawiatura (←/→/Home/End, Esc), przesuwanie palcem, podpis
+(() => {
+  const items = [...document.querySelectorAll('.gallery-item')], dlg = document.querySelector('.gallery-dialog');
+  if (!items.length || !dlg) return;
+  const img = Object.assign(document.createElement('img'), { className: 'gallery-dialog__img', alt: '' });
+  dlg.querySelector('.gallery-dialog__fig').prepend(img); // tworzony w JS: pusty <img> w HTML byłby oznaczony jako brakujący
+  const title = dlg.querySelector('.gallery-dialog__title'),
+    alt = dlg.querySelector('.gallery-dialog__alt'), count = dlg.querySelector('.gallery-dialog__count');
+  let cur = 0;
+  const show = i => {
+    cur = (i + items.length) % items.length;
+    const it = items[cur], th = it.querySelector('img'), sec = it.closest('.realizacja');
+    img.classList.remove('is-swap'); void img.offsetWidth; img.classList.add('is-swap');
+    img.src = it.dataset.full; img.alt = th.alt;
+    title.textContent = sec ? sec.querySelector('h2').textContent : '';
+    alt.textContent = th.alt;
+    count.textContent = `${cur + 1} / ${items.length}`;
+    [cur + 1, cur - 1].forEach(j => { new Image().src = items[(j + items.length) % items.length].dataset.full; });
+  };
+  items.forEach((it, i) => it.addEventListener('click', () => { show(i); dlg.showModal(); }));
+  dlg.querySelector('.gallery-dialog__prev').addEventListener('click', () => show(cur - 1));
+  dlg.querySelector('.gallery-dialog__next').addEventListener('click', () => show(cur + 1));
+  dlg.querySelector('.gallery-dialog__close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('gallery-dialog__fig')) dlg.close(); });
+  dlg.addEventListener('keydown', e => {
+    const k = { ArrowLeft: cur - 1, ArrowRight: cur + 1, Home: 0, End: items.length - 1 }[e.key];
+    if (k !== undefined) { e.preventDefault(); show(k); }
+  });
+  // po zamknięciu myszką/palcem bez obwódki fokusu; klawiaturą fokus wraca na zdjęcie (z obwódką)
+  let byKey = false;
+  addEventListener('keydown', () => { byKey = true; }, true);
+  addEventListener('pointerdown', () => { byKey = false; }, true);
+  dlg.addEventListener('close', () => { if (byKey) items[cur].focus(); else setTimeout(() => document.activeElement?.blur()); });
+  let x0 = null, y0 = 0;
+  dlg.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  dlg.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+  });
+})();
+
+// Park maszynowy: filtr z adresu (np. #spawanie z tagów w galerii)
+(() => {
+  const btns = [...document.querySelectorAll('.filter[data-filter]')];
+  if (!btns.length) return;
+  const fromHash = () => { const b = btns.find(b => '#' + b.dataset.filter === location.hash); if (b) b.click(); };
+  fromHash(); addEventListener('hashchange', fromHash);
+})();
+
+// Animacja wejścia podstron: po jej zakończeniu zdejmujemy klasę, żeby ukrywane później elementy (np. filtr maszyn) nie animowały się ponownie
+setTimeout(() => document.documentElement.classList.remove('is-entering'), 2000);
+
+// Animacja przy przewijaniu (raz): sekcje oznaczone data-reveal (O firmie: lista zasad, Mapa: lista krajów).
+// Elementy wjeżdżają po kolei; bez JS albo przy ograniczonym ruchu wszystko jest widoczne od razu.
+(() => {
+  const boxes = document.querySelectorAll('[data-reveal]');
+  if (!boxes.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  boxes.forEach(box => {
+    box.querySelectorAll('h2, h3, li').forEach((el, i) => { el.classList.add('reveal-item'); el.style.setProperty('--i', i); });
+    box.classList.add('reveal-wait');
+  });
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.replace('reveal-wait', 'reveal-in');
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  boxes.forEach(b => io.observe(b));
+})();
