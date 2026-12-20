@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../assets/ui/cards.css">
 <link rel="stylesheet" href="../assets/motion/motion.css">
 <link rel="stylesheet" href="../assets/layout/layout.css">
-<link rel="stylesheet" href="../css/site.css?v=20261220v">
+<link rel="stylesheet" href="../css/site.css?v=20261221u">
 <script src="../js/theme.js?v=20261220k"></script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head>
@@ -68,13 +68,51 @@
           <p>Firma Mazurek - Metal powstała w 1992 roku jako niewielki zakład metalowy działający na rynku krajowym. Konsekwencja, wyszkolony zespół i kontrola produkcji na każdym etapie pozwoliły nam rozwinąć się w przedsiębiorstwo, któremu zaufali klienci z całej Unii Europejskiej.</p>
           <p>Stale inwestujemy w nowoczesny park maszynowy i rozwój kompetencji pracowników - dzięki temu możemy konkurować na najwyższym poziomie jakości.</p>
         </div>
-      <div class="frame frame--photo span-6 start-7">
-        <img class="frame__img" src="../img/o-firmie-spawanie-960.jpg" srcset="../img/o-firmie-spawanie-500.jpg 500w, ../img/o-firmie-spawanie-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 628px" width="960" height="720" alt="Spawacz w masce łączy stalowe elementy, wokół lecą iskry" loading="lazy" decoding="async">
+      <div class="about-stats span-6 start-7">
+        <!-- STATYSTYKI: wartości PRZYKŁADOWE (poza „30+” i „1992”) - do podmiany na prawdziwe dane firmy -->
+        <h2 class="stats-group__k">Zakład</h2>
+          <dl class="stats stats--3">
+            <div class="stat"><dt>lat doświadczenia, od 1992 roku</dt><dd><span class="about-num">30+</span></dd></div>
+            <div class="stat"><dt>pracowników</dt><dd><span class="about-num">45</span><span class="stat__viz" aria-hidden="true"><span class="viz viz--units" data-n="45" data-shape="person"></span></span></dd></div>
+            <div class="stat"><dt>powierzchni zakładu</dt><dd><span class="about-num">6&nbsp;000&nbsp;m²</span><span class="stat__viz" aria-hidden="true"><span class="viz viz--units" data-n="60" data-shape="square"></span><span class="viz__key">kwadrat = 100 m²</span></span></dd></div>
+          </dl>
       </div>
+      </div>
+      <div class="about-stats about-time">
+          <div class="timeline" aria-hidden="true">
+            <div class="timeline__track"><span class="timeline__fill"></span></div>
+            <div class="timeline__ticks"><span style="--p:0">1992</span><span style="--p:23.5">2000</span><span style="--p:52.9">2010</span><span style="--p:82.4">2020</span><span style="--p:100">dziś</span></div>
+          </div>
       </div>
     </div>
   </section>
-  <section class="section page ground-surface" id="jakosc" aria-labelledby="jakosc-h" data-reveal>
+  <section class="section page ground-surface" id="produkcja" aria-labelledby="produkcja-h">
+    <div class="wrap grid grid--top prod-split">
+      <div class="about-stats span-5">
+        <h2 id="produkcja-h">Produkcja</h2>
+          <dl class="stats stats--2">
+            <div class="stat"><dt>spoin wykonanych rocznie</dt><dd><span class="about-num">120&nbsp;km</span><span class="stat__viz" aria-hidden="true"><span class="viz viz--seam"><svg viewBox="0 0 300 24" preserveAspectRatio="none"><path pathLength="1" d="M2 12 q6 -9 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"/></svg></span></span></dd></div>
+            <div class="stat"><dt>stali przetworzonej rocznie</dt><dd><span class="about-num">2&nbsp;500&nbsp;t</span><span class="stat__viz" aria-hidden="true"><span class="viz viz--units" data-n="25" data-shape="block"></span><span class="viz__key">bloczek = 100 t</span></span></dd></div>
+            <div class="stat"><dt>zrealizowanych zleceń</dt><dd><span class="about-num">1&nbsp;800+</span><span class="stat__viz" aria-hidden="true"><span class="viz viz--units" data-n="18" data-shape="dot"></span><span class="viz__key">kropka = 100 zleceń</span></span></dd></div>
+            <div class="stat"><dt>arkuszy blachy wyciętych laserem rocznie</dt><dd><span class="about-num">9&nbsp;000</span><span class="stat__viz" aria-hidden="true"><span class="viz viz--sheets"><i></i><i></i><i></i><i></i><i></i><i></i></span></span></dd></div>
+          </dl>
+      </div>
+      <div class="about-stats span-6 start-7">
+          <!-- WYKRES: wartości PRZYKŁADOWE - do podmiany (wysokość słupka --h = wartość / największa wartość) -->
+          <figure class="bars">
+            <figcaption class="bars__t">Stal przetworzona w kolejnych latach, w tonach</figcaption>
+            <div class="bars__plot">
+              <div class="bars__col" style="--h:72.0%" tabindex="0" role="img" aria-label="2021: 1 800 t"><span class="bars__val">1&nbsp;800&nbsp;t</span><span class="bars__bar"></span><span class="bars__year">2021</span></div>
+              <div class="bars__col" style="--h:78.0%" tabindex="0" role="img" aria-label="2022: 1 950 t"><span class="bars__val">1&nbsp;950&nbsp;t</span><span class="bars__bar"></span><span class="bars__year">2022</span></div>
+              <div class="bars__col" style="--h:86.0%" tabindex="0" role="img" aria-label="2023: 2 150 t"><span class="bars__val">2&nbsp;150&nbsp;t</span><span class="bars__bar"></span><span class="bars__year">2023</span></div>
+              <div class="bars__col" style="--h:92.0%" tabindex="0" role="img" aria-label="2024: 2 300 t"><span class="bars__val">2&nbsp;300&nbsp;t</span><span class="bars__bar"></span><span class="bars__year">2024</span></div>
+              <div class="bars__col is-last" style="--h:100.0%" tabindex="0" role="img" aria-label="2025: 2 500 t"><span class="bars__val">2&nbsp;500&nbsp;t</span><span class="bars__bar"></span><span class="bars__year">2025</span></div>
+            </div>
+          </figure>
+      </div>
+    </div>
+  </section>
+  <section class="section page" id="jakosc" aria-labelledby="jakosc-h" data-reveal>
     <div class="wrap grid grid--top">
       <div class="span-5"><h2 id="jakosc-h">Na czym opieramy naszą pracę</h2></div>
       <ul class="rows span-6 start-7">
@@ -111,9 +149,9 @@
   <a class="btn btn--secondary actionbar__truck" href="../kontakt/#dojazd" aria-label="Dojazd dla ciężarówek" title="Dojazd dla ciężarówek"><svg class="truck-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6h10.5v9H2.5z"/><path d="M13 9h4.2l3.3 3.6V15H13z"/><circle cx="7" cy="17.2" r="1.9"/><circle cx="17" cy="17.2" r="1.9"/></svg></a>
 </nav>
 
-<script src="../js/i18n-de-nl.js?v=20261220q"></script>
-<script src="../js/i18n.js?v=20261220q"></script>
-<script src="../js/script.js?v=20261220q"></script>
+<script src="../js/i18n-de-nl.js?v=20261221e"></script>
+<script src="../js/i18n.js?v=20261221e"></script>
+<script src="../js/script.js?v=20261221f"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>

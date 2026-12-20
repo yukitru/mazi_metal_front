@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../assets/ui/cards.css">
 <link rel="stylesheet" href="../assets/motion/motion.css">
 <link rel="stylesheet" href="../assets/layout/layout.css">
-<link rel="stylesheet" href="../css/site.css?v=20261220v">
+<link rel="stylesheet" href="../css/site.css?v=20261221u">
 <script src="../js/theme.js?v=20261220k"></script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head>
@@ -57,32 +57,17 @@
 </header>
 
 <main id="top">
-  <section class="section gal-hero" aria-labelledby="page-h">
+  <!-- ALBUMY: nowy album = kafelek .gal-card + zdjęcia .gallery-item z tym samym data-album -->
+  <section class="section gal-albums" id="albumy" aria-labelledby="page-h">
     <div class="wrap">
-      <div class="grid gal-hero__grid">
-        <div class="gal-hero__text span-5">
-          <nav class="crumbs" aria-label="Ścieżka"><a class="link" href="../">Strona główna</a> <span aria-hidden="true">/</span> Galeria</nav>
-          <h1 id="page-h">Galeria</h1>
-          <p class="t-lead page-lead">Zdjęcia z naszego zakładu w Krasnymstawie: gotowe konstrukcje stalowe i detale prosto z hali.</p>
-        </div>
-        <ol class="gal-index span-6 start-7" aria-label="Albumy">
-          <li><a class="gal-index__row" href="#podest" data-album="podest" aria-controls="album"><span class="gal-index__pic"><img src="../img/galeria/realizacja-01-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Podest z barierkami</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-          <li><a class="gal-index__row" href="#konstrukcja" data-album="konstrukcja" aria-controls="album"><span class="gal-index__pic"><img src="../img/galeria/realizacja-09-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Konstrukcja spawana</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-          <li><a class="gal-index__row" href="#detale" data-album="detale" aria-controls="album"><span class="gal-index__pic"><img src="../img/galeria/realizacja-14-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Detale spawane</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-          <li><a class="gal-index__row" href="#przenosniki" data-album="przenosniki" aria-controls="album"><span class="gal-index__pic"><img src="../img/galeria/realizacja-04-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Linia przenośników</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-          <li><a class="gal-index__row" href="#schody" data-album="schody" aria-controls="album"><span class="gal-index__pic"><img src="../img/galeria/realizacja-07-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Schody i barierki</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- ALBUMY: nowy album = wiersz w spisie + kafelek + zdjęcia .gallery-item z tym samym data-album -->
-  <section class="section gal-albums" id="albumy" aria-labelledby="albums-h">
-    <div class="wrap">
-      <h2 id="albums-h">Albumy</h2>
+      <header class="gal-head">
+        <nav class="crumbs" aria-label="Ścieżka"><a class="link" href="../">Strona główna</a> <span aria-hidden="true">/</span> Galeria</nav>
+        <h1 id="page-h">Galeria</h1>
+        <p class="t-lead page-lead">Zdjęcia z naszego zakładu</p>
+      </header>
       <div class="gal-cards">
-        <a class="gal-card" href="#podest" data-album="podest" aria-controls="album"><img src="../img/galeria/realizacja-01-m.jpg" srcset="../img/galeria/realizacja-01-m.jpg 720w, ../img/galeria/realizacja-01.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Podest z barierkami</span><span class="gal-card__n">4 zdjęcia</span></a>
-        <a class="gal-card" href="#konstrukcja" data-album="konstrukcja" aria-controls="album"><img src="../img/galeria/realizacja-09-m.jpg" srcset="../img/galeria/realizacja-09-m.jpg 720w, ../img/galeria/realizacja-09.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Konstrukcja spawana</span><span class="gal-card__n">4 zdjęcia</span></a>
+        <a class="gal-card" href="#podest" data-album="podest" aria-controls="album"><img src="../img/galeria/realizacja-01-m.jpg" srcset="../img/galeria/realizacja-01-m.jpg 720w, ../img/galeria/realizacja-01.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="" decoding="async"><span class="gal-card__t">Podest z barierkami</span><span class="gal-card__n">4 zdjęcia</span></a>
+        <a class="gal-card" href="#konstrukcja" data-album="konstrukcja" aria-controls="album"><img src="../img/galeria/realizacja-09-m.jpg" srcset="../img/galeria/realizacja-09-m.jpg 720w, ../img/galeria/realizacja-09.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="" decoding="async"><span class="gal-card__t">Konstrukcja spawana</span><span class="gal-card__n">4 zdjęcia</span></a>
         <a class="gal-card" href="#detale" data-album="detale" aria-controls="album"><img src="../img/galeria/realizacja-14-m.jpg" srcset="../img/galeria/realizacja-14-m.jpg 720w, ../img/galeria/realizacja-14.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Detale spawane</span><span class="gal-card__n">4 zdjęcia</span></a>
         <a class="gal-card" href="#przenosniki" data-album="przenosniki" aria-controls="album"><img src="../img/galeria/realizacja-04-m.jpg" srcset="../img/galeria/realizacja-04-m.jpg 720w, ../img/galeria/realizacja-04.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="676" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Linia przenośników</span><span class="gal-card__n">4 zdjęcia</span></a>
         <a class="gal-card" href="#schody" data-album="schody" aria-controls="album"><img src="../img/galeria/realizacja-07-m.jpg" srcset="../img/galeria/realizacja-07-m.jpg 720w, ../img/galeria/realizacja-07.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Schody i barierki</span><span class="gal-card__n">4 zdjęcia</span></a>
@@ -94,7 +79,6 @@
     <div class="wrap">
       <header class="gal-album__head">
         <h2 id="album-h" tabindex="-1"></h2>
-        <a class="link gal-album__back" href="#albumy">Wszystkie albumy</a>
       </header>
       <div class="gal-grid">
         <button class="gallery-item" type="button" data-album="podest" data-full="../img/galeria/realizacja-01.jpg" hidden><img src="../img/galeria/realizacja-01-m.jpg" srcset="../img/galeria/realizacja-01-m.jpg 720w, ../img/galeria/realizacja-01.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Podest roboczy z kratą pomostową i barierkami z siatki" loading="lazy" decoding="async"></button>
@@ -118,12 +102,17 @@
         <button class="gallery-item" type="button" data-album="schody" data-full="../img/galeria/realizacja-18.jpg" hidden><img src="../img/galeria/realizacja-18-m.jpg" srcset="../img/galeria/realizacja-18-m.jpg 720w, ../img/galeria/realizacja-18.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Złącze barierki rurowej z panelem z siatki" loading="lazy" decoding="async"></button>
         <button class="gallery-item" type="button" data-album="schody" data-full="../img/galeria/realizacja-20.jpg" hidden><img src="../img/galeria/realizacja-20-m.jpg" srcset="../img/galeria/realizacja-20-m.jpg 720w, ../img/galeria/realizacja-20.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Narożnik osłony z blachy giętej skręcany śrubami" loading="lazy" decoding="async"></button>
       </div>
+      <div class="gal-album__foot">
+        <a class="gal-next" href="#"><span class="gal-next__pic"></span><span class="gal-next__txt"><span class="gal-next__k">Następny album</span><b class="gal-next__name"></b></span><span class="gal-next__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
     </div>
   </section>
 
+  <button class="gal-back" type="button" aria-label="Wróć do albumów" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Albumy</span></button>
+
   <dialog class="gallery-dialog" aria-label="Podgląd zdjęcia">
     <figure class="gallery-dialog__fig">
-      <figcaption class="gallery-dialog__cap"><b class="gallery-dialog__title"></b><span class="gallery-dialog__alt"></span><span class="gallery-dialog__count" aria-live="polite"></span></figcaption>
+      <figcaption class="gallery-dialog__cap"><b class="gallery-dialog__title"></b><span class="gallery-dialog__count" aria-live="polite"></span></figcaption>
     </figure>
     <button class="gallery-dialog__btn gallery-dialog__close" type="button" aria-label="Zamknij"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <button class="gallery-dialog__btn gallery-dialog__prev" type="button" aria-label="Poprzednie zdjęcie"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -155,9 +144,9 @@
   <a class="btn btn--secondary actionbar__truck" href="../kontakt/#dojazd" aria-label="Dojazd dla ciężarówek" title="Dojazd dla ciężarówek"><svg class="truck-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6h10.5v9H2.5z"/><path d="M13 9h4.2l3.3 3.6V15H13z"/><circle cx="7" cy="17.2" r="1.9"/><circle cx="17" cy="17.2" r="1.9"/></svg></a>
 </nav>
 
-<script src="../js/i18n-de-nl.js?v=20261220q"></script>
-<script src="../js/i18n.js?v=20261220q"></script>
-<script src="../js/script.js?v=20261220q"></script>
+<script src="../js/i18n-de-nl.js?v=20261221e"></script>
+<script src="../js/i18n.js?v=20261221e"></script>
+<script src="../js/script.js?v=20261221f"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>

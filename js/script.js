@@ -264,7 +264,7 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
   let items = all;
   // układ w rzędach: zmienna liczba zdjęć w rzędzie (rytm), wysokość rzędu tak, by wypełnił szerokość
   const grid = document.querySelector('.gal-grid');
-  all.forEach(it => { const im = it.querySelector('img'); it.style.setProperty('--r', (im.getAttribute('width') / im.getAttribute('height')).toFixed(4)); });
+  all.forEach(it => it.style.setProperty('--r', '1.5')); // miniatury zawsze 3:2 (przycięte), pełne zdjęcie w podglądzie
   const layout = () => {
     if (!grid || grid.closest('[hidden]')) return;
     const W = grid.clientWidth, gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
@@ -285,18 +285,48 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
   // albumy: kliknięcie w spis lub kafelek (#id w adresie) rozwija pod spodem tylko ten album
   const albumSec = document.getElementById('album'), albumH = document.getElementById('album-h');
   const links = [...document.querySelectorAll('[data-album]:not(.gallery-item)')];
-  const catName = c => { const l = links.find(x => x.dataset.album === c); return l ? (l.querySelector('.gal-card__t, .gal-index__name') || l).textContent : ''; };
+  const catName = c => { const l = links.find(x => x.dataset.album === c); return l ? (l.querySelector('.gal-card__t') || l).textContent : ''; };
   const open = (id, scroll) => {
     if (!albumSec) return;
     if (!all.some(it => it.dataset.album === id)) { albumSec.hidden = true; links.forEach(l => l.classList.remove('is-active')); return; }
     albumSec.hidden = false;
     albumH.textContent = catName(id);
     links.forEach(l => l.classList.toggle('is-active', l.dataset.album === id));
+    const ids = [...new Set(all.map(it => it.dataset.album))], nx = ids[(ids.indexOf(id) + 1) % ids.length], next = albumSec.querySelector('.gal-next');
+    if (next) {
+      next.href = '#' + nx; next.querySelector('.gal-next__name').textContent = catName(nx); next.parentElement.hidden = ids.length < 2;
+      const cover = links.find(l => l.dataset.album === nx)?.querySelector('img'), pic = next.querySelector('.gal-next__pic');
+      if (cover) pic.replaceChildren(Object.assign(document.createElement('img'), { src: cover.getAttribute('src'), alt: '', width: 720, height: 478, loading: 'lazy', decoding: 'async' }));
+    }
     items = all.filter(it => { const on = it.dataset.album === id; it.hidden = !on; it.classList.remove('is-in'); return on; });
     layout();
     items.forEach((it, i) => { it.style.setProperty('--i', i); void it.offsetWidth; it.classList.add('is-in'); });
+    albumSec.dispatchEvent(new Event('gal:open'));
     if (scroll) { albumSec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); albumH.focus({ preventScroll: true }); }
   };
+  // pływający przycisk „Albumy”: widoczny tylko, gdy album wypełnia ekran (nie przy kafelkach);
+  // po kliknięciu chowa się od razu i przewija do kafelków (album zostaje otwarty)
+  const back = document.querySelector('.gal-back'), cardsSec = document.getElementById('albumy');
+  if (back && albumSec && cardsSec) {
+    back.hidden = false;
+    let hold = false, tick = 0;
+    const upd = () => {
+      tick = 0;
+      const r = albumSec.getBoundingClientRect(), c = cardsSec.getBoundingClientRect();
+      back.classList.toggle('is-on', !hold && !albumSec.hidden && r.top < innerHeight * .2 && r.bottom > innerHeight * .5 && c.bottom < innerHeight * .2);
+    };
+    addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(upd); }, { passive: true });
+    addEventListener('resize', upd);
+    back.addEventListener('click', () => {
+      hold = true; back.classList.remove('is-on');
+      cardsSec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      const a = links.find(l => l.classList.contains('is-active'));
+      if (a) a.focus({ preventScroll: true });
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      setTimeout(() => { hold = false; upd(); }, 1200);
+    });
+    albumSec.addEventListener('gal:open', () => setTimeout(upd, 900));
+  }
   const fromHash = scroll => open(decodeURIComponent(location.hash.slice(1)), scroll);
   addEventListener('hashchange', () => fromHash(true));
   links.forEach(l => l.addEventListener('click', () => { if (location.hash === '#' + l.dataset.album) open(l.dataset.album, true); }));
@@ -304,7 +334,7 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
   const img = Object.assign(document.createElement('img'), { className: 'gallery-dialog__img', alt: '' });
   dlg.querySelector('.gallery-dialog__fig').prepend(img); // tworzony w JS: pusty <img> w HTML byłby oznaczony jako brakujący
   const title = dlg.querySelector('.gallery-dialog__title'),
-    alt = dlg.querySelector('.gallery-dialog__alt'), count = dlg.querySelector('.gallery-dialog__count');
+    count = dlg.querySelector('.gallery-dialog__count');
   let cur = 0;
   const show = i => {
     cur = (i + items.length) % items.length;
@@ -312,7 +342,6 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
     img.classList.remove('is-swap'); void img.offsetWidth; img.classList.add('is-swap');
     img.src = it.dataset.full; img.alt = th.alt;
     title.textContent = catName(it.dataset.album);
-    alt.textContent = th.alt;
     count.textContent = `${cur + 1} / ${items.length}`;
     [cur + 1, cur - 1].forEach(j => { new Image().src = items[(j + items.length) % items.length].dataset.full; });
   };
@@ -366,3 +395,34 @@ setTimeout(() => document.documentElement.classList.remove('is-entering'), 2000)
   }), { rootMargin: '0px 0px -12% 0px' });
   boxes.forEach(b => io.observe(b));
 })();
+
+// O firmie: statystyki - liczby odliczają od zera, oś czasu, słupki i obrazki rosną, gdy blok wejdzie na ekran
+document.querySelectorAll('.about-stats').forEach(box => {
+  // jednostki obrazków (ludziki, kwadraty, bloczki, kropki) i kolejność warstw stosu blach
+  box.querySelectorAll('.viz--units').forEach(v => {
+    const key = v.querySelector('.viz__key');
+    for (let i = 0; i < +v.dataset.n; i++) { const u = document.createElement('i'); u.style.setProperty('--i', i); v.insertBefore(u, key); }
+  });
+  box.querySelectorAll('.viz--sheets i').forEach((u, i) => u.style.setProperty('--i', i));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const nums = [...box.querySelectorAll('.about-num')].map(el => {
+    const m = el.textContent.match(/^([\d\u00a0 ]+)(.*)$/);
+    return m ? { el, n: parseInt(m[1].replace(/[\u00a0 ]/g, ''), 10), rest: m[2], text: el.textContent } : null;
+  }).filter(Boolean);
+  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+  box.classList.add('is-wait');
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    box.classList.add('is-in'); requestAnimationFrame(() => box.classList.remove('is-wait'));
+    if (!nums.length) return;
+    const t0 = performance.now(), dur = 1400;
+    const step = t => {
+      const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+      nums.forEach(o => { o.el.textContent = k < 1 ? fmt(Math.round(o.n * ease)) + o.rest : o.text; });
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, { rootMargin: '0px 0px -15% 0px' });
+  io.observe(box);
+});
