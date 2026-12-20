@@ -32,7 +32,7 @@ const EN = {
   "Przekładnia łańcuchowa przenośnika ze stalowymi osłonami": "A conveyor chain drive with steel guards",
   "Spawana rama stalowa z frezowanymi tulejami, zbliżenie na spoiny": "A welded steel frame with machined sleeves, close-up of the welds",
   "Widok": "View", "Siatka": "Grid", "Lista": "List",
-  "Zdjęcie 1": "Photo 1", "Zdjęcie 2": "Photo 2", "Zdjęcie 3": "Photo 3", "Zdjęcia": "Photos", "Zdjęcia realizacji": "Project photos", "Podgląd zdjęcia": "Photo preview", "Poprzednie zdjęcie": "Previous photo", "Następne zdjęcie": "Next photo",
+  "Zdjęcie 1": "Photo 1", "Zdjęcie 2": "Photo 2", "Zdjęcie 3": "Photo 3", "Zdjęcia": "Photos", "Zdjęcia realizacji": "Project photos", "Podgląd zdjęcia": "Photo preview", "Poprzednie zdjęcie": "Previous photo", "Następne zdjęcie": "Next photo", "Albumy": "Albums", "4 zdjęcia": "4 photos", "Wszystkie albumy": "All albums", "Realizacje": "Projects", "Detale": "Details", "Zakład": "Workshop", "Maszyny w pracy": "Machines at work", "Montaż": "Installation", "Filtruj zdjęcia": "Filter photos", "Zdjęcia z naszego zakładu w Krasnymstawie: gotowe konstrukcje stalowe i detale prosto z hali.": "Photos from our workshop in Krasnystaw: finished steel structures and details straight from the shop floor.",
   "Realizacje konstrukcji stalowych": "Steel structure projects",
   "Spis realizacji": "Project index",
   // galeria: sekcje realizacji

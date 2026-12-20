@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../assets/ui/cards.css">
 <link rel="stylesheet" href="../assets/motion/motion.css">
 <link rel="stylesheet" href="../assets/layout/layout.css">
-<link rel="stylesheet" href="../css/site.css?v=20261220r">
+<link rel="stylesheet" href="../css/site.css?v=20261220v">
 <script src="../js/theme.js?v=20261220k"></script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head>
@@ -62,106 +62,61 @@
       <div class="grid gal-hero__grid">
         <div class="gal-hero__text span-5">
           <nav class="crumbs" aria-label="Ścieżka"><a class="link" href="../">Strona główna</a> <span aria-hidden="true">/</span> Galeria</nav>
-          <h1 id="page-h">Realizacje konstrukcji stalowych</h1>
-          <p class="t-lead page-lead">Wybrane konstrukcje i elementy wykonane w naszym zakładzie.</p>
+          <h1 id="page-h">Galeria</h1>
+          <p class="t-lead page-lead">Zdjęcia z naszego zakładu w Krasnymstawie: gotowe konstrukcje stalowe i detale prosto z hali.</p>
         </div>
-        <ol class="gal-index span-6 start-7" aria-label="Spis realizacji">
-          <li><a class="gal-index__row" href="#podest"><span class="gal-index__pic"><img src="../img/galeria/realizacja-01-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Podest z barierkami</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-          <li><a class="gal-index__row" href="#konstrukcja"><span class="gal-index__pic"><img src="../img/galeria/realizacja-09-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Konstrukcja spawana</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-          <li><a class="gal-index__row" href="#detale"><span class="gal-index__pic"><img src="../img/galeria/realizacja-14-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Detale spawane</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-          <li><a class="gal-index__row" href="#przenosniki"><span class="gal-index__pic"><img src="../img/galeria/realizacja-04-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Linia przenośników</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-          <li><a class="gal-index__row" href="#schody"><span class="gal-index__pic"><img src="../img/galeria/realizacja-07-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Schody i barierki</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <ol class="gal-index span-6 start-7" aria-label="Albumy">
+          <li><a class="gal-index__row" href="#podest" data-album="podest" aria-controls="album"><span class="gal-index__pic"><img src="../img/galeria/realizacja-01-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Podest z barierkami</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          <li><a class="gal-index__row" href="#konstrukcja" data-album="konstrukcja" aria-controls="album"><span class="gal-index__pic"><img src="../img/galeria/realizacja-09-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Konstrukcja spawana</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          <li><a class="gal-index__row" href="#detale" data-album="detale" aria-controls="album"><span class="gal-index__pic"><img src="../img/galeria/realizacja-14-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Detale spawane</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          <li><a class="gal-index__row" href="#przenosniki" data-album="przenosniki" aria-controls="album"><span class="gal-index__pic"><img src="../img/galeria/realizacja-04-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Linia przenośników</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          <li><a class="gal-index__row" href="#schody" data-album="schody" aria-controls="album"><span class="gal-index__pic"><img src="../img/galeria/realizacja-07-m.jpg" width="160" height="106" alt="" decoding="async"></span><span class="gal-index__name">Schody i barierki</span><span class="gal-index__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <section class="section realizacja" id="podest" aria-labelledby="podest-h">
+  <!-- ALBUMY: nowy album = wiersz w spisie + kafelek + zdjęcia .gallery-item z tym samym data-album -->
+  <section class="section gal-albums" id="albumy" aria-labelledby="albums-h">
     <div class="wrap">
-      <header class="realizacja__head">
-        <h2 id="podest-h">Podest z barierkami</h2>
-        <!-- OPIS: do uzupełnienia (przeznaczenie, wymiary, materiał, ilość) -->
-        <p class="realizacja__desc">Podest roboczy z kratą pomostową i otwieranymi barierkami z siatki.</p>
-        <!-- TAGI: procesy do potwierdzenia; linki otwierają park maszynowy z włączonym filtrem -->
-        <div class="realizacja__proc"><span class="realizacja__proc-k">Procesy</span><ul class="realizacja__tags" aria-label="Procesy"><li><a class="link" href="../park-maszynowy/#ciecie">Cięcie laserowe</a></li><li><a class="link" href="../park-maszynowy/#giecie">Gięcie</a></li><li><a class="link" href="../park-maszynowy/#spawanie">Spawanie</a></li></ul></div>
-      </header>
-      <div class="gal-photos bento">
-        <button class="gallery-item gallery-item--main" type="button" data-full="../img/galeria/realizacja-01.jpg"><img src="../img/galeria/realizacja-01-m.jpg" srcset="../img/galeria/realizacja-01-m.jpg 720w, ../img/galeria/realizacja-01.jpg 1100w" sizes="(min-width: 1024px) 90vw, 100vw" width="720" height="478" alt="Podest roboczy z kratą pomostową i barierkami z siatki" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-02.jpg"><img src="../img/galeria/realizacja-02-m.jpg" srcset="../img/galeria/realizacja-02-m.jpg 720w, ../img/galeria/realizacja-02.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Podest z otwartą furtką w barierce z siatki" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-03.jpg"><img src="../img/galeria/realizacja-03-m.jpg" srcset="../img/galeria/realizacja-03-m.jpg 720w, ../img/galeria/realizacja-03.jpg 1100w" sizes="(min-width: 1024px) 34vw, 50vw" width="720" height="478" alt="Podest z barierkami, widok z góry na kratę pomostową" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-19.jpg"><img src="../img/galeria/realizacja-19-m.jpg" srcset="../img/galeria/realizacja-19-m.jpg 720w, ../img/galeria/realizacja-19.jpg 1100w" sizes="(min-width: 1024px) 34vw, 50vw" width="720" height="478" alt="Krata pomostowa osadzona w ramie z kątownika" loading="lazy" decoding="async"></button>
+      <h2 id="albums-h">Albumy</h2>
+      <div class="gal-cards">
+        <a class="gal-card" href="#podest" data-album="podest" aria-controls="album"><img src="../img/galeria/realizacja-01-m.jpg" srcset="../img/galeria/realizacja-01-m.jpg 720w, ../img/galeria/realizacja-01.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Podest z barierkami</span><span class="gal-card__n">4 zdjęcia</span></a>
+        <a class="gal-card" href="#konstrukcja" data-album="konstrukcja" aria-controls="album"><img src="../img/galeria/realizacja-09-m.jpg" srcset="../img/galeria/realizacja-09-m.jpg 720w, ../img/galeria/realizacja-09.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Konstrukcja spawana</span><span class="gal-card__n">4 zdjęcia</span></a>
+        <a class="gal-card" href="#detale" data-album="detale" aria-controls="album"><img src="../img/galeria/realizacja-14-m.jpg" srcset="../img/galeria/realizacja-14-m.jpg 720w, ../img/galeria/realizacja-14.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Detale spawane</span><span class="gal-card__n">4 zdjęcia</span></a>
+        <a class="gal-card" href="#przenosniki" data-album="przenosniki" aria-controls="album"><img src="../img/galeria/realizacja-04-m.jpg" srcset="../img/galeria/realizacja-04-m.jpg 720w, ../img/galeria/realizacja-04.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="676" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Linia przenośników</span><span class="gal-card__n">4 zdjęcia</span></a>
+        <a class="gal-card" href="#schody" data-album="schody" aria-controls="album"><img src="../img/galeria/realizacja-07-m.jpg" srcset="../img/galeria/realizacja-07-m.jpg 720w, ../img/galeria/realizacja-07.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="" loading="lazy" decoding="async"><span class="gal-card__t">Schody i barierki</span><span class="gal-card__n">4 zdjęcia</span></a>
       </div>
     </div>
   </section>
 
-  <section class="section realizacja realizacja--flip" id="konstrukcja" aria-labelledby="konstrukcja-h">
+  <section class="section gal-album" id="album" aria-labelledby="album-h" hidden>
     <div class="wrap">
-      <header class="realizacja__head">
-        <h2 id="konstrukcja-h">Konstrukcja spawana</h2>
-        <!-- OPIS: do uzupełnienia (przeznaczenie, wymiary, materiał, ilość) -->
-        <p class="realizacja__desc">Spawane ramy z płytami montażowymi i gniazdami pod tuleje.</p>
-        <!-- TAGI: procesy do potwierdzenia; linki otwierają park maszynowy z włączonym filtrem -->
-        <div class="realizacja__proc"><span class="realizacja__proc-k">Procesy</span><ul class="realizacja__tags" aria-label="Procesy"><li><a class="link" href="../park-maszynowy/#ciecie">Cięcie laserowe</a></li><li><a class="link" href="../park-maszynowy/#spawanie">Spawanie</a></li><li><a class="link" href="../park-maszynowy/#cnc">Obróbka CNC</a></li></ul></div>
+      <header class="gal-album__head">
+        <h2 id="album-h" tabindex="-1"></h2>
+        <a class="link gal-album__back" href="#albumy">Wszystkie albumy</a>
       </header>
-      <div class="gal-photos gal-stack">
-        <button class="gallery-item gallery-item--main" type="button" data-full="../img/galeria/realizacja-09.jpg"><img src="../img/galeria/realizacja-09-m.jpg" srcset="../img/galeria/realizacja-09-m.jpg 720w, ../img/galeria/realizacja-09.jpg 1100w" sizes="(min-width: 1024px) 90vw, 100vw" width="720" height="478" alt="Dwie spawane ramy z płytami montażowymi" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-10.jpg"><img src="../img/galeria/realizacja-10-m.jpg" srcset="../img/galeria/realizacja-10-m.jpg 720w, ../img/galeria/realizacja-10.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Spawane ramy z płytami montażowymi, widok z góry" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-11.jpg"><img src="../img/galeria/realizacja-11-m.jpg" srcset="../img/galeria/realizacja-11-m.jpg 720w, ../img/galeria/realizacja-11.jpg 1100w" sizes="(min-width: 1024px) 34vw, 50vw" width="720" height="478" alt="Rama spawana z płytą montażową i otworami" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-12.jpg"><img src="../img/galeria/realizacja-12-m.jpg" srcset="../img/galeria/realizacja-12-m.jpg 720w, ../img/galeria/realizacja-12.jpg 1100w" sizes="(min-width: 1024px) 34vw, 50vw" width="720" height="478" alt="Spawana rama z gniazdami tulei w narożnikach" loading="lazy" decoding="async"></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="section realizacja" id="detale" aria-labelledby="detale-h">
-    <div class="wrap">
-      <header class="realizacja__head">
-        <h2 id="detale-h">Detale spawane</h2>
-        <!-- OPIS: do uzupełnienia (przeznaczenie, wymiary, materiał, ilość) -->
-        <p class="realizacja__desc">Zbliżenia spoin, tulei i kołnierzy w elementach konstrukcji.</p>
-        <!-- TAGI: procesy do potwierdzenia; linki otwierają park maszynowy z włączonym filtrem -->
-        <div class="realizacja__proc"><span class="realizacja__proc-k">Procesy</span><ul class="realizacja__tags" aria-label="Procesy"><li><a class="link" href="../park-maszynowy/#spawanie">Spawanie</a></li><li><a class="link" href="../park-maszynowy/#cnc">Obróbka CNC</a></li></ul></div>
-      </header>
-      <div class="gal-photos gal-strip">
-        <button class="gallery-item gallery-item--main" type="button" data-full="../img/galeria/realizacja-14.jpg"><img src="../img/galeria/realizacja-14-m.jpg" srcset="../img/galeria/realizacja-14-m.jpg 720w, ../img/galeria/realizacja-14.jpg 1800w" sizes="(min-width: 1024px) 90vw, 100vw" width="720" height="478" alt="Płyta z wspawanymi tulejami, zbliżenie spoin" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-13.jpg"><img src="../img/galeria/realizacja-13-m.jpg" srcset="../img/galeria/realizacja-13-m.jpg 720w, ../img/galeria/realizacja-13.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Gniazda tulei we wspawanej poprzeczce ramy" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-15.jpg"><img src="../img/galeria/realizacja-15-m.jpg" srcset="../img/galeria/realizacja-15-m.jpg 720w, ../img/galeria/realizacja-15.jpg 1100w" sizes="(min-width: 1024px) 34vw, 50vw" width="720" height="478" alt="Tuleja wspawana w ramę z profilu" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-16.jpg"><img src="../img/galeria/realizacja-16-m.jpg" srcset="../img/galeria/realizacja-16-m.jpg 720w, ../img/galeria/realizacja-16.jpg 1100w" sizes="(min-width: 1024px) 34vw, 50vw" width="720" height="478" alt="Kołnierz z otworami montażowymi w płycie" loading="lazy" decoding="async"></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="section realizacja realizacja--flip" id="przenosniki" aria-labelledby="przenosniki-h">
-    <div class="wrap">
-      <header class="realizacja__head">
-        <h2 id="przenosniki-h">Linia przenośników</h2>
-        <!-- OPIS: do uzupełnienia (przeznaczenie, wymiary, materiał, ilość) -->
-        <p class="realizacja__desc">Ramy, prowadnice i napęd linii przenośników łańcuchowych.</p>
-        <!-- TAGI: procesy do potwierdzenia; linki otwierają park maszynowy z włączonym filtrem -->
-        <div class="realizacja__proc"><span class="realizacja__proc-k">Procesy</span><ul class="realizacja__tags" aria-label="Procesy"><li><a class="link" href="../park-maszynowy/#ciecie">Cięcie laserowe</a></li><li><a class="link" href="../park-maszynowy/#giecie">Gięcie</a></li><li><a class="link" href="../park-maszynowy/#spawanie">Spawanie</a></li></ul></div>
-      </header>
-      <div class="gal-photos bento bento--flip">
-        <button class="gallery-item gallery-item--main" type="button" data-full="../img/galeria/realizacja-04.jpg"><img src="../img/galeria/realizacja-04-m.jpg" srcset="../img/galeria/realizacja-04-m.jpg 720w, ../img/galeria/realizacja-04.jpg 1119w" sizes="(min-width: 1024px) 90vw, 100vw" width="720" height="676" alt="Linia przenośników łańcuchowych z napędem" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-05.jpg"><img src="../img/galeria/realizacja-05-m.jpg" srcset="../img/galeria/realizacja-05-m.jpg 720w, ../img/galeria/realizacja-05.jpg 854w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="534" alt="Rama przenośnika z prowadnicami na stalowych nogach" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-06.jpg"><img src="../img/galeria/realizacja-06-m.jpg" srcset="../img/galeria/realizacja-06-m.jpg 720w, ../img/galeria/realizacja-06.jpg 1024w" sizes="(min-width: 1024px) 34vw, 50vw" width="720" height="480" alt="Stanowisko z prowadnicami liniowymi w ramie stalowej" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-17.jpg"><img src="../img/galeria/realizacja-17-m.jpg" srcset="../img/galeria/realizacja-17-m.jpg 720w, ../img/galeria/realizacja-17.jpg 1800w" sizes="(min-width: 1024px) 34vw, 50vw" width="720" height="539" alt="Napęd łańcuchowy z kołami zębatymi" loading="lazy" decoding="async"></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="section realizacja" id="schody" aria-labelledby="schody-h">
-    <div class="wrap">
-      <header class="realizacja__head">
-        <h2 id="schody-h">Schody i barierki</h2>
-        <!-- OPIS: do uzupełnienia (przeznaczenie, wymiary, materiał, ilość) -->
-        <p class="realizacja__desc">Schody z kratowymi stopniami, barierki z siatką ochronną i osłony z blachy giętej.</p>
-        <!-- TAGI: procesy do potwierdzenia; linki otwierają park maszynowy z włączonym filtrem -->
-        <div class="realizacja__proc"><span class="realizacja__proc-k">Procesy</span><ul class="realizacja__tags" aria-label="Procesy"><li><a class="link" href="../park-maszynowy/#ciecie">Cięcie laserowe</a></li><li><a class="link" href="../park-maszynowy/#giecie">Gięcie</a></li><li><a class="link" href="../park-maszynowy/#spawanie">Spawanie</a></li></ul></div>
-      </header>
-      <div class="gal-photos gal-strip">
-        <button class="gallery-item gallery-item--main" type="button" data-full="../img/galeria/realizacja-07.jpg"><img src="../img/galeria/realizacja-07-m.jpg" srcset="../img/galeria/realizacja-07-m.jpg 720w, ../img/galeria/realizacja-07.jpg 1800w" sizes="(min-width: 1024px) 90vw, 100vw" width="720" height="478" alt="Schody z kratowymi stopniami i siatką ochronną" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-08.jpg"><img src="../img/galeria/realizacja-08-m.jpg" srcset="../img/galeria/realizacja-08-m.jpg 720w, ../img/galeria/realizacja-08.jpg 1800w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Schody z barierką rurową i siatką ochronną" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-18.jpg"><img src="../img/galeria/realizacja-18-m.jpg" srcset="../img/galeria/realizacja-18-m.jpg 720w, ../img/galeria/realizacja-18.jpg 1100w" sizes="(min-width: 1024px) 34vw, 50vw" width="720" height="478" alt="Złącze barierki rurowej z panelem z siatki" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-full="../img/galeria/realizacja-20.jpg"><img src="../img/galeria/realizacja-20-m.jpg" srcset="../img/galeria/realizacja-20-m.jpg 720w, ../img/galeria/realizacja-20.jpg 1100w" sizes="(min-width: 1024px) 34vw, 50vw" width="720" height="478" alt="Narożnik osłony z blachy giętej skręcany śrubami" loading="lazy" decoding="async"></button>
+      <div class="gal-grid">
+        <button class="gallery-item" type="button" data-album="podest" data-full="../img/galeria/realizacja-01.jpg" hidden><img src="../img/galeria/realizacja-01-m.jpg" srcset="../img/galeria/realizacja-01-m.jpg 720w, ../img/galeria/realizacja-01.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Podest roboczy z kratą pomostową i barierkami z siatki" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="podest" data-full="../img/galeria/realizacja-02.jpg" hidden><img src="../img/galeria/realizacja-02-m.jpg" srcset="../img/galeria/realizacja-02-m.jpg 720w, ../img/galeria/realizacja-02.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Podest z otwartą furtką w barierce z siatki" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="podest" data-full="../img/galeria/realizacja-03.jpg" hidden><img src="../img/galeria/realizacja-03-m.jpg" srcset="../img/galeria/realizacja-03-m.jpg 720w, ../img/galeria/realizacja-03.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Podest z barierkami, widok z góry na kratę pomostową" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="podest" data-full="../img/galeria/realizacja-19.jpg" hidden><img src="../img/galeria/realizacja-19-m.jpg" srcset="../img/galeria/realizacja-19-m.jpg 720w, ../img/galeria/realizacja-19.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Krata pomostowa osadzona w ramie z kątownika" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="konstrukcja" data-full="../img/galeria/realizacja-09.jpg" hidden><img src="../img/galeria/realizacja-09-m.jpg" srcset="../img/galeria/realizacja-09-m.jpg 720w, ../img/galeria/realizacja-09.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Dwie spawane ramy z płytami montażowymi" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="konstrukcja" data-full="../img/galeria/realizacja-10.jpg" hidden><img src="../img/galeria/realizacja-10-m.jpg" srcset="../img/galeria/realizacja-10-m.jpg 720w, ../img/galeria/realizacja-10.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Spawane ramy z płytami montażowymi, widok z góry" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="konstrukcja" data-full="../img/galeria/realizacja-11.jpg" hidden><img src="../img/galeria/realizacja-11-m.jpg" srcset="../img/galeria/realizacja-11-m.jpg 720w, ../img/galeria/realizacja-11.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Rama spawana z płytą montażową i otworami" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="konstrukcja" data-full="../img/galeria/realizacja-12.jpg" hidden><img src="../img/galeria/realizacja-12-m.jpg" srcset="../img/galeria/realizacja-12-m.jpg 720w, ../img/galeria/realizacja-12.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Spawana rama z gniazdami tulei w narożnikach" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="detale" data-full="../img/galeria/realizacja-14.jpg" hidden><img src="../img/galeria/realizacja-14-m.jpg" srcset="../img/galeria/realizacja-14-m.jpg 720w, ../img/galeria/realizacja-14.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Płyta z wspawanymi tulejami, zbliżenie spoin" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="detale" data-full="../img/galeria/realizacja-13.jpg" hidden><img src="../img/galeria/realizacja-13-m.jpg" srcset="../img/galeria/realizacja-13-m.jpg 720w, ../img/galeria/realizacja-13.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Gniazda tulei we wspawanej poprzeczce ramy" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="detale" data-full="../img/galeria/realizacja-15.jpg" hidden><img src="../img/galeria/realizacja-15-m.jpg" srcset="../img/galeria/realizacja-15-m.jpg 720w, ../img/galeria/realizacja-15.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Tuleja wspawana w ramę z profilu" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="detale" data-full="../img/galeria/realizacja-16.jpg" hidden><img src="../img/galeria/realizacja-16-m.jpg" srcset="../img/galeria/realizacja-16-m.jpg 720w, ../img/galeria/realizacja-16.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Kołnierz z otworami montażowymi w płycie" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="przenosniki" data-full="../img/galeria/realizacja-04.jpg" hidden><img src="../img/galeria/realizacja-04-m.jpg" srcset="../img/galeria/realizacja-04-m.jpg 720w, ../img/galeria/realizacja-04.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="676" alt="Linia przenośników łańcuchowych z napędem" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="przenosniki" data-full="../img/galeria/realizacja-05.jpg" hidden><img src="../img/galeria/realizacja-05-m.jpg" srcset="../img/galeria/realizacja-05-m.jpg 720w, ../img/galeria/realizacja-05.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="534" alt="Rama przenośnika z prowadnicami na stalowych nogach" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="przenosniki" data-full="../img/galeria/realizacja-06.jpg" hidden><img src="../img/galeria/realizacja-06-m.jpg" srcset="../img/galeria/realizacja-06-m.jpg 720w, ../img/galeria/realizacja-06.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="480" alt="Stanowisko z prowadnicami liniowymi w ramie stalowej" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="przenosniki" data-full="../img/galeria/realizacja-17.jpg" hidden><img src="../img/galeria/realizacja-17-m.jpg" srcset="../img/galeria/realizacja-17-m.jpg 720w, ../img/galeria/realizacja-17.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="539" alt="Napęd łańcuchowy z kołami zębatymi" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="schody" data-full="../img/galeria/realizacja-07.jpg" hidden><img src="../img/galeria/realizacja-07-m.jpg" srcset="../img/galeria/realizacja-07-m.jpg 720w, ../img/galeria/realizacja-07.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Schody z kratowymi stopniami i siatką ochronną" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="schody" data-full="../img/galeria/realizacja-08.jpg" hidden><img src="../img/galeria/realizacja-08-m.jpg" srcset="../img/galeria/realizacja-08-m.jpg 720w, ../img/galeria/realizacja-08.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Schody z barierką rurową i siatką ochronną" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="schody" data-full="../img/galeria/realizacja-18.jpg" hidden><img src="../img/galeria/realizacja-18-m.jpg" srcset="../img/galeria/realizacja-18-m.jpg 720w, ../img/galeria/realizacja-18.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Złącze barierki rurowej z panelem z siatki" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-album="schody" data-full="../img/galeria/realizacja-20.jpg" hidden><img src="../img/galeria/realizacja-20-m.jpg" srcset="../img/galeria/realizacja-20-m.jpg 720w, ../img/galeria/realizacja-20.jpg 1100w" sizes="(min-width: 1024px) 50vw, 100vw" width="720" height="478" alt="Narożnik osłony z blachy giętej skręcany śrubami" loading="lazy" decoding="async"></button>
       </div>
     </div>
   </section>
@@ -200,9 +155,9 @@
   <a class="btn btn--secondary actionbar__truck" href="../kontakt/#dojazd" aria-label="Dojazd dla ciężarówek" title="Dojazd dla ciężarówek"><svg class="truck-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6h10.5v9H2.5z"/><path d="M13 9h4.2l3.3 3.6V15H13z"/><circle cx="7" cy="17.2" r="1.9"/><circle cx="17" cy="17.2" r="1.9"/></svg></a>
 </nav>
 
-<script src="../js/i18n-de-nl.js?v=20261220o"></script>
-<script src="../js/i18n.js?v=20261220o"></script>
-<script src="../js/script.js?v=20261220m"></script>
+<script src="../js/i18n-de-nl.js?v=20261220q"></script>
+<script src="../js/i18n.js?v=20261220q"></script>
+<script src="../js/script.js?v=20261220q"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>

@@ -259,8 +259,48 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
 
 // Galeria: podgląd pełnoekranowy - strzałki, klawiatura (←/→/Home/End, Esc), przesuwanie palcem, podpis
 (() => {
-  const items = [...document.querySelectorAll('.gallery-item')], dlg = document.querySelector('.gallery-dialog');
-  if (!items.length || !dlg) return;
+  const all = [...document.querySelectorAll('.gallery-item')], dlg = document.querySelector('.gallery-dialog');
+  if (!all.length || !dlg) return;
+  let items = all;
+  // układ w rzędach: zmienna liczba zdjęć w rzędzie (rytm), wysokość rzędu tak, by wypełnił szerokość
+  const grid = document.querySelector('.gal-grid');
+  all.forEach(it => { const im = it.querySelector('img'); it.style.setProperty('--r', (im.getAttribute('width') / im.getAttribute('height')).toFixed(4)); });
+  const layout = () => {
+    if (!grid || grid.closest('[hidden]')) return;
+    const W = grid.clientWidth, gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+    const pat = W >= 1000 ? [2, 3, 4, 3] : W >= 560 ? [2, 3] : [1, 2, 2];
+    let i = 0, p = 0;
+    while (i < items.length) {
+      const row = items.slice(i, i + pat[p++ % pat.length]);
+      const rs = row.reduce((a, it) => a + parseFloat(it.style.getPropertyValue('--r')), 0);
+      let h = (W - 1 - gap * (row.length - 1)) / rs;
+      if (i + row.length >= items.length && row.length < 2 && W >= 560) h = Math.min(h, W / 3 / rs * 1.5);
+      row.forEach(it => { const w = h * parseFloat(it.style.getPropertyValue('--r')); it.style.width = w.toFixed(2) + 'px'; it.style.height = h.toFixed(2) + 'px'; });
+      i += row.length;
+    }
+    grid.classList.add('is-laid');
+  };
+  layout();
+  new ResizeObserver(layout).observe(grid);
+  // albumy: kliknięcie w spis lub kafelek (#id w adresie) rozwija pod spodem tylko ten album
+  const albumSec = document.getElementById('album'), albumH = document.getElementById('album-h');
+  const links = [...document.querySelectorAll('[data-album]:not(.gallery-item)')];
+  const catName = c => { const l = links.find(x => x.dataset.album === c); return l ? (l.querySelector('.gal-card__t, .gal-index__name') || l).textContent : ''; };
+  const open = (id, scroll) => {
+    if (!albumSec) return;
+    if (!all.some(it => it.dataset.album === id)) { albumSec.hidden = true; links.forEach(l => l.classList.remove('is-active')); return; }
+    albumSec.hidden = false;
+    albumH.textContent = catName(id);
+    links.forEach(l => l.classList.toggle('is-active', l.dataset.album === id));
+    items = all.filter(it => { const on = it.dataset.album === id; it.hidden = !on; it.classList.remove('is-in'); return on; });
+    layout();
+    items.forEach((it, i) => { it.style.setProperty('--i', i); void it.offsetWidth; it.classList.add('is-in'); });
+    if (scroll) { albumSec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); albumH.focus({ preventScroll: true }); }
+  };
+  const fromHash = scroll => open(decodeURIComponent(location.hash.slice(1)), scroll);
+  addEventListener('hashchange', () => fromHash(true));
+  links.forEach(l => l.addEventListener('click', () => { if (location.hash === '#' + l.dataset.album) open(l.dataset.album, true); }));
+  if (location.hash) fromHash(true);
   const img = Object.assign(document.createElement('img'), { className: 'gallery-dialog__img', alt: '' });
   dlg.querySelector('.gallery-dialog__fig').prepend(img); // tworzony w JS: pusty <img> w HTML byłby oznaczony jako brakujący
   const title = dlg.querySelector('.gallery-dialog__title'),
@@ -268,15 +308,15 @@ if (heroSlides.length > 1 && heroDots.length === heroSlides.length) {
   let cur = 0;
   const show = i => {
     cur = (i + items.length) % items.length;
-    const it = items[cur], th = it.querySelector('img'), sec = it.closest('.realizacja');
+    const it = items[cur], th = it.querySelector('img');
     img.classList.remove('is-swap'); void img.offsetWidth; img.classList.add('is-swap');
     img.src = it.dataset.full; img.alt = th.alt;
-    title.textContent = sec ? sec.querySelector('h2').textContent : '';
+    title.textContent = catName(it.dataset.album);
     alt.textContent = th.alt;
     count.textContent = `${cur + 1} / ${items.length}`;
     [cur + 1, cur - 1].forEach(j => { new Image().src = items[(j + items.length) % items.length].dataset.full; });
   };
-  items.forEach((it, i) => it.addEventListener('click', () => { show(i); dlg.showModal(); }));
+  all.forEach(it => it.addEventListener('click', () => { show(items.indexOf(it)); dlg.showModal(); }));
   dlg.querySelector('.gallery-dialog__prev').addEventListener('click', () => show(cur - 1));
   dlg.querySelector('.gallery-dialog__next').addEventListener('click', () => show(cur + 1));
   dlg.querySelector('.gallery-dialog__close').addEventListener('click', () => dlg.close());

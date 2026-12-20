@@ -29,7 +29,7 @@ const DE = {
   "Przekładnia łańcuchowa przenośnika ze stalowymi osłonami": "Ein Kettenantrieb eines Förderers mit Stahlabdeckungen",
   "Spawana rama stalowa z frezowanymi tulejami, zbliżenie na spoiny": "Ein geschweißter Stahlrahmen mit gefrästen Buchsen, Nahaufnahme der Schweißnähte",
   "Widok": "Ansicht", "Siatka": "Raster", "Lista": "Liste",
-  "Zdjęcie 1": "Foto 1", "Zdjęcie 2": "Foto 2", "Zdjęcie 3": "Foto 3", "Zdjęcia": "Fotos", "Zdjęcia realizacji": "Projektfotos", "Podgląd zdjęcia": "Fotovorschau", "Poprzednie zdjęcie": "Vorheriges Foto", "Następne zdjęcie": "Nächstes Foto",
+  "Zdjęcie 1": "Foto 1", "Zdjęcie 2": "Foto 2", "Zdjęcie 3": "Foto 3", "Zdjęcia": "Fotos", "Zdjęcia realizacji": "Projektfotos", "Podgląd zdjęcia": "Fotovorschau", "Poprzednie zdjęcie": "Vorheriges Foto", "Następne zdjęcie": "Nächstes Foto", "Albumy": "Alben", "4 zdjęcia": "4 Fotos", "Wszystkie albumy": "Alle Alben", "Realizacje": "Projekte", "Detale": "Details", "Zakład": "Werk", "Maszyny w pracy": "Maschinen im Einsatz", "Montaż": "Montage", "Filtruj zdjęcia": "Fotos filtern", "Zdjęcia z naszego zakładu w Krasnymstawie: gotowe konstrukcje stalowe i detale prosto z hali.": "Fotos aus unserem Werk in Krasnystaw: fertige Stahlkonstruktionen und Details direkt aus der Halle.",
   "Realizacje konstrukcji stalowych": "Realisierte Stahlkonstruktionen",
   "Spis realizacji": "Projektübersicht",
   // galeria: sekcje realizacji
@@ -308,7 +308,7 @@ const NL = {
   "Przekładnia łańcuchowa przenośnika ze stalowymi osłonami": "Een kettingaandrijving van een transporteur met stalen afschermingen",
   "Spawana rama stalowa z frezowanymi tulejami, zbliżenie na spoiny": "Een gelast stalen frame met gefreesde bussen, close-up van de lasnaden",
   "Widok": "Weergave", "Siatka": "Raster", "Lista": "Lijst",
-  "Zdjęcie 1": "Foto 1", "Zdjęcie 2": "Foto 2", "Zdjęcie 3": "Foto 3", "Zdjęcia": "Foto's", "Zdjęcia realizacji": "Projectfoto's", "Podgląd zdjęcia": "Fotovoorbeeld", "Poprzednie zdjęcie": "Vorige foto", "Następne zdjęcie": "Volgende foto",
+  "Zdjęcie 1": "Foto 1", "Zdjęcie 2": "Foto 2", "Zdjęcie 3": "Foto 3", "Zdjęcia": "Foto's", "Zdjęcia realizacji": "Projectfoto's", "Podgląd zdjęcia": "Fotovoorbeeld", "Poprzednie zdjęcie": "Vorige foto", "Następne zdjęcie": "Volgende foto", "Albumy": "Albums", "4 zdjęcia": "4 foto's", "Wszystkie albumy": "Alle albums", "Realizacje": "Projecten", "Detale": "Details", "Zakład": "Werkplaats", "Maszyny w pracy": "Machines aan het werk", "Montaż": "Montage", "Filtruj zdjęcia": "Foto's filteren", "Zdjęcia z naszego zakładu w Krasnymstawie: gotowe konstrukcje stalowe i detale prosto z hali.": "Foto's uit onze werkplaats in Krasnystaw: afgewerkte staalconstructies en details rechtstreeks uit de hal.",
   "Realizacje konstrukcji stalowych": "Gerealiseerde staalconstructies",
   "Spis realizacji": "Projectoverzicht",
   // galeria: sekcje realizacji
